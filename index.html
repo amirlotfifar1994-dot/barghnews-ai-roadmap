@@ -676,6 +676,25 @@ dialog.modal[open]{animation:mpop .35s var(--ease)}
 svg text{font-family:inherit}
 footer.sources{border-top:1px solid var(--line);color:var(--muted);font-size:.88rem}
 @media(max-width:640px){.band h2{font-size:1.45rem}.tile,.card,article,.rule{border-radius:16px}}
+/* v11 per-section identity */
+#map{--acc:#1f8a74}#core{--acc:#2a9d8f}#dna{--acc:#3d7f8c}#finance{--acc:#2f9462}#content{--acc:#7b61c9}#support{--acc:#3b82c4}#history{--acc:#d17a3a}#delivery{--acc:#5468c9}#acceptance{--acc:#cf5578}#timeline{--acc:#2b9aa8}#forecast{--acc:#7f9a2c}#integration{--acc:#3d90b8}#academy{--acc:#c4962d}#decisions{--acc:#3aa17e}
+main{counter-reset:sec}
+main>section.band{counter-increment:sec;overflow:hidden;background-image:radial-gradient(700px 320px at 92% 0,color-mix(in srgb,var(--acc) 13%,transparent),transparent 70%),radial-gradient(500px 260px at 0 100%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 70%)}
+main>section.band.dark{background-image:radial-gradient(900px 420px at 85% -10%,color-mix(in srgb,var(--acc) 30%,transparent),transparent 60%),linear-gradient(170deg,#0b1f2a,#0e2a36)}
+main>section.band::after{content:counter(sec,persian);position:absolute;inset-inline-start:max(18px,4vw);top:10px;font:900 clamp(5rem,13vw,10rem)/1 var(--display,inherit);color:color-mix(in srgb,var(--acc) 9%,transparent);pointer-events:none;z-index:0}
+main>section.band>.wrap{position:relative;z-index:1}
+.heading{text-align:center;margin-inline:auto;margin-bottom:clamp(20px,3vw,34px)}
+.heading p{margin-inline:auto}
+.kicker{display:inline-flex;align-items:center;gap:8px;padding:5px 14px;border-radius:999px;font-size:.82rem;font-weight:700;color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,#fff);border:1px solid color-mix(in srgb,var(--acc) 28%,#fff);margin-bottom:12px}
+.kicker::before,.kicker::after{display:none!important}
+.band.dark .kicker{color:#bff3e0;background:#ffffff14;border-color:#ffffff30}
+.band h2{background:linear-gradient(120deg,var(--ink),color-mix(in srgb,var(--acc) 70%,var(--ink)));-webkit-background-clip:text;background-clip:text;color:transparent}
+.band.dark h2{background:none;color:#fff}
+.tile,.card,article{border-top:3px solid color-mix(in srgb,var(--acc) 60%,#fff)}
+#decisions label,#decisions li{border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-radius:14px;background:#fff;padding:14px 18px;box-shadow:var(--sh-1);transition:.3s var(--ease)}
+#decisions label:hover,#decisions li:hover{border-color:var(--acc);transform:translateX(-3px)}
+#decisions input[type=checkbox]{accent-color:var(--acc);width:20px;height:20px}
+#timeline .heading+*{border-radius:var(--r-lg);box-shadow:var(--sh-2)}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
