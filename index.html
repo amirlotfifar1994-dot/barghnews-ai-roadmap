@@ -770,6 +770,17 @@ main>section.band::after{display:none}
 #media-track li[aria-current=step]~li::before{background:#fff;color:var(--muted);border:2px solid color-mix(in srgb,var(--acc) 30%,#dfe6e3)}
 #content .readout{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,#fff);border:1px dashed color-mix(in srgb,var(--acc) 45%,#fff);font-size:.92rem;line-height:1.9}
 #content .actions{display:flex;gap:10px;margin-top:14px}#content .actions .button{flex:1;text-align:center}
+/* v16 support + history demos */
+.chipset{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chipset button{padding:9px 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--acc) 35%,#dfe6e3);background:#fff;color:var(--ink);font-weight:600;font-size:.9rem;transition:.25s var(--ease)}
+.chipset button:hover{border-color:var(--acc);transform:translateY(-1px)}
+.chipset button[aria-pressed=true],.chipset button.on,.chipset button.active,.chipset button[aria-current]{background:var(--acc);border-color:var(--acc);color:#fff;box-shadow:0 8px 18px -10px var(--acc)}
+#support-result{position:relative;border-radius:18px 18px 18px 6px;background:color-mix(in srgb,var(--acc) 9%,#fff);border:1px solid color-mix(in srgb,var(--acc) 28%,#fff);padding:16px 18px;line-height:2;min-height:3.5em}
+#support-source{display:inline-flex;gap:6px;padding:4px 12px;border-radius:999px;background:#f1f5f3;color:var(--muted)}
+#history-result{list-style:none;margin:14px 0;padding:0;display:grid;gap:10px}
+#history-result li{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-inline-start:4px solid var(--acc);box-shadow:var(--sh-1);line-height:1.9}
+#history-result li:nth-child(even){border-inline-start-color:color-mix(in srgb,var(--acc) 55%,#fff)}
+#history-note{padding:10px 14px;border-radius:12px;background:#f6f1ea;color:#6b5330}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
