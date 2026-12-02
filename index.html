@@ -732,6 +732,33 @@ main>section.band::after{display:none}
 #dna .dna-rules h3{padding:0;margin:0 0 4px;font-size:1.05rem;color:var(--ink)}
 #dna .dna-rules p{grid-column:2;font-size:.93rem;line-height:1.9;color:var(--muted);margin:0}
 @media(max-width:900px){#dna .dna-rules{grid-template-columns:1fr}}
+/* v14 route/finance redesign */
+.route .arch{padding:22px;border-radius:var(--r-lg);background:#fff;border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:var(--sh-1);margin-bottom:22px}
+.route .arch figcaption{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:center;margin-bottom:16px}
+.route .arch .legend{display:flex;gap:6px;flex-wrap:wrap}
+.route .arch .legend span{font-size:.78rem;padding:3px 11px;border-radius:999px;background:color-mix(in srgb,var(--acc) 10%,#fff);border:1px solid color-mix(in srgb,var(--acc) 25%,#fff);color:var(--ink)}
+.route .flow{counter-reset:st;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;position:relative}
+.route .flow li{counter-increment:st;position:relative;padding:44px 12px 14px;text-align:center;border-radius:var(--r-md);background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--acc) 6%,#fff));border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:none}
+.route .flow li::before{content:counter(st,persian);position:absolute;top:10px;left:50%;transform:translateX(-50%);width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 .85rem var(--display,inherit);color:#fff;background:var(--acc)}
+.route .flow li.special{border-color:var(--acc);box-shadow:0 8px 20px -14px var(--acc)}
+.route .flow li.human::before{background:#e08a5b}
+.route .flow li:not(:last-child)::after{content:"";position:absolute;top:24px;inset-inline-end:-13px;width:12px;height:2px;background:color-mix(in srgb,var(--acc) 50%,#fff)}
+.route .flow strong{display:block;font-size:.95rem}.route .flow small{color:var(--muted);font-size:.8rem;line-height:1.7}
+.route .route-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.route .route-grid>.card{padding:22px;background:#fff}
+.route .route-grid h3{margin-bottom:12px}
+.route details{border:1px solid var(--line);border-radius:14px;padding:2px 16px;margin-bottom:8px;background:#fcfdfc;transition:.25s}
+.route details[open]{border-color:color-mix(in srgb,var(--acc) 45%,#fff);background:#fff}
+.route summary{cursor:pointer;font-weight:700;padding:10px 0}
+.route .demo-controls{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.route .demo-controls label{display:grid;gap:4px;font-size:.82rem;color:var(--muted)}
+.route .demo-controls select,.route .demo-controls input{padding:9px 10px;border:1px solid #cfdcd6;border-radius:12px;background:#fff;color:var(--ink)}
+.route .numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.route .numbers>div{padding:12px 8px;text-align:center;border-radius:14px;font-size:.78rem;color:var(--muted);background:color-mix(in srgb,var(--acc) 8%,#fff);border:1px solid color-mix(in srgb,var(--acc) 20%,#fff)}
+.route .numbers output{display:block;margin-top:4px;font:800 1.15rem var(--display,inherit);color:var(--ink)}
+.route .chart{border-radius:14px;background:#fbfdfc;border:1px solid var(--line);padding:6px}
+@media(max-width:900px){.route .flow{grid-template-columns:1fr}.route .flow li:not(:last-child)::after{display:none}.route .route-grid{grid-template-columns:1fr}}
+@media(max-width:560px){.route .demo-controls,.route .numbers{grid-template-columns:1fr 1fr}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
