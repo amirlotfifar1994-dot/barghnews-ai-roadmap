@@ -260,7 +260,7 @@ nav.at-top .button.alt{background:#ffffff14;color:#fff;border-color:#ffffff38}
 @keyframes pop{from{transform:scale(0);opacity:0}}
 .chart circle{transform-box:fill-box;transform-origin:center}
 @media(max-width:900px){.hero{min-height:0;display:block}.hero-grid{grid-template-columns:1fr;width:calc(100% - 40px);padding-block:90px 60px}.constellation{max-width:480px;margin-inline:auto}.heading{grid-template-columns:1fr}.heading>*,.heading>.ico{grid-column:1;grid-row:auto}.ico{width:60px;height:60px;border-radius:20px;margin-bottom:16px}.scroll-cue{display:none}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .series{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .series,.fcc .ln{stroke-dashoffset:0!important}}
 /* ===== نسخه ۴: رنگ هدفمند، کاشی، نقشه، پنجره بازشو ===== */
 :root{--c-core:#14a58a;--c-dna:#2f9e6b;--c-finance:#0d8a6a;--c-content:#7a4fd0;--c-support:#1f7bd0;--c-history:#d0741f;--c-delivery:#4f5bd5;--c-acceptance:#d6456b;--c-timeline:#0e9aa7;--c-integration:#0e8fc4;--c-academy:#c58a10;--c-decisions:#2f9e6b}
 .route.finance{--accent:#0d8a6a;--tint:#e3f6ef}.route.media{--accent:#7a4fd0;--tint:#f0e9fc}.route.support{--accent:#1f7bd0;--tint:#e4f0fc}.route.history{--accent:#d0741f;--tint:#fdecd9}
@@ -276,7 +276,7 @@ nav.at-top .button.alt{background:#ffffff14;color:#fff;border-color:#ffffff38}
 .flow li.special::before{background:var(--accent)}
 /* رنگ بخش در ناوبری */
 .links a::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;margin-inline-end:7px;background:var(--d,#9bb3ab);vertical-align:middle;transition:.2s}
-.links a[href="#core"]{--d:var(--c-core)}.links a[href="#dna"]{--d:var(--c-dna)}.links a[href="#finance"]{--d:var(--c-finance)}.links a[href="#content"]{--d:var(--c-content)}.links a[href="#support"]{--d:var(--c-support)}.links a[href="#history"]{--d:var(--c-history)}.links a[href="#delivery"]{--d:var(--c-delivery)}.links a[href="#acceptance"]{--d:var(--c-acceptance)}.links a[href="#timeline"]{--d:var(--c-timeline)}.links a[href="#integration"]{--d:var(--c-integration)}.links a[href="#academy"]{--d:var(--c-academy)}.links a[href="#decisions"]{--d:var(--c-decisions)}
+.links a[href="#forecast"]{--d:var(--c-forecast)}.links a[href="#core"]{--d:var(--c-core)}.links a[href="#dna"]{--d:var(--c-dna)}.links a[href="#finance"]{--d:var(--c-finance)}.links a[href="#content"]{--d:var(--c-content)}.links a[href="#support"]{--d:var(--c-support)}.links a[href="#history"]{--d:var(--c-history)}.links a[href="#delivery"]{--d:var(--c-delivery)}.links a[href="#acceptance"]{--d:var(--c-acceptance)}.links a[href="#timeline"]{--d:var(--c-timeline)}.links a[href="#integration"]{--d:var(--c-integration)}.links a[href="#academy"]{--d:var(--c-academy)}.links a[href="#decisions"]{--d:var(--c-decisions)}
 .links a[aria-current]::before{background:#fff;box-shadow:0 0 0 3px #ffffff44}
 nav.at-top .links a[aria-current]::before{background:var(--night)}
 /* نقشه صفحه */
@@ -340,6 +340,52 @@ body.modal-open{overflow:hidden}
 .step-hint{margin-top:auto;font-size:.8rem;font-weight:700;color:var(--accent)}
 @media(max-width:1000px){.map-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.build-list{grid-template-columns:repeat(2,minmax(0,1fr))}.build-list::before{display:none}}
 @media(max-width:600px){.map-groups,.build-list{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.m-scroll{padding:16px 16px 22px}}
+/* ===== پیش‌بینی و نمودارها ===== */
+:root{--c-forecast:#6f9a1c}
+#forecast{--accent:#5f8a12;--tint:#eef5dc;background:linear-gradient(180deg,#f4f8e9,#fff 60%)}
+.fc-controls{display:grid;grid-template-columns:auto auto 1fr;gap:18px 34px;align-items:center;margin-top:18px}
+.fc-controls>details{grid-column:1/-1}
+.fc-ctl{display:grid;gap:7px}.fc-lab{font-weight:700;font-size:.92rem}
+.fc-chips{display:inline-flex;padding:4px;border-radius:999px;background:#eef2ee;border:1px solid var(--line)}
+.fc-chips button{border:0;background:none;padding:8px 18px;border-radius:999px;font-weight:700;color:var(--muted);transition:.2s}
+.fc-chips button[aria-pressed=true]{background:var(--accent);color:#fff;box-shadow:0 8px 18px -8px var(--accent)}
+#fc-h{accent-color:var(--accent);width:210px;padding:0}
+.fc-legend{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:flex-end}
+.fc-legend span{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700}.fc-legend i{width:12px;height:12px;border-radius:4px;background:var(--c)}
+.fc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
+.fc-kpi{padding:18px 20px;border-radius:20px;background:#fff;border:1px solid #dfe9cf;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.fc-kpi::after{content:"";position:absolute;inset-inline-end:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--k,#5f8a12) 22%,transparent),transparent 70%)}
+.fc-kpi small{display:block;color:var(--muted);font-size:.84rem}.fc-kpi b{display:block;font:900 2rem/1.35 var(--display);color:var(--k,#5f8a12)}.fc-kpi em{display:block;font-style:normal;color:var(--muted);font-size:.78rem}
+.fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.fc-chart{margin:0;padding:18px 20px 14px}.fc-chart figcaption strong{display:block;font-family:var(--display);font-size:1.05rem}.fc-chart figcaption small{display:block;color:var(--muted);font-size:.84rem;margin-bottom:6px}
+.fcc{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
+.fcc text{font:12px var(--display);fill:#4c6571}.fcc .g{stroke:#e0e9e4;stroke-width:1}.fcc .ax{stroke:#a9bdb5}
+.fcc .ln{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1.5s ease forwards}
+.fcc .ar{opacity:.85;animation:fade .9s both}.fcc .band{opacity:.18}
+.fcc .dot{stroke:#fff;stroke-width:2}.fcc .big{font:900 24px var(--display);fill:var(--ink)}.fcc .lbl{font-weight:700;fill:var(--ink)}
+.fcc .seg{fill:none;stroke-width:28;transition:stroke-width .2s}.fcc .seg:hover{stroke-width:34}
+.fc-sub{margin:42px 0 14px;font-size:1.5rem}
+.fc-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.fc-tabs button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);background:#fff;font:700 .95rem var(--display);color:var(--ink);transition:.2s}
+.fc-tabs button::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.fc-tabs button:hover{transform:translateY(-2px);border-color:var(--c)}
+.fc-tabs button[aria-selected=true]{background:var(--c);border-color:var(--c);color:#fff}.fc-tabs button[aria-selected=true]::before{background:#fff}
+.fc-panel{margin-top:14px;border-top:5px solid var(--accent);display:grid;grid-template-columns:1.1fr 1fr;gap:26px}
+.fc-panel h4{font:800 1.05rem var(--display);margin:0 0 8px;color:var(--ink)}
+.fc-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.fc-mini div{padding:11px 13px;border-radius:14px;background:var(--tint)}.fc-mini small{display:block;font-size:.76rem;color:var(--muted);line-height:1.6}.fc-mini b{display:block;font:900 1.25rem var(--display);color:var(--accent)}
+.fc-hz{display:grid;gap:10px}
+.fc-hz>div{padding:12px 15px;border-radius:14px;border-inline-start:5px solid var(--accent);background:linear-gradient(90deg,var(--tint),#fff);transition:opacity .25s}
+.fc-hz>div.off{opacity:.38}.fc-hz strong{display:block;color:var(--accent);font-family:var(--display)}.fc-hz p{font-size:.93rem;color:#3d5a67;line-height:1.85}
+.fc-drv{margin-top:16px}.fc-drv ul{margin:6px 0 0;padding-inline-start:20px;color:#3d5a67;font-size:.92rem}.fc-drv li{padding:2px 0}
+.wk-chart{margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}.wk-chart strong{font-family:var(--display)}.wk-chart small{display:block;color:var(--muted);margin-bottom:6px}
+@media(max-width:1000px){.fc-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.fc-grid,.fc-panel{grid-template-columns:1fr}.fc-controls{grid-template-columns:1fr}.fc-legend{justify-content:flex-start}}
+@media(max-width:560px){.fc-mini{grid-template-columns:1fr}.fc-kpi b{font-size:1.6rem}}
+.fc-asm{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:12px 0}
+.fc-asm fieldset{margin:0;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--c) 40%,#fff);border-top:4px solid var(--c);border-radius:14px;display:grid;gap:8px}
+.fc-asm legend{font-weight:800;padding:0 6px}.fc-asm legend small{font-weight:400;color:var(--muted)}
+.fc-asm label{display:grid;gap:3px;font-size:.84rem;font-weight:700}.fc-asm input{width:100%}
+@media print{.fcc .ln{stroke-dashoffset:0;animation:none}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -350,7 +396,7 @@ body.modal-open{overflow:hidden}
 <div id="gate"><form id="gate-form" autocomplete="off"><h1>برق‌نیوز</h1><p>برای مشاهده نقشه راه، رمز ورود را وارد کنید.</p><input id="gate-pw" type="password" inputmode="numeric" aria-label="رمز ورود" autofocus><button type="submit">ورود</button><div class="err" id="gate-err" aria-live="polite"></div></form></div>
 <script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked');scrollTo(0,0)}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
 
-<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
+<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#forecast">پیش‌بینی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
 <header id="top" class="hero"><div class="wrap hero-grid">
 <div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1>هوش مصنوعی در خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری</a><a class="button alt" href="#timeline">برنامه اجرا</a></div>
 <dl class="stats"><div><dt>مسیر محصولی مستقل</dt><dd><b data-count="4">۴</b></dd></div><div><dt>هسته مشترک</dt><dd><b data-count="1">۱</b></dd></div><div><dt>هفته تا تحویل پایلوت‌ها</dt><dd><b data-count="10">۱۰</b></dd></div></dl></div>
@@ -524,6 +570,19 @@ body.modal-open{overflow:hidden}
 <div class="heading"><div class="kicker">برنامه اجرا</div><h2>زمان‌بندی و تحویل پیشنهادی</h2><p>شماره‌ها هفته‌های نسبی بعد از آغاز پروژه‌اند. روی هر بازه بزنید تا خروجی و شرط عبور آن را ببینید.</p></div>
 <div class="card"><div class="gantt-scroll" tabindex="0" aria-label="زمان‌بندی ده‌هفته‌ای"><div id="gantt" class="gantt"></div></div><div id="road-note" class="road-note" aria-live="polite"></div><p class="small">این برآورد مشروط به تحویل نمونه‌های قابل استفاده، ظرفیت تیم و هماهنگی با ایران‌سامانه است.</p><details class="spec"><summary>پیش‌نیازهای تحویل و هزینه اجرا</summary><dl><div><dt>شروع ساخت</dt><dd>نمونه واقعی هر مسیر، مالک پذیرش و محیط آزمایشی تعیین شوند. مالک سایت روش خواندن آرشیو و نمایش ویجت را مشخص کند.</dd></div><div><dt>عبور از پایلوت</dt><dd>خروجی‌های آزمون با داده مرجع ثبت و مالک هر مسیر آن‌ها را تأیید کند. دسترسی انتشار و اتصال تلفنی پس از آزمون جداگانه فعال شوند.</dd></div><div><dt>مبنای برآورد هزینه</dt><dd>راه‌اندازی هسته یک ردیف مشترک دارد. توسعه و آزمون هر ماژول جدا برآورد می‌شود. هزینه جاری از دقیقه رسانه و تماس، تعداد درخواست یا گزارش و ذخیره‌سازی تخمین زده می‌شود.</dd></div></dl></details></div>
 </div></section>
+<section id="forecast" class="band" aria-labelledby="forecast-title"><div class="wrap">
+<div class="heading"><div class="kicker">پیش‌بینی و دستاورد</div><h2 id="forecast-title">بعد از این مسیرها چه می‌شود؟</h2><p>یک مدل ساده ۱۲ ماهه که نشان می‌دهد هر مسیر چه زمانی به ظرفیت می‌رسد، چقدر کار دستی کم می‌کند و چه دستاوردی تحویل می‌دهد.</p></div>
+<p class="callout"><strong>این اعداد قطعی نیستند</strong> · ظرفیت‌ها و زمان صرفه‌جویی «فرض نمونه» برای گفت‌وگوی جلسه‌اند و پس از پایلوت با داده واقعی برق‌نیوز جایگزین می‌شوند. فرض‌ها را از کاشی «فرض‌های مدل» تغییر دهید.</p>
+<div class="card fc-controls"><div class="fc-ctl"><span class="fc-lab">سناریو</span><div class="fc-chips" id="fc-scn"><button type="button" data-s="low">محتاطانه</button><button type="button" data-s="base" aria-pressed="true">پایه</button><button type="button" data-s="high">خوش‌بینانه</button></div></div><label class="fc-ctl"><span class="fc-lab">افق پیش‌بینی: <output id="fc-h-out">۱۲ ماه</output></span><input id="fc-h" type="range" min="6" max="24" step="3" value="12"></label><div class="fc-legend" id="fc-legend"></div>
+<details class="spec"><summary>فرض‌های مدل (قابل ویرایش)</summary><p>هر مسیر یک ظرفیت ماهانه در حالت بالغ، یک زمان صرفه‌جویی برای هر خروجی و یک ماه شروع دارد. نمودارها فوری به‌روز می‌شوند.</p><div id="fc-inputs"></div><button type="button" class="button alt" id="fc-reset">بازنشانی فرض‌ها</button></details></div>
+<div class="fc-kpis" id="fc-kpis"></div>
+<div class="fc-grid"><figure class="card fc-chart"><figcaption><strong>منحنی بلوغ هر مسیر</strong><small>هر مسیر از چند درصد ظرفیت نهایی خود در هر ماه کار می‌کند.</small></figcaption><svg class="fcc" id="fc-a" viewBox="0 0 560 270" role="img" aria-label="منحنی بلوغ مسیرها"></svg></figure>
+<figure class="card fc-chart"><figcaption><strong>ساعت کار صرفه‌جویی‌شده در ماه</strong><small>سهم هر مسیر از کار دستی که ماهانه کم می‌شود.</small></figcaption><svg class="fcc" id="fc-b" viewBox="0 0 560 270" role="img" aria-label="ساعت صرفه‌جویی ماهانه"></svg></figure>
+<figure class="card fc-chart"><figcaption><strong>مجموع ساعت صرفه‌جویی‌شده</strong><small>خط پررنگ سناریوی انتخابی؛ سایه فاصله محتاطانه تا خوش‌بینانه.</small></figcaption><svg class="fcc" id="fc-c" viewBox="0 0 560 270" role="img" aria-label="مجموع ساعت صرفه‌جویی"></svg></figure>
+<figure class="card fc-chart"><figcaption><strong>سهم مسیرها از کل صرفه‌جویی</strong><small>تا پایان افق انتخاب‌شده.</small></figcaption><svg class="fcc" id="fc-d" viewBox="0 0 560 270" role="img" aria-label="سهم مسیرها"></svg></figure></div>
+<h3 class="fc-sub">پیش‌بینی و دستاورد هر هسته و مسیر</h3>
+<div class="fc-tabs" role="tablist" id="fc-tabs"></div><div class="card fc-panel" id="fc-panel" role="tabpanel" aria-live="polite"></div>
+</div></section>
 <section id="integration" class="band white"><div class="wrap">
 <div class="heading"><div class="kicker">اتصال و بهره‌برداری</div><h2>جایگاه ایران‌سامانه</h2><p>برق‌نیوز بخش آموزش، آرشیو و RSS عمومی دارد و ایران‌سامانه در پایگاه به‌عنوان طراح و تولیدکننده معرفی شده است. امکانات نوشتن در سامانه و دسترسی ماشینی باید با مالک سایت بررسی شوند.</p></div>
 <div class="decision-grid"><div class="card"><h3>دسترسی خواندن</h3><p>دریافت نمونه خروجی آرشیو و اطلاعات دوره، شامل شناسه، نشانی و تاریخ. بررسی پوشش زمانی و شیوه به‌روزرسانی.</p></div><div class="card"><h3>نمایش و انتشار</h3><p>درج ویجت یا صفحه مستقل برای پاسخ‌گو. دریافت فایل یا ثبت پیش‌نویس در سامانه خبر طبق امکان اتصال تأییدشده.</p></div></div>
@@ -604,6 +663,7 @@ highlightLink();
     history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     delivery:'<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-3 3-2.5-.5-.5-2.5z"/>',
     acceptance:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    forecast:'<path d="M3 17l5-5 4 3 8-9"/><path d="M15 6h5v5"/>',
     timeline:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
     integration:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
     academy:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.500 6-3v-4.500"/>',
@@ -630,7 +690,7 @@ highlightLink();
   const MAP = [
     ["معماری", "#14a58a", [["core","هسته مشترک","یک پایه فنی برای چهار محصول"],["dna","DNA محصول","شش اصل مشترک کیفیت و اعتماد"]]],
     ["چهار محصول", "#7a4fd0", [["finance","طرح اقتصادی","از فرض‌ها تا گزارش PDF"],["content","تولید محتوا","از ضبط جلسه تا بسته انتشار"],["support","پاسخ‌گویی","پاسخ مستند به متقاضیان دوره"],["history","آرشیو تاریخی","رویدادهای صنعت برق، با شاهد"]]],
-    ["اجرا و تحویل", "#4f5bd5", [["delivery","برنامه ساخت","یک اجرا، از ورودی تا نتیجه"],["acceptance","آزمون تحویل","معیار پذیرش قابل پیگیری"],["timeline","زمان‌بندی","برنامه ده‌هفته‌ای"]]],
+    ["اجرا و تحویل", "#4f5bd5", [["delivery","برنامه ساخت","یک اجرا، از ورودی تا نتیجه"],["acceptance","آزمون تحویل","معیار پذیرش قابل پیگیری"],["timeline","زمان‌بندی","برنامه ده‌هفته‌ای"],["forecast","پیش‌بینی","دستاورد هر مسیر تا ۱۲ ماه"]]],
     ["توسعه و تصمیم", "#c58a10", [["integration","ایران‌سامانه","اتصال و بهره‌برداری"],["academy","آموزش مدیران","از مطالعه موردی تا پروژه"],["decisions","تصمیم‌های جلسه","آنچه باید قطعی شود"]]]
   ];
   const mapSec = document.createElement("section");
@@ -1005,6 +1065,151 @@ function renderAcceptance() {
 acceptancePath.addEventListener("change", renderAcceptance);
 renderAcceptance();
 
+</script>
+<script>
+(function(){
+"use strict";
+const $ = id => document.getElementById(id);
+const fa = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 0}), fa1 = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 1});
+const DEF = () => ({
+  routes: [
+    {id:"finance", name:"طرح اقتصادی", c:"#0d8a6a", unit:"گزارش مالی تأییدشده", cap:6, min:240, start:2, half:4},
+    {id:"content", name:"تولید محتوا", c:"#7a4fd0", unit:"بسته انتشار", cap:30, min:45, start:3.5, half:4.5},
+    {id:"support", name:"پاسخ‌گویی", c:"#1f7bd0", unit:"پاسخ مستند", cap:800, min:5, start:2, half:2.5},
+    {id:"history", name:"آرشیو تاریخی", c:"#d0741f", unit:"گزیده تاریخی تأییدشده", cap:30, min:30, start:3.5, half:3.5}
+  ], reuse: [55, 45, 40]
+});
+let M = DEF();
+const SC = {low:{k:.6, d:1.5}, base:{k:1, d:0}, high:{k:1.4, d:-.5}};
+let scn = "base", HZ = 12, tab = "core";
+const ramp = (m, r, s) => { const st = r.start + SC[s].d, L = x => 1 / (1 + Math.exp(-(x - (st + r.half)) / (r.half * .37))); return m <= st ? 0 : Math.max(0, (L(m) - L(st)) / (1 - L(st))); };
+const out = (m, r, s) => r.cap * SC[s].k * ramp(m, r, s);
+const rate = (m, r, s) => out(m, r, s) * r.min / 60;
+const steps = () => { const a = []; for (let m = 0; m <= HZ + 1e-9; m += .5) a.push(m); return a; };
+const cum = (r, s) => { let t = 0; return steps().map(m => (t += rate(m, r, s) * .5)); };
+const cumAll = s => { const parts = M.routes.map(r => cum(r, s)); return parts[0].map((_, i) => parts.reduce((a, p) => a + p[i], 0)); };
+const monthTo = (r, f, s) => { for (let m = 0; m <= 48; m += .1) if (ramp(m, r, s) >= f) return m; return null; };
+
+const W = 560, H = 270, L = 54, Rr = 16, T = 16, B = 38;
+const px = m => L + (W - L - Rr) * m / HZ, py = (v, mx) => T + (H - T - B) * (1 - v / mx);
+const nice = v => { if (v <= 0) return 1; const p = Math.pow(10, Math.floor(Math.log10(v))), n = v / p; return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p; };
+const axes = (mx, fmt) => { let s = ""; for (let i = 0; i <= 4; i++) { const v = mx * i / 4, y = py(v, mx); s += '<line class="g" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + fmt(v) + '</text>'; }
+  for (let m = 0; m <= HZ; m += 3) s += '<text x="' + px(m) + '" y="' + (H - 16) + '" text-anchor="middle">' + fa.format(m) + '</text>';
+  return s + '<text x="' + (W - Rr) + '" y="' + (H - 2) + '" text-anchor="end">ماه از شروع پروژه</text>'; };
+const path = (pts, mx) => pts.map((p, i) => (i ? "L" : "M") + px(p[0]).toFixed(1) + " " + py(p[1], mx).toFixed(1)).join("");
+const pairs = a => steps().map((m, i) => [m, a[i]]);
+const area = (up, lo, mx) => path(up, mx) + lo.slice().reverse().map(p => "L" + px(p[0]).toFixed(1) + " " + py(p[1], mx).toFixed(1)).join("") + "Z";
+
+function chartA() {
+  let s = axes(100, v => fa.format(v) + "٪");
+  M.routes.forEach((r, i) => { const pts = steps().map(m => [m, ramp(m, r, scn) * 100]); s += '<path class="ln" style="stroke:' + r.c + ';animation-delay:' + i * .12 + 's" d="' + path(pts, 100) + '"/>'; });
+  $("fc-a").innerHTML = s;
+}
+function chartB() {
+  const rates = M.routes.map(r => steps().map(m => rate(m, r, scn)));
+  const tops = steps().map((_, i) => rates.reduce((a, r) => a + r[i], 0)), mx = nice(Math.max(...tops) * 1.05);
+  let s = axes(mx, v => fa.format(v)), low = steps().map(() => 0);
+  M.routes.forEach((r, k) => { const up = low.map((v, i) => v + rates[k][i]); s += '<path class="ar" style="animation-delay:' + k * .1 + 's" fill="' + r.c + '" d="' + area(pairs(up), pairs(low), mx) + '"/>'; low = up; });
+  $("fc-b").innerHTML = s;
+}
+function chartC() {
+  const lo = cumAll("low"), ba = cumAll(scn), hi = cumAll("high"), mx = nice(Math.max(...hi) * 1.05);
+  let s = axes(mx, v => fa.format(v)) + '<path class="band" fill="#5f8a12" d="' + area(pairs(hi), pairs(lo), mx) + '"/><path class="ln" style="stroke:#5f8a12" d="' + path(pairs(ba), mx) + '"/>';
+  [3, 6, 12, 18, 24].filter(m => m <= HZ).forEach(m => { const i = m * 2, x = px(m), y = py(ba[i], mx); s += '<circle class="dot" cx="' + x + '" cy="' + y + '" r="6" fill="#5f8a12"/><text class="lbl" x="' + x + '" y="' + (y - 12) + '" text-anchor="middle">' + fa.format(Math.round(ba[i])) + '</text>'; });
+  $("fc-c").innerHTML = s;
+}
+function chartD() {
+  const vals = M.routes.map(r => cum(r, scn).pop()), tot = vals.reduce((a, b) => a + b, 0) || 1, rad = 66, C = 2 * Math.PI * rad; let acc = 0, s = '<circle cx="150" cy="135" r="' + rad + '" fill="none" stroke="#eef2ee" stroke-width="28"/>';
+  M.routes.forEach((r, i) => { const len = vals[i] / tot * C; s += '<circle class="seg" cx="150" cy="135" r="' + rad + '" stroke="' + r.c + '" stroke-dasharray="' + len + ' ' + (C - len) + '" stroke-dashoffset="' + -acc + '" transform="rotate(-90 150 135)"><title>' + r.name + '</title></circle>'; acc += len; });
+  s += '<text class="big" x="150" y="138" text-anchor="middle">' + fa.format(Math.round(tot)) + '</text><text x="150" y="160" text-anchor="middle">ساعت در کل</text>';
+  M.routes.forEach((r, i) => { const y = 78 + i * 44; s += '<rect x="520" y="' + (y - 11) + '" width="16" height="16" rx="5" fill="' + r.c + '"/><text class="lbl" x="508" y="' + y + '" text-anchor="end">' + r.name + '</text><text x="508" y="' + (y + 18) + '" text-anchor="end">' + fa.format(Math.round(vals[i] / tot * 100)) + '٪ · ' + fa.format(Math.round(vals[i])) + ' ساعت</text>'; });
+  $("fc-d").innerHTML = s;
+}
+function kpis() {
+  const tot = s => cumAll(s).pop(), mo = s => M.routes.reduce((a, r) => a + rate(HZ, r, s), 0);
+  const t80 = s => Math.max(...M.routes.map(r => monthTo(r, .8, s) || 99));
+  const fm = v => v > 48 ? "—" : fa1.format(v);
+  const cards = [
+    ["ساعت صرفه‌جویی تا پایان افق", fa.format(Math.round(tot(scn))), "بازه: " + fa.format(Math.round(tot("low"))) + " تا " + fa.format(Math.round(tot("high"))), "#5f8a12"],
+    ["ساعت صرفه‌جویی در ماهِ آخر", fa.format(Math.round(mo(scn))), "بازه: " + fa.format(Math.round(mo("low"))) + " تا " + fa.format(Math.round(mo("high"))), "#0d8a6a"],
+    ["معادل نیروی تمام‌وقت", fa1.format(mo(scn) / 160), "هر نفر ≈ ۱۶۰ ساعت در ماه", "#1f7bd0"],
+    ["ماه رسیدن همه مسیرها به ۸۰٪ ظرفیت", fm(t80(scn)), "محتاطانه " + fm(t80("low")) + " · خوش‌بینانه " + fm(t80("high")), "#d0741f"]
+  ];
+  $("fc-kpis").innerHTML = cards.map(c => '<div class="fc-kpi" style="--k:' + c[3] + '"><small>' + c[0] + '</small><b>' + c[1] + '</b><em>' + c[2] + '</em></div>').join("");
+}
+
+const ACH = {
+  core: {h:[["هسته با ثبت اجرا، نقش، نسخه و ردیابی در اولین پایلوت راه می‌افتد.","شناسه اجرا، ثبت خطا و بازپخش کنترل‌شده فعال است."],["مسیر دوم و سوم روی همان قرارداد سوار می‌شوند.","کار جدید هر مسیر فقط ماژول تخصصی آن است."],["چهار مسیر روی یک هسته با شیوه یکسان تأیید و ثبت رخداد کار می‌کنند.","افزودن مسیر تازه با قاعده DNA ممکن است، بی‌آنکه پایه دوباره ساخته شود."]],
+    d:["ظرفیت جدا برای صف رسانه و پاسخ‌گویی","روشن‌شدن روش دسترسی ایران‌سامانه","تعیین مالک پذیرش برای هر مسیر"]},
+  finance: {h:[["گزارش PDF فارسی با نمودار سناریوها برای مدل خورشیدی، منطبق با مدل اکسل مرجع در تلورانس مصوب."],["مدل برای انواع طرح و ثبت نسخه‌دار فرض‌ها همراه با منبع هر فرض."],["مقایسه چند پروژه و بسته بودجه‌بندی برای مدیران توزیع."]],
+    d:["تأیید مسئول مالی برای نرخ تنزیل و گردکردن","به‌روزرسانی تعرفه و هزینه فقط پس از تأیید","کامل‌بودن مفروضات ورودی"]},
+  content: {h:[["بسته انتشار برای یک جلسه، یک قالب کلیپ عمودی و یک کانال؛ با زمان تولید و میزان اصلاح اندازه‌گیری‌شده."],["آرشیو چند دوره و نسخه‌های متفاوت برای شبکه‌ها."],["تقویم انتشار، و در صورت دسترسی، انتشار خودکار تأییدشده."]],
+    d:["مجوز انتشار رسانه","دسترسی کانال انتشار؛ وگرنه انتشار دستی از پنل","تأیید هر بسته توسط مسئول محتوا"]},
+  support: {h:[["پاسخ‌گوی وب برای یک دوره، با دقت، پوشش ارجاع و زمان پاسخ اندازه‌گیری‌شده."],["چند دوره با کاتالوگ نسخه‌دار و ارجاع قابل پیگیری."],["کانال اپ و تلفن، پس از قبولی آزمون کانال و ارجاع."]],
+    d:["اعتبار و تازگی اطلاعات دوره‌ها","امکان انتقال تماس و کیفیت صوت فارسی","توافق آستانه‌ها با تیم آموزش"]},
+  history: {h:[["گزیده روزانه با تاریخ وقوع، شاهد و لینک معتبر برای نمونه آرشیو."],["افزودن منابع رسمی طبق دسترسی و ارسال روزانه پیش‌نویس."],["مجموعه مطالعات موردی از وقایع دارای سند، برای آموزش مدیران."]],
+    d:["روش خواندن آرشیو و درج ویجت با ایران‌سامانه","پوشش زمانی آرشیو","تأیید سردبیر برای هر پیش‌نویس"]}
+};
+const li = a => a.map(x => "<p>" + x + "</p>").join("");
+function horizons(k) { return '<div class="fc-hz">' + [3, 6, 12].map((m, i) => '<div class="' + (m > HZ ? "off" : "") + '"><strong>تا ' + fa.format(m) + ' ماه</strong>' + li(ACH[k].h[i]) + '</div>').join("") + '</div><div class="fc-drv"><h4>چه چیزی این پیش‌بینی را تغییر می‌دهد؟</h4><ul>' + ACH[k].d.map(x => "<li>" + x + "</li>").join("") + '</ul></div>'; }
+
+function routeChart(r) {
+  const mx = nice(r.cap * SC.high.k * 1.05);
+  const f = a => pairs(steps().map(m => out(m, r, a))), lo = f("low"), ba = f(scn), hi = f("high");
+  let s = axes(mx, v => fa.format(v)) + '<path class="band" fill="' + r.c + '" d="' + area(hi, lo, mx) + '"/><path class="ln" style="stroke:' + r.c + '" d="' + path(ba, mx) + '"/>';
+  return '<svg class="fcc" viewBox="0 0 560 270" role="img" aria-label="خروجی ماهانه ' + r.name + '">' + s + '</svg>';
+}
+function coreChart() {
+  const w = [100, ...M.reuse], mxv = 100, bw = 38, gap = 100; let s = "";
+  for (let i = 0; i <= 4; i++) { const v = 25 * i, y = T + (H - T - B) * (1 - v / mxv); s += '<line class="g" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + fa.format(v) + '</text>'; }
+  w.forEach((v, i) => { const x = L + 28 + i * 124, h1 = (H - T - B) * 1, h2 = (H - T - B) * v / mxv, y0 = T + (H - T - B);
+    s += '<rect x="' + x + '" y="' + (y0 - h1) + '" width="' + bw + '" height="' + h1 + '" rx="8" fill="#c9d6d1"/><rect x="' + (x + bw + 6) + '" y="' + (y0 - h2) + '" width="' + bw + '" height="' + h2 + '" rx="8" fill="#14a58a"/><text class="lbl" x="' + (x + bw + 25) + '" y="' + (y0 - h2 - 7) + '" text-anchor="middle">' + fa.format(v) + '</text><text x="' + (x + bw + 3) + '" y="' + (H - 16) + '" text-anchor="middle">مسیر ' + fa.format(i + 1) + '</text>'; });
+  s += '<rect x="' + (W - 230) + '" y="2" width="12" height="12" rx="4" fill="#c9d6d1"/><text x="' + (W - 212) + '" y="13">بدون هسته مشترک</text><rect x="' + (W - 108) + '" y="2" width="12" height="12" rx="4" fill="#14a58a"/><text x="' + (W - 90) + '" y="13">با هسته مشترک</text>';
+  return '<svg class="fcc" viewBox="0 0 560 270" role="img" aria-label="کار نسبی هر مسیر با و بدون هسته">' + s + '</svg>';
+}
+function panel() {
+  const el = $("fc-panel");
+  if (tab === "core") {
+    const sv = Math.round((400 - (100 + M.reuse.reduce((a, b) => a + b, 0))) / 4);
+    el.style.setProperty("--accent", "#14a58a"); el.style.setProperty("--tint", "#e1f5f0");
+    el.innerHTML = '<div><h4>کار نسبی ساخت هر مسیر (شاخص فرضی، مسیر اول = ۱۰۰)</h4><div class="fc-mini"><div><small>صرفه‌جویی کار مهندسی در ۴ مسیر</small><b>' + fa.format(sv) + '٪</b></div><div><small>مسیر روی یک قرارداد</small><b>۴</b></div><div><small>ساخت پایه</small><b>یک بار</b></div></div>' + coreChart() + '</div><div>' + horizons("core") + '</div>';
+  } else {
+    const r = M.routes.find(x => x.id === tab), h50 = monthTo(r, .5, scn);
+    el.style.setProperty("--accent", r.c); el.style.setProperty("--tint", "color-mix(in srgb," + r.c + " 12%,#fff)");
+    el.innerHTML = '<div><h4>' + r.unit + ' در هر ماه (سایه: محتاطانه تا خوش‌بینانه)</h4><div class="fc-mini"><div><small>خروجی ماهانه در پایان افق</small><b>' + fa.format(Math.round(out(HZ, r, scn))) + '</b></div><div><small>ساعت صرفه‌جویی در ماه</small><b>' + fa.format(Math.round(rate(HZ, r, scn))) + '</b></div><div><small>ماه رسیدن به نیمی از ظرفیت</small><b>' + (h50 ? fa1.format(h50) : "—") + '</b></div></div>' + routeChart(r) + '</div><div>' + horizons(tab) + '</div>';
+  }
+}
+function tabs() {
+  const items = [{id:"core", name:"هسته مشترک", c:"#14a58a"}, ...M.routes];
+  $("fc-tabs").innerHTML = items.map(t => '<button type="button" role="tab" style="--c:' + t.c + '" data-t="' + t.id + '" aria-selected="' + (t.id === tab) + '">' + t.name + '</button>').join("");
+}
+function renderAll() { chartA(); chartB(); chartC(); chartD(); kpis(); tabs(); panel(); }
+
+$("fc-legend").innerHTML = M.routes.map(r => '<span style="--c:' + r.c + '"><i></i>' + r.name + '</span>').join("");
+$("fc-scn").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; scn = b.dataset.s; [...$("fc-scn").children].forEach(x => x.setAttribute("aria-pressed", String(x === b))); renderAll(); });
+$("fc-h").addEventListener("input", e => { HZ = +e.target.value; $("fc-h-out").textContent = fa.format(HZ) + " ماه"; renderAll(); });
+$("fc-tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; tabs(); panel(); });
+
+function inputs() {
+  const row = (lab, id, v, min, max, step) => '<label>' + lab + '<input type="number" data-k="' + id + '" value="' + v + '" min="' + min + '" max="' + max + '" step="' + step + '"></label>';
+  $("fc-inputs").innerHTML = '<div class="fc-asm">' + M.routes.map((r, i) => '<fieldset style="--c:' + r.c + '"><legend>' + r.name + ' <small>(' + r.unit + ')</small></legend>' + row("ظرفیت ماهانه (بالغ)", i + ":cap", r.cap, 1, 5000, "any") + row("دقیقه کار دستی هر خروجی", i + ":min", r.min, 1, 2000, "any") + row("ماه شروع بهره‌برداری", i + ":start", r.start, 0, 12, 0.5) + row("ماه تا رسیدن به نیمی از ظرفیت", i + ":half", r.half, 1, 12, 0.5) + '</fieldset>').join("") +
+    '<fieldset style="--c:#14a58a"><legend>هسته مشترک <small>(کار نسبی مسیرهای ۲ تا ۴، درصد)</small></legend>' + M.reuse.map((v, i) => row("مسیر " + fa.format(i + 2), "reuse:" + i, v, 10, 100, 1)).join("") + '</fieldset></div>';
+}
+$("fc-inputs").addEventListener("input", e => { const t = e.target; if (!t.dataset.k) return; const v = parseFloat(t.value); if (!(v >= +t.min && v <= +t.max)) return; const [a, b] = t.dataset.k.split(":"); if (a === "reuse") M.reuse[+b] = v; else M.routes[+a][b] = v; renderAll(); });
+$("fc-reset").addEventListener("click", () => { M = DEF(); inputs(); renderAll(); });
+inputs(); renderAll();
+
+/* نمودار مسیرهای فعال در هر هفته (از همان برنامه زمان‌بندی) */
+try {
+  const card = document.querySelector("#timeline .card"), host = document.createElement("div"); host.className = "wk-chart";
+  const cols = ["#8a9d98", "#0d8a6a", "#1f7bd0", "#7a4fd0", "#d0741f"], bw = 38, gp = 14, Wk = 560, Hk = 190, y0 = 150, u = 44;
+  let s = "";
+  for (let i = 0; i <= 2; i++) { const y = y0 - i * u; s += '<line class="g" x1="40" x2="' + (Wk - 8) + '" y1="' + y + '" y2="' + y + '"/><text x="30" y="' + (y + 4) + '" text-anchor="end">' + fa.format(i) + '</text>'; }
+  for (let w = 1; w <= 10; w++) { let k = 0; const x = 48 + (w - 1) * (bw + gp); plan.forEach((p, i) => { if (w >= p[1] && w <= p[2]) { s += '<rect x="' + x + '" y="' + (y0 - (k + 1) * u + 2) + '" width="' + bw + '" height="' + (u - 4) + '" rx="8" fill="' + cols[i] + '"><title>' + p[0] + '</title></rect>'; k++; } }); s += '<text x="' + (x + bw / 2) + '" y="172" text-anchor="middle">' + fa.format(w) + '</text>'; }
+  host.innerHTML = '<strong>چند مسیر در هر هفته فعال است؟</strong><small>بر اساس همین برنامه: از هفته سوم تا دهم، همزمان دو مسیر کار می‌کنند.</small><svg class="fcc" viewBox="0 0 560 190" role="img" aria-label="مسیرهای فعال در هر هفته">' + s + '</svg><div class="fc-legend" style="justify-content:flex-start;margin-top:8px">' + plan.map((p, i) => '<span style="--c:' + cols[i] + '"><i></i>' + p[0] + '</span>').join("") + '</div>';
+  card.querySelector(".gantt-scroll").after(host);
+} catch (e) {}
+})();
 </script>
 </body>
 </html>
