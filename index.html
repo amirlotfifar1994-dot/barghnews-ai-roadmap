@@ -385,6 +385,17 @@ body.modal-open{overflow:hidden}
 .fc-asm fieldset{margin:0;padding:12px 14px 14px;border:1px solid color-mix(in srgb,var(--c) 40%,#fff);border-top:4px solid var(--c);border-radius:14px;display:grid;gap:8px}
 .fc-asm legend{font-weight:800;padding:0 6px}.fc-asm legend small{font-weight:400;color:var(--muted)}
 .fc-asm label{display:grid;gap:3px;font-size:.84rem;font-weight:700}.fc-asm input{width:100%}
+/* اسلایدر ناوبری */
+.links-wrap{position:relative;flex:1;min-width:0;padding-bottom:0}
+.links-wrap .links{width:100%;scrollbar-width:none;-ms-overflow-style:none}
+.links::-webkit-scrollbar{display:none}
+.links-track{display:none;position:absolute;inset-inline:6px;bottom:1px;height:14px;cursor:pointer;touch-action:none}
+.links-wrap.can-scroll{padding-bottom:12px}.links-wrap.can-scroll .links-track{display:block}
+.links-track::before{content:"";position:absolute;inset-inline:0;top:5px;height:4px;border-radius:4px;background:#0f2a3516}
+nav.at-top .links-track::before{background:#ffffff26}
+.links-thumb{position:absolute;top:3px;height:8px;border-radius:8px;background:linear-gradient(90deg,var(--teal2),var(--gold));box-shadow:0 2px 8px -2px var(--teal2);transition:height .2s,top .2s}
+.links-track:hover .links-thumb,.links-track.drag .links-thumb{top:1px;height:12px}
+@media(max-width:650px){.links-wrap{order:3;flex-basis:100%}}
 @media print{.fcc .ln{stroke-dashoffset:0;animation:none}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
@@ -1209,6 +1220,32 @@ try {
   host.innerHTML = '<strong>چند مسیر در هر هفته فعال است؟</strong><small>بر اساس همین برنامه: از هفته سوم تا دهم، همزمان دو مسیر کار می‌کنند.</small><svg class="fcc" viewBox="0 0 560 190" role="img" aria-label="مسیرهای فعال در هر هفته">' + s + '</svg><div class="fc-legend" style="justify-content:flex-start;margin-top:8px">' + plan.map((p, i) => '<span style="--c:' + cols[i] + '"><i></i>' + p[0] + '</span>').join("") + '</div>';
   card.querySelector(".gantt-scroll").after(host);
 } catch (e) {}
+})();
+</script>
+<script>
+(function(){
+  const links = document.querySelector("nav .links"); if (!links) return;
+  const wrap = document.createElement("div"); wrap.className = "links-wrap";
+  links.before(wrap); wrap.append(links);
+  const track = document.createElement("div"), thumb = document.createElement("div");
+  track.className = "links-track"; thumb.className = "links-thumb"; track.append(thumb); wrap.append(track);
+  const max = () => links.scrollWidth - links.clientWidth;
+  const update = () => {
+    const m = max(), can = m > 4; wrap.classList.toggle("can-scroll", can); if (!can) return;
+    const tw = track.clientWidth, w = Math.max(44, tw * links.clientWidth / links.scrollWidth);
+    const p = Math.min(1, Math.abs(links.scrollLeft) / m);
+    thumb.style.width = w + "px"; thumb.style.insetInlineStart = (p * (tw - w)) + "px";
+  };
+  const seek = e => {
+    const r = track.getBoundingClientRect(), w = thumb.offsetWidth;
+    const f = Math.min(1, Math.max(0, (r.right - e.clientX - w / 2) / (r.width - w)));
+    links.scrollLeft = -f * max();
+  };
+  track.addEventListener("pointerdown", e => { track.setPointerCapture(e.pointerId); track.classList.add("drag"); seek(e); });
+  track.addEventListener("pointermove", e => { if (track.classList.contains("drag")) seek(e); });
+  ["pointerup", "pointercancel"].forEach(t => track.addEventListener(t, () => track.classList.remove("drag")));
+  links.addEventListener("scroll", update, {passive: true}); addEventListener("resize", update);
+  update(); setTimeout(update, 400);
 })();
 </script>
 </body>
