@@ -569,6 +569,52 @@ nav.at-top .links a[aria-current]{box-shadow:inset 0 -2px 0 var(--mint)}
 .to-top{position:fixed;inset-inline-end:18px;bottom:18px;z-index:18;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.2rem;box-shadow:0 8px 24px -10px #0b1f2a55;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
 .to-top.show{opacity:1;pointer-events:auto;transform:none}.to-top:hover{background:var(--ink);color:#fff}
 @media print{.to-top{display:none}}
+/* ===== نسخه ۷: فشرده، دقیق، انیمیشن‌محور ===== */
+body{font-size:1rem;line-height:1.9}
+.band{padding-block:clamp(44px,5.5vw,76px)}
+.heading{margin-bottom:28px}
+.heading>.ico{width:48px;height:48px;border-radius:14px;margin-bottom:12px}.ico svg{width:24px;height:24px}
+.heading h2{font-size:clamp(1.5rem,2.6vw,2.05rem)}
+.heading p{font-size:1rem;line-height:1.95}
+.card{padding:clamp(14px,2vw,22px)}
+.arch{padding:16px 18px;border-radius:14px}
+.flow{gap:16px}.flow li{padding:14px 12px 12px}.flow li small{font-size:.82rem}
+.route-grid{gap:18px;margin-top:18px}
+.tiles{gap:10px;margin-top:10px}
+.tile{padding:10px 13px;gap:11px;border-radius:12px}.t-ico{width:38px;height:38px;border-radius:11px}.t-ico svg{width:19px;height:19px}.t-body strong{font-size:.93rem}.t-body small{font-size:.76rem}.t-go{width:26px;height:26px;font-size:.85rem}
+.map-groups{gap:22px}.map-group{gap:9px}.map-card{padding:10px 12px;gap:11px;border-radius:12px}.mc-ico{width:38px;height:38px;border-radius:11px}.mc-ico svg{width:19px;height:19px}.map-card strong{font-size:.93rem}.map-card small{font-size:.74rem}
+.fc-kpis{gap:10px;margin:14px 0}.fc-kpi{padding:13px 14px;border-radius:14px}.fc-kpi b{font-size:1.6rem}.fc-kpi small{font-size:.78rem}
+.fc-sub{margin:30px 0 12px;font-size:1.2rem}
+.fc-grid{gap:14px}.fc-chart{padding:14px 16px 8px}
+.dna-rules article{padding:18px 18px}.dna-rules h3{font-size:1rem}
+.build-list{gap:12px}.build-list li{padding:54px 12px 14px;border-radius:14px}.build-list li::before{width:36px;height:36px;font-size:1rem;top:11px}
+.core-grid>div{padding:18px 18px}
+.layer{padding:10px 4px}
+.compare{margin-top:18px}
+.stats{margin-top:26px}.stats>div{padding:12px 14px}.stats b{font-size:1.9rem}
+.hero-grid{padding-block:clamp(36px,5.5vw,76px)}
+.callout{padding:11px 14px;font-size:.95rem}
+details p,details ul,.m-body p,.m-body dd{font-size:.95rem}
+/* انیمیشن ورود پله‌ای */
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+@keyframes popin{from{opacity:0;transform:scale(.55) rotate(-8deg)}}
+@keyframes linew{from{width:0}}
+@keyframes ringp{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accent,var(--teal)) 50%,transparent)}14%{box-shadow:0 0 0 9px transparent}100%{box-shadow:0 0 0 0 transparent}}
+@keyframes growx{from{transform:scaleX(0)}}
+:where([data-stagger]:not(.in-view))>*{opacity:0}
+:where([data-stagger].in-view)>*{animation:up .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),14)*55ms)}
+.heading.in .ico{animation:popin .65s cubic-bezier(.3,1.5,.5,1) both}
+.heading.in .kicker::before,.heading.in .kicker::after{animation:linew .7s .2s cubic-bezier(.2,.7,.2,1) both}
+.flow li::before{animation:ringp 6.5s ease-out infinite;animation-delay:calc(var(--i,0)*.9s + 1s)}
+.gantt button{transform-origin:right}
+#gantt.in-view button{animation:growx .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(min(var(--i,0),30)*28ms)}
+:where(.fcc:not(.play),.chart:not(.play)) *{animation-play-state:paused!important}
+.tile:hover .t-ico svg,.map-card:hover .mc-ico svg{animation:wig .5s}
+@keyframes wig{30%{transform:rotate(-12deg) scale(1.1)}65%{transform:rotate(8deg)}}
+.network{transition:transform .25s ease-out;transform:translate(calc(var(--px,0)*10px),calc(var(--py,0)*8px))}
+.constellation .links path{animation-duration:1.1s}
+@media print{[data-stagger]>*{opacity:1!important;animation:none!important}}
+.presenter [data-stagger]>*{opacity:1}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -1423,6 +1469,27 @@ try {
 })();
 </script>
 <script>(function(){const b=document.createElement('button');b.className='to-top';b.type='button';b.setAttribute('aria-label','بازگشت به بالا');b.textContent='↑';b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(b);addEventListener('scroll',()=>b.classList.toggle('show',scrollY>900),{passive:true});})();</script>
+<script>
+(function(){
+  const sel = ".tiles,.map-groups,.map-group,.flow,.fc-kpis,.build-list,.dna-rules,.core-grid,.layers,.fc-grid,.decision-grid,.stats,#gantt,.compare,.contract-run,.fc-hz,.fc-mini,.numbers,.checklist";
+  const io = "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in-view"); io.unobserve(e.target); } }), {threshold: .12, rootMargin: "0px 0px -6% 0px"}) : null;
+  const prep = root => root.querySelectorAll(sel).forEach(c => {
+    if (c.dataset.stagger != null) return; c.dataset.stagger = "";
+    [...c.children].forEach((k, i) => k.style.setProperty("--i", i));
+    if (io) io.observe(c); else c.classList.add("in-view");
+  });
+  prep(document);
+  setTimeout(() => prep(document), 600);
+  /* #gantt و جدول‌های تولیدشده بعدی */
+  const gan = document.getElementById("gantt"); if (gan) [...gan.children].forEach((k, i) => k.style.setProperty("--i", i));
+  /* نمودارها هنگام دیده‌شدن شروع به حرکت می‌کنند */
+  if (io) { const po = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("play"); po.unobserve(e.target); } }), {threshold: .25}); document.querySelectorAll("svg.fcc,svg.chart").forEach(s => po.observe(s)); }
+  else document.querySelectorAll("svg.fcc,svg.chart").forEach(s => s.classList.add("play"));
+  /* پارالاکس ملایم هیرو */
+  const hero = document.querySelector("header.hero"), net = document.querySelector(".network");
+  if (hero && net && matchMedia("(hover:hover)").matches) hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); net.style.setProperty("--px", ((e.clientX - r.left) / r.width - .5).toFixed(3)); net.style.setProperty("--py", ((e.clientY - r.top) / r.height - .5).toFixed(3)); });
+})();
+</script>
 </body>
 </html>
 
