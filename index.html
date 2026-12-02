@@ -30,8 +30,18 @@ nav{position:sticky;top:0;z-index:4;background:#f6f5eff5;border-bottom:1px solid
 .dna{background:#eaf3ed}.dna-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #c5dbd1;background:#c5dbd1;border-radius:12px;overflow:hidden}.dna-rules article{padding:15px 18px;background:#f9fcfa}.dna-rules h3{color:var(--teal);font-size:1.03rem;margin-bottom:4px}.dna-rules p{color:var(--muted);font-size:.94rem}.dna-matrix{margin-top:21px;border-color:#c5dbd1}.dna-matrix .matrix{color:var(--ink)}.dna-matrix caption{caption-side:top;text-align:right;padding:10px 12px;font-weight:bold;background:#fff}.dna-matrix .matrix thead th{color:#134a3f;background:#d2e8dd}.dna-matrix .matrix tbody th{color:#134a3f}.dna-matrix .matrix th,.dna-matrix .matrix td{border-color:#c5dbd1}.dna-matrix .matrix tbody tr{background:#fbfdfc}.dna .callout{background:#fff}@media(max-width:790px){.dna-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.dna-rules{grid-template-columns:1fr}}
 .runtime-map{margin-top:22px;border:1px solid #46646d;border-radius:14px;padding:16px;background:#102e3a}.runtime-map figcaption{font-weight:bold;color:#c4f9e7;margin-bottom:10px}.runtime-row{display:grid;grid-template-columns:1fr;gap:8px}.runtime-row.runtime-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.runtime-row>div{border:1px solid #55747a;border-radius:7px;padding:7px 10px;background:#163945;text-align:center}.runtime-row span{display:block;color:#c2d8da;font-size:.85rem}.runtime-arrow{text-align:center;color:#a6f0d5;line-height:1.5;font-size:1.12rem}@media(max-width:530px){.runtime-row.runtime-branches{grid-template-columns:1fr}.runtime-row>div{text-align:right}}@media print{.runtime-map,.runtime-row>div{background:#fff}.runtime-map figcaption,.runtime-row span,.runtime-arrow{color:#142d39}}
 /* ===== لایه طراحی ارائه (Presentation polish) ===== */
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap");
-:root{--ink:#0f2a35;--muted:#52707c;--night:#071a23;--night2:#0d2c38;--teal:#0a7a64;--teal2:#12a085;--mint:#a6f0d5;--gold:#e9a23b;--linen:#f4f6f3;--line:#dbe7e3;--r:20px;--shadow:0 1px 2px #0b2b3a0d,0 12px 36px -12px #0b2b3a2e;--shadow-lg:0 2px 4px #0b2b3a10,0 28px 64px -20px #0b2b3a40;font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/vazirmatn-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/vazirmatn-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/estedad-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/estedad-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:900;src:url(fonts/estedad-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:900;src:url(fonts/estedad-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+:root{--ink:#0f2a35;--muted:#52707c;--night:#071a23;--night2:#0d2c38;--teal:#0a7a64;--teal2:#12a085;--mint:#a6f0d5;--gold:#e9a23b;--linen:#f4f6f3;--line:#dbe7e3;--r:20px;--shadow:0 1px 2px #0b2b3a0d,0 12px 36px -12px #0b2b3a2e;--shadow-lg:0 2px 4px #0b2b3a10,0 28px 64px -20px #0b2b3a40;font-family:Vazirmatn,Tahoma,"Segoe UI",sans-serif;--display:Estedad,Vazirmatn,Tahoma,sans-serif}
 body{background:var(--linen);font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;line-height:1.95}
 ::selection{background:var(--teal2);color:#fff}
 #scroll-bar{position:fixed;top:0;inset-inline:0;height:4px;z-index:20;background:transparent;pointer-events:none}
@@ -184,18 +194,97 @@ progress{border-radius:8px}
 @media(max-width:900px){.flow li:not(:last-child)::after{display:none}.presenter .band,.presenter .hero{min-height:0;display:block}}
 @media(max-width:650px){.links a{padding:4px 10px}}
 @media print{#scroll-bar,.presenter-hint{display:none!important}.reveal{opacity:1!important;transform:none!important}h1{background:none;color:#142d39}.heading h2::before{display:none}.heading h2{padding:0}.card,.arch,.callout{box-shadow:none}details{border-color:#ccc}summary::after{display:none}}
+/* ===== نسخه ۳: فونت، هدر هوشمند، هیرو، آیکن‌ها ===== */
+h1,h2,h3,h4,.brand,.kicker,summary,.button,.numbers output,.stats b,.dna-rules article::before,.flow li::before{font-family:var(--display)}
+h1{font-size:clamp(2.2rem,4.6vw,4.2rem);line-height:1.4;text-wrap:balance;font-weight:900}
+body{letter-spacing:0}
+/* هدر: شیک و مخفی‌شونده */
+nav{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .3s,background .3s;will-change:transform}
+nav.nav-hidden{transform:translateY(-110%);box-shadow:none}
+nav.at-top{background:#071a23b8;border-bottom-color:#ffffff14;box-shadow:none}
+nav.at-top .brand,nav.at-top .links a{color:#e6fff6}
+nav.at-top .links a:hover{background:#ffffff18}
+nav.at-top .links a[aria-current]{background:var(--mint);color:var(--night);box-shadow:none}
+nav.at-top .button.alt{background:#ffffff14;color:#fff;border-color:#ffffff38}
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand::before{display:none}
+.logo{width:30px;height:30px;padding:6px;border-radius:10px;background:linear-gradient(135deg,var(--teal2),var(--gold));fill:#fff;box-shadow:0 6px 16px -6px #12a085}
+.links{mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22px,#000 calc(100% - 22px),transparent)}
+/* هیرو */
+.hero{min-height:calc(100vh - 20px);display:flex;align-items:center;margin-top:-66px;padding-top:66px}
+.hero::after{content:"";position:absolute;width:520px;height:520px;inset-inline-start:-160px;top:-120px;border-radius:50%;background:radial-gradient(circle,#12a0852e,transparent 65%);animation:drift 14s ease-in-out infinite alternate;pointer-events:none}
+@keyframes drift{to{transform:translate(120px,80px) scale(1.2)}}
+.hero-grid{width:min(1240px,calc(100% - 64px));grid-template-columns:1fr 1.05fr}
+.hero-grid>div:first-child>*{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero-grid>div:first-child>:nth-child(2){animation-delay:.1s}.hero-grid>div:first-child>:nth-child(3){animation-delay:.2s}.hero-grid>div:first-child>:nth-child(4){animation-delay:.3s}.hero-grid>div:first-child>:nth-child(5){animation-delay:.4s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}}
+.stats{display:flex;gap:14px;margin:34px 0 0;padding:0;flex-wrap:wrap}
+.stats>div{flex:1 1 130px;padding:14px 18px;border-radius:18px;background:#ffffff0f;border:1px solid #ffffff22;backdrop-filter:blur(8px)}
+.stats dt{order:2;font-size:.82rem;color:#b7d9d2;line-height:1.6}.stats>div{display:flex;flex-direction:column}
+.stats dd{order:1;margin:0}.stats b{font-size:2.3rem;font-weight:900;line-height:1.2;color:var(--mint)}
+.network{background:none;border:0;box-shadow:none;backdrop-filter:none;padding:0}
+.constellation{width:100%;height:auto;display:block;overflow:visible;filter:drop-shadow(0 30px 50px #0008)}
+.constellation text{fill:#effff9;font:700 15px var(--display);text-anchor:middle}
+.constellation .hub-t{fill:var(--mint);font-size:17px}
+.hv rect{fill:#ffffff12;stroke:#ffffff3a;stroke-width:1.2;transition:.25s}
+.hv{cursor:pointer;outline:0}.hv:hover rect,.hv:focus-visible rect{fill:#a6f0d526;stroke:var(--mint)}
+.hv-ico{fill:none;stroke:var(--mint);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hv-ico{transform-box:fill-box}
+.n1,.n2,.n3,.n4{animation:bob 6s ease-in-out infinite}.n2{animation-delay:-1.5s}.n3{animation-delay:-3s}.n4{animation-delay:-4.5s}
+@keyframes bob{50%{transform:translateY(-7px)}}
+.pulse{fill:none;stroke:var(--mint);stroke-width:2;transform-origin:260px 220px;animation:ring 3.2s ease-out infinite}.pulse.p2{animation-delay:1.6s}
+@keyframes ring{from{transform:scale(1);opacity:.7}to{transform:scale(2.1);opacity:0}}
+.links path{stroke-dasharray:6 8;animation:dash 1.4s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-28}}
+.orbits circle:last-child{transform-origin:260px 220px;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.scroll-cue{position:absolute;inset-inline:0;bottom:22px;margin-inline:auto;width:28px;height:46px;border:2px solid #ffffff55;border-radius:16px;display:block}
+.scroll-cue::after{content:"";position:absolute;left:50%;top:8px;width:4px;height:9px;margin-left:-2px;border-radius:2px;background:var(--mint);animation:wheel 1.8s ease-in-out infinite}
+@keyframes wheel{0%{opacity:0;transform:translateY(0)}30%{opacity:1}100%{opacity:0;transform:translateY(16px)}}
+/* آیکن عنوان بخش‌ها */
+.heading{display:grid;grid-template-columns:auto 1fr;column-gap:22px;align-items:start;max-width:980px}
+.heading>*{grid-column:2}
+.heading>.ico{grid-column:1;grid-row:1/span 3}
+.ico{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent,var(--teal)),color-mix(in srgb,var(--accent,var(--teal2)) 50%,#e9a23b));box-shadow:0 18px 36px -14px var(--accent,var(--teal)),inset 0 1px 0 #ffffff55;animation:floaty 5s ease-in-out infinite;position:relative}
+.ico::after{content:"";position:absolute;inset:-7px;border-radius:30px;border:1px dashed color-mix(in srgb,var(--accent,var(--teal)) 45%,transparent)}
+.ico svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.band.dark .ico{--accent:#14a58a}
+@keyframes floaty{50%{transform:translateY(-6px) rotate(-3deg)}}
+.heading h2::before{display:none}.heading h2{padding:0}
+/* جریان‌ها */
+.flow li:not(:last-child)::after{animation:nudge 1.8s ease-in-out infinite}
+@keyframes nudge{50%{transform:translate(-5px,-50%)}}
+.chart .series{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 1.6s .2s ease forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.chart circle{animation:pop .5s 1.4s both}
+@keyframes pop{from{transform:scale(0);opacity:0}}
+.chart circle{transform-box:fill-box;transform-origin:center}
+@media(max-width:900px){.hero{min-height:0;display:block}.hero-grid{grid-template-columns:1fr;width:calc(100% - 40px);padding-block:90px 60px}.constellation{max-width:480px;margin-inline:auto}.heading{grid-template-columns:1fr}.heading>*,.heading>.ico{grid-column:1;grid-row:auto}.ico{width:60px;height:60px;border-radius:20px;margin-bottom:16px}.scroll-cue{display:none}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .series{stroke-dashoffset:0}}
+@media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
 <script>if(sessionStorage.getItem('bn-ok')!=='1')document.documentElement.classList.add('locked')</script>
-<style>html.locked body>*:not(#gate){display:none!important}#gate{display:none}html.locked #gate{display:grid;position:fixed;inset:0;place-items:center;z-index:99;background:radial-gradient(800px 500px at 80% 0,#12a08555,transparent 60%),linear-gradient(160deg,#08202b,#071a23);font-family:Vazirmatn,Tahoma,sans-serif;color:#fff}#gate form{width:min(380px,calc(100% - 40px));padding:36px 30px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(14px);text-align:center;box-shadow:0 30px 80px -30px #000}#gate h1{font-size:1.5rem;margin:0 0 6px;background:none;color:#a6f0d5}#gate p{margin:0 0 20px;color:#c2d8da;font-size:.95rem}#gate input{width:100%;text-align:center;font-size:1.3rem;letter-spacing:.4em;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;direction:ltr}#gate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:linear-gradient(135deg,#a6f0d5,#7fe3c1);color:#052029;font-weight:800;font-size:1rem;cursor:pointer}#gate .err{color:#ffb4a2;min-height:1.6em;margin-top:10px;font-size:.9rem}</style>
+<style>html.locked body>*:not(#gate){display:none!important}#gate{display:none}html.locked #gate{display:grid;position:fixed;inset:0;place-items:center;z-index:99;background:radial-gradient(800px 500px at 80% 0,#12a08555,transparent 60%),linear-gradient(160deg,#08202b,#071a23);font-family:Vazirmatn,Tahoma,sans-serif;color:#fff}#gate form{width:min(380px,calc(100% - 40px));padding:36px 30px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(14px);text-align:center;box-shadow:0 30px 80px -30px #000}#gate h1{font-size:1.5rem;margin:0 0 6px;background:none;color:#a6f0d5;-webkit-text-fill-color:#a6f0d5}#gate p{margin:0 0 20px;color:#c2d8da;font-size:.95rem}#gate input{width:100%;text-align:center;font-size:1.3rem;letter-spacing:.4em;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;direction:ltr}#gate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:linear-gradient(135deg,#a6f0d5,#7fe3c1);color:#052029;font-weight:800;font-size:1rem;cursor:pointer}#gate .err{color:#ffb4a2;min-height:1.6em;margin-top:10px;font-size:.9rem}</style>
 </head>
 <body>
 <div id="gate"><form id="gate-form" autocomplete="off"><h1>برق‌نیوز</h1><p>برای مشاهده نقشه راه، رمز ورود را وارد کنید.</p><input id="gate-pw" type="password" inputmode="numeric" aria-label="رمز ورود" autofocus><button type="submit">ورود</button><div class="err" id="gate-err" aria-live="polite"></div></form></div>
-<script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked')}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
+<script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked');scrollTo(0,0)}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
 
-<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top">برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
+<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
 <header id="top" class="hero"><div class="wrap hero-grid">
-<div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1>هوش مصنوعی در<br>خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری</a><a class="button alt" href="#timeline">برنامه اجرا</a></div></div>
-<figure class="network"><div class="network-grid"><a class="net-node" href="#finance">طرح توجیهی اقتصادی</a><a class="net-node" href="#content">محتوای آموزشی</a><span class="wire" aria-hidden="true"></span><span class="wire" aria-hidden="true"></span><a class="net-node hub" href="#core">هسته مشترک</a><span class="wire" aria-hidden="true"></span><span class="wire" aria-hidden="true"></span><a class="net-node" href="#support">پاسخ‌گویی دوره‌ها</a><a class="net-node" href="#history">آرشیو رویدادها</a></div><figcaption>هر مسیر داده، منطق تخصصی و معیار تحویل خودش را دارد.</figcaption></figure>
+<div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1>هوش مصنوعی در خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری</a><a class="button alt" href="#timeline">برنامه اجرا</a></div>
+<dl class="stats"><div><dt>مسیر محصولی مستقل</dt><dd><b data-count="4">۴</b></dd></div><div><dt>هسته مشترک</dt><dd><b data-count="1">۱</b></dd></div><div><dt>هفته تا تحویل پایلوت‌ها</dt><dd><b data-count="10">۱۰</b></dd></div></dl></div>
+<figure class="network"><svg class="constellation" viewBox="0 0 520 440" role="img" aria-label="هسته مشترک متصل به چهار مسیر محصولی">
+<defs><radialGradient id="hubg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#d6fff0"/><stop offset="1" stop-color="#4fd1a5"/></radialGradient><linearGradient id="lineg" x1="0" x2="1"><stop offset="0" stop-color="#a6f0d5" stop-opacity=".2"/><stop offset="1" stop-color="#a6f0d5"/></linearGradient></defs>
+<g class="orbits" fill="none" stroke="#a6f0d5"><circle cx="260" cy="220" r="86" stroke-opacity=".18"/><circle cx="260" cy="220" r="150" stroke-opacity=".1" stroke-dasharray="3 9"/></g>
+<g class="links" fill="none" stroke="url(#lineg)" stroke-width="2"><path id="l1" d="M260 220 C200 170 150 140 120 96"/><path id="l2" d="M260 220 C320 170 370 140 400 96"/><path id="l3" d="M260 220 C200 270 150 300 120 344"/><path id="l4" d="M260 220 C320 270 370 300 400 344"/></g>
+<g fill="#fff"><circle r="4"><animateMotion dur="3.2s" repeatCount="indefinite"><mpath href="#l1"/></animateMotion></circle><circle r="4"><animateMotion dur="3.8s" begin=".6s" repeatCount="indefinite"><mpath href="#l2"/></animateMotion></circle><circle r="4"><animateMotion dur="3.5s" begin="1.1s" repeatCount="indefinite"><mpath href="#l3"/></animateMotion></circle><circle r="4"><animateMotion dur="4s" begin="1.6s" repeatCount="indefinite"><mpath href="#l4"/></animateMotion></circle></g>
+<a href="#core" class="hv hub-n"><circle class="pulse" cx="260" cy="220" r="52"/><circle class="pulse p2" cx="260" cy="220" r="52"/><circle cx="260" cy="220" r="52" fill="url(#hubg)"/><path d="M265 196 245 226h14l-3 22 22-31h-15z" fill="#06303a"/><text x="260" y="284" class="hub-t">هسته مشترک</text></a>
+<a href="#finance" class="hv n1"><rect x="40" y="62" width="160" height="56" rx="16"/><g class="hv-ico" transform="translate(54 78)"><path d="M3 20h18M5 16l4-5 4 3 6-8"/></g><text x="150" y="95">طرح توجیهی اقتصادی</text></a>
+<a href="#content" class="hv n2"><rect x="320" y="62" width="160" height="56" rx="16"/><g class="hv-ico" transform="translate(334 78)"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/></g><text x="430" y="95">محتوای آموزشی</text></a>
+<a href="#support" class="hv n3"><rect x="40" y="322" width="160" height="56" rx="16"/><g class="hv-ico" transform="translate(54 338)"><path d="M4 5h16v11H9l-5 4z"/></g><text x="150" y="355">پاسخ‌گویی دوره‌ها</text></a>
+<a href="#history" class="hv n4"><rect x="320" y="322" width="160" height="56" rx="16"/><g class="hv-ico" transform="translate(334 338)"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g><text x="430" y="355">آرشیو رویدادها</text></a>
+</svg><figcaption>هر مسیر داده، منطق تخصصی و معیار تحویل خودش را دارد.</figcaption></figure>
 </div></header>
 <main>
 <section class="band dark" id="core" aria-labelledby="core-title"><div class="wrap">
@@ -409,12 +498,53 @@ highlightLink();
     fill.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
     let cur = null;
     for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.35) cur = s;
-    if (cur && cur.id && !location.hash) {
-      navLinks.forEach(l => l.hash === "#" + cur.id ? l.setAttribute("aria-current","location") : l.removeAttribute("aria-current"));
+    const id = cur && cur.id !== "top" ? cur.id : "";
+    if (id !== lastId) {
+      lastId = id;
+      navLinks.forEach(l => l.hash === "#" + id ? l.setAttribute("aria-current","location") : l.removeAttribute("aria-current"));
+      const a = navLinks.find(l => l.hasAttribute("aria-current")), box = a && a.parentElement;
+      if (a) { const ar = a.getBoundingClientRect(), br = box.getBoundingClientRect(); box.scrollTo({left: box.scrollLeft + (ar.left + ar.width/2) - (br.left + br.width/2), behavior:"smooth"}); }
     }
-    const active = navLinks.find(l => l.hasAttribute("aria-current"));
-    if (active) active.scrollIntoView({block:"nearest", inline:"center"});
+    /* هدر: با اسکرول به پایین پنهان، با اسکرول به بالا ظاهر */
+    const nav = document.querySelector("nav"), y = scrollY;
+    nav.classList.toggle("at-top", y < 40);
+    if (y > 160 && y > lastY + 6) nav.classList.add("nav-hidden");
+    else if (y < lastY - 6 || y < 160) nav.classList.remove("nav-hidden");
+    lastY = y;
   };
+  let lastId = null, lastY = 0;
+
+  /* آیکن بخش‌ها */
+  const P = {
+    core:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>',
+    dna:'<path d="M12 3 4 6v6c0 4.5 3.4 7.7 8 9 4.6-1.3 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+    finance:'<path d="M3 3v18h18"/><path d="m7 15 4-5 3 3 5-7"/>',
+    content:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z"/>',
+    support:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/>',
+    history:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    delivery:'<path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-3 3-2.5-.5-.5-2.5z"/>',
+    acceptance:'<rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8 12 3 3 5-6"/>',
+    timeline:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+    integration:'<path d="M9 3v5M15 3v5M6 8h12v4a6 6 0 0 1-12 0zM12 18v3"/>',
+    academy:'<path d="m2 9 10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.500 6-3v-4.500"/>',
+    decisions:'<path d="M5 21V4M5 4h12l-2 4 2 4H5"/>'
+  };
+  Object.entries(P).forEach(([id, d]) => {
+    const h = document.querySelector("#" + id + " .heading"); if (!h) return;
+    const s = document.createElement("span"); s.className = "ico"; s.setAttribute("aria-hidden","true");
+    s.innerHTML = '<svg viewBox="0 0 24 24">' + d + '</svg>'; h.prepend(s);
+  });
+
+  /* شمارنده آمار هیرو */
+  const fa = new Intl.NumberFormat("fa-IR");
+  document.querySelectorAll("[data-count]").forEach(el => {
+    const to = +el.dataset.count, t0 = performance.now() + 500;
+    el.textContent = fa.format(0);
+    const step = t => { const k = Math.min(1, Math.max(0, (t - t0) / 1200)); el.textContent = fa.format(Math.round(to * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+  });
+  const heroEl = document.querySelector("header.hero");
+  if (heroEl) { const c = document.createElement("a"); c.className = "scroll-cue"; c.href = "#core"; c.setAttribute("aria-label","ادامه"); heroEl.append(c); }
   addEventListener("scroll", onScroll, {passive:true}); onScroll();
 
   if ("IntersectionObserver" in window) {
