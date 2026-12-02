@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نقشه راه ایجنت‌های هوش مصنوعی برق‌نیوز</title>
+<style>
+
+:root{--ink:#142d39;--muted:#4c6571;--night:#0c222d;--teal:#096553;--mint:#a6f0d5;--linen:#f6f5ef;--line:#d7e3df;--white:#fff;font-family:Tahoma,"Segoe UI",sans-serif;color:var(--ink);background:var(--linen)}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:84px}body{margin:0;line-height:1.8}h1,h2,h3,p,figure{margin:0}a{color:var(--teal);text-underline-offset:4px}button,select,input{font:inherit}button,a,summary,select,input{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default} :focus-visible{outline:3px solid #d89030;outline-offset:4px}[hidden]{display:none!important}.wrap{width:min(1240px,calc(100% - 64px));margin-inline:auto}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+nav{position:sticky;top:0;z-index:4;background:#f6f5eff5;border-bottom:1px solid var(--line);backdrop-filter:blur(12px)}.nav{display:flex;align-items:center;gap:24px;min-height:66px}.brand{text-decoration:none;color:var(--ink);font-weight:bold;white-space:nowrap}.brand::before{content:"";display:inline-block;background:#147962;width:10px;height:10px;border-radius:50%;margin-inline-end:8px}.links{display:flex;gap:20px;overflow:auto;scrollbar-width:thin;white-space:nowrap;flex:1}.links a{font-size:.88rem;color:var(--muted);text-decoration:none;padding:10px 0}.links a:hover,.links a[aria-current]{color:var(--teal);text-decoration:underline;text-decoration-thickness:2px}.button{display:inline-flex;align-items:center;justify-content:center;padding:9px 17px;border-radius:8px;background:var(--teal);color:white;border:1px solid transparent;text-decoration:none;font-weight:bold;white-space:nowrap}.button:hover{filter:brightness(1.12)}.button.alt{color:var(--teal);background:white;border-color:var(--line)}.hero .button{background:var(--mint);color:var(--night)}.hero .button.alt{background:transparent;color:white;border-color:#66877f}
+.hero{background:radial-gradient(ellipse at 10% 15%,#174d4b,transparent 58%),var(--night);color:#f7fffc;overflow:hidden}.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(26px,6vw,92px);align-items:center;padding-block:clamp(50px,8vw,112px)}.kicker{color:var(--teal);font-weight:bold;font-size:.9rem;margin-bottom:10px}.hero .kicker{color:var(--mint)}h1{font-size:clamp(2.3rem,5.3vw,5rem);line-height:1.28;letter-spacing:-.055em;margin-bottom:22px}.hero p{max-width:580px;font-size:clamp(1rem,1.6vw,1.28rem);color:#d0e7e0}.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}.network{padding:25px 20px;background:#102e38aa;border:1px solid #426d69;border-radius:24px}.network-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px;align-items:stretch}.net-node{display:flex;align-items:center;justify-content:center;min-height:55px;border:1px solid #507b75;border-radius:9px;text-align:center;padding:9px;color:#effff9;text-decoration:none;font-weight:bold;font-size:clamp(.85rem,1.45vw,1.12rem);background:#183b44}.net-node:hover{background:#26535a}.net-node.hub{grid-column:1/-1;justify-self:center;color:var(--night);background:var(--mint);border-color:var(--mint);padding-inline:28px}.wire{height:22px;width:50%;border-inline-end:1px solid #75b4a5}.network figcaption{color:#b7d9d2;margin-top:13px;font-size:.86rem;text-align:center}
+.band{padding-block:clamp(48px,7vw,92px);border-bottom:1px solid var(--line)}.band.white{background:#fff}.band.dark{background:var(--night);color:#f1fffa;border-bottom-color:#30505a}.band.dark .kicker{color:var(--mint)}.heading{max-width:870px;margin-bottom:30px}.heading h2{font-size:clamp(1.8rem,4vw,3.45rem);line-height:1.35;letter-spacing:-.036em;margin-bottom:10px}.heading p{color:var(--muted);font-size:clamp(1rem,1.45vw,1.18rem)}.dark .heading p{color:#c2d8da}
+.core-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:#43616b;border:1px solid #43616b;border-radius:16px;overflow:hidden}.core-grid>div{background:#16343f;padding:19px 21px}.core-grid strong{display:block;color:var(--mint);margin-bottom:4px;font-size:1.06rem}.core-grid p,.dark .subtle{color:#c2d8da}.layers{display:grid;gap:8px;margin-top:24px}.layer{display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;border:1px solid #46646d;border-radius:9px;padding:8px 14px}.layer b{color:var(--mint)}.compare{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:26px}.compare p{margin-top:6px}.callout{border-inline-start:4px solid #3d9f83;background:#eaf6ef;padding:13px 16px;border-radius:6px;margin-top:20px}.dark .callout{background:#1b4047}.route{--accent:#096553;--tint:#e8f4ef}.route.media{--accent:#554482;--tint:#f1ecfa}.route.support{--accent:#225f8e;--tint:#e9f2fb}.route.history{--accent:#834d25;--tint:#fff0e0}.route .kicker{color:var(--accent)}.arch{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2.5vw,24px);background:#f9fbfa}.arch figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.legend{display:flex;flex-wrap:wrap;gap:15px;color:var(--muted);font-size:.84rem}.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:#bfe3d7;margin-inline-end:5px}.legend span:nth-child(2)::before{background:var(--accent)}.legend span:nth-child(3)::before{background:#e8baa1}.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;list-style:none;padding:0;margin:0}.flow li{position:relative;min-width:0;padding:12px;border-radius:8px;background:#e8f3ef;border-top:3px solid #4a967e;line-height:1.55}.flow li.special{background:var(--tint);border-color:var(--accent)}.flow li.human{background:#fff1e7;border-color:#ac633c}.flow li strong{display:block;font-size:.94rem}.flow li small{display:block;color:var(--muted);margin-top:5px}.flow li:not(:last-child)::after{content:"←";position:absolute;inset-inline-end:-17px;top:50%;transform:translateY(-50%);color:#617d79}
+.route-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;margin-top:25px;align-items:start}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:clamp(15px,2.4vw,26px);min-width:0}.card h3{margin-bottom:10px}.route-grid .card:first-child{background:var(--linen)}details{border-top:1px solid var(--line);padding:9px 0}summary{cursor:pointer;font-weight:bold;color:var(--ink)}details p,details ul{margin-top:8px;font-size:.94rem;color:var(--muted)}details ul{padding-inline-start:18px}.small{color:var(--muted);font-size:.89rem;margin-top:7px}.demo-controls{display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-block:12px}.demo-controls label{display:grid;gap:3px;font-size:.875rem;font-weight:bold}input,select{max-width:100%;border:1px solid #8ba69f;border-radius:7px;color:var(--ink);background:#fff;padding:6px 9px}input[type=number]{width:8.5rem}.readout{background:var(--tint);padding:11px 13px;border-radius:8px;margin-block:10px;min-height:3em}.readout strong{color:var(--accent)}.numbers{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:14px 0 6px}.numbers>div{background:var(--tint);padding:8px 10px;border-radius:8px;font-size:.79rem}.numbers output{display:block;color:var(--accent);font-weight:bold;font-size:1.12rem}
+.chart{width:100%;height:auto;display:block;overflow:visible}.chart text{font-size:12px;fill:#365261;font-family:Tahoma,"Segoe UI",sans-serif}.chart .grid{stroke:#d4e1dd;stroke-width:1}.chart .zero{stroke:#78968c;stroke-width:1.5;stroke-dasharray:5 4}.chart .series{stroke:#08745e;stroke-width:3;fill:none}.chart circle{fill:#08745e;stroke:white;stroke-width:2}.chart .area{fill:#d5eee6;opacity:.8}.plot-labels{display:flex;justify-content:space-between;gap:10px;font-size:.8rem;color:var(--muted);margin-block:8px}
+.track{list-style:none;margin:10px 0;padding:0;display:grid;gap:7px}.track li{border-inline-start:3px solid #a7bdb6;background:#f3f6f5;padding:7px 10px;border-radius:5px}.track li[aria-current="step"]{border-color:var(--accent);background:var(--tint);font-weight:bold}.chipset{display:flex;flex-wrap:wrap;gap:6px;margin-block:10px}.chipset button{background:#fff;color:var(--accent);border:1px solid var(--line);border-radius:7px;padding:5px 9px}.chipset button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.gantt-scroll{overflow:auto;padding-bottom:4px}.gantt{min-width:720px;display:grid;grid-template-columns:160px repeat(10,minmax(0,1fr));grid-auto-rows:minmax(42px,auto);gap:5px;align-items:stretch}.gantt b,.gantt span{align-self:center}.gantt span{text-align:center;font-size:.86rem;color:var(--muted)}.gantt button{border:0;border-radius:8px;background:#dcece6;color:#16493f;padding:5px;font-weight:bold}.gantt button[aria-pressed=true]{color:#fff;background:var(--teal)}.gantt .slot{background:#edf1ee;border-radius:5px}.road-note{background:#e8f3ed;padding:15px;border-radius:8px;margin-top:18px;min-height:4.6em}.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.decision-grid h3{margin-bottom:5px}.checklist{list-style:none;padding:0}.checklist label{display:flex;gap:8px;align-items:start;padding:8px 0}.checklist input{accent-color:var(--teal);width:18px;height:18px;flex:none;margin-top:5px}.checklist label:has(input:checked){color:var(--teal)}.sources{font-size:.9rem;color:var(--muted);padding-block:26px}.sources a{margin-inline-end:12px}
+.presenter{font-size:clamp(16px,1.25vw,20px)}.presenter .wrap{width:min(1440px,calc(100% - 74px))}.presenter .band{padding-block:40px}.presenter .hero-grid{padding-block:65px}.presenter details{padding-block:6px}.presenter .technical{display:none}
+@media(max-width:900px){.hero-grid,.route-grid{grid-template-columns:1fr}.flow{grid-template-columns:repeat(5,minmax(120px,1fr));overflow:auto;padding-bottom:8px}.core-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:650px){html{scroll-padding-top:105px}.wrap,.presenter .wrap{width:calc(100% - 32px)}.nav{gap:8px 12px;flex-wrap:wrap;padding-block:7px}.links{order:3;flex-basis:100%;gap:15px}.links a{padding:0}.nav .button{margin-inline-start:auto;padding:5px 9px}.hero-grid{gap:28px}.core-grid,.compare,.decision-grid{grid-template-columns:1fr}.layer{grid-template-columns:1fr;gap:0}.flow{grid-template-columns:1fr;overflow:visible;gap:19px}.flow li:not(:last-child)::after{content:"↓";inset-inline-end:50%;top:auto;bottom:-22px;transform:none}.numbers{grid-template-columns:1fr}.plot-labels{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{nav,.actions,button,.demo-controls,.sources{display:none!important}.wrap{width:100%}.band,.hero-grid{padding:18px 0}.hero,.band.dark{background:#fff;color:#142d39}.hero p,.dark .heading p{color:#142d39}figure,.card{break-inside:avoid}body.print-finance header,body.print-finance .band:not(#finance),body.print-finance #finance .arch,body.print-finance #finance .route-grid>.card:first-child{display:none!important}body.print-finance #finance .route-grid{display:block}body.print-finance #finance .card{border:0}*{print-color-adjust:exact}}
+
+.flow li.split{border-color:#64889f;background:#e9f2fb}.human-branch{background:#fff1e7;border-inline-start:3px solid #ac633c;padding:4px;color:#6c3820!important;border-radius:4px}.network-grid{position:relative}.network-grid .wire:nth-child(3),.network-grid .wire:nth-child(4){border-bottom:1px solid #75b4a5}.network-grid .wire:nth-child(6),.network-grid .wire:nth-child(7){border-top:1px solid #75b4a5}.network-grid .wire:nth-child(3),.network-grid .wire:nth-child(6){width:calc(50% + 7px);justify-self:end;border-inline-end:0;border-inline-start:1px solid #75b4a5}.network-grid .wire:nth-child(4),.network-grid .wire:nth-child(7){width:calc(50% + 7px);border-inline-end:1px solid #75b4a5}.presenter .arch{box-shadow:0 8px 32px #112f2f10}
+@media print{.gantt button{display:block!important;border:1px solid #afc3b9}.gantt-scroll{overflow:visible}.gantt{min-width:0;grid-template-columns:120px repeat(10,minmax(0,1fr))}.band.dark .layer b,.band.dark .kicker{color:#096553}.band.dark .subtle{color:#142d39}.band.dark .callout{background:#eaf6ef}}
+.core-spec{margin-top:28px}.core-spec h3{margin-bottom:10px}.reuse-intro{margin-bottom:12px}.matrix-wrap{overflow:auto;border:1px solid #486871;border-radius:10px}.matrix{width:100%;min-width:710px;border-collapse:collapse;color:#e8f7f3;font-size:.92rem}.matrix th,.matrix td{text-align:right;padding:10px 12px;border-bottom:1px solid #45626a;vertical-align:top}.matrix thead th{background:#1d444c;color:#c4f9e7}.matrix tbody th{color:#c4f9e7}.matrix tbody tr:last-child>*{border-bottom:0}.spec{margin-top:12px;padding:12px 0}.spec dl{margin:10px 0 0}.spec dl>div{display:grid;grid-template-columns:minmax(110px,24%) 1fr;gap:12px;padding:9px 0;border-top:1px solid var(--line)}.spec dt{font-weight:bold}.spec dd{margin:0;color:var(--muted)}.core-detail summary,.core-detail dt{color:#c4f9e7}.core-detail dd{color:#daedeb}.core-detail,.core-detail dl>div{border-color:#45626a}@media(max-width:650px){.spec dl>div{grid-template-columns:1fr;gap:3px}}@media print{.matrix{min-width:0;color:#142d39}.matrix thead th,.matrix tbody th,.core-detail summary,.core-detail dt,.core-detail dd{background:#fff;color:#142d39}}.contract-controls{display:flex;flex-wrap:wrap;align-items:end;gap:14px 22px;margin-bottom:17px}.contract-controls>label{display:grid;gap:4px;font-weight:bold}.contract-controls fieldset{display:flex;flex-wrap:wrap;gap:6px 14px;margin:0;padding:2px 9px 5px;border:1px solid var(--line);border-radius:8px}.contract-controls fieldset label{white-space:nowrap}.contract-controls input{accent-color:var(--teal)}.contract-meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin:0;border-top:1px solid var(--line)}.contract-meta>div{padding:9px 6px;border-bottom:1px solid var(--line)}.contract-meta dt{font-size:.84rem;font-weight:bold;color:var(--teal)}.contract-meta dd{margin:0}.contract-run{padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}.contract-run li{padding:10px 12px;background:#edf5f1;border-inline-start:3px solid #5c9e87;border-radius:6px}.contract-run p{font-size:.9rem;color:var(--muted)}.contract-result{padding:12px 15px;border-radius:8px;background:#e5f5ec;border-inline-start:4px solid #267e60}.contract-result.is-edge{background:#fff0e2;border-color:#ad663a}.build-steps{margin-top:32px}.build-steps h3{font-size:1.4rem}.build-list{margin:10px 0 0;padding-inline-start:24px}.build-list li{display:list-item;padding:12px 6px;border-top:1px solid var(--line)}.build-list h4{margin:0;color:var(--teal)}.build-list li>p{font-size:.9rem;margin-top:4px;color:var(--muted)}@media(max-width:760px){.contract-run{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:510px){.contract-meta,.contract-run{grid-template-columns:1fr}}
+.rulebook{margin-top:20px;border:1px solid var(--line);border-radius:12px;background:#f9fbfa;padding:14px clamp(15px,2.6vw,24px)}.rulebook>summary{color:var(--accent);font-size:1.05rem}.rulebook dd{line-height:1.75}.rulebook .rule-test{background:var(--tint);color:var(--ink);border-inline-start:3px solid var(--accent);padding:10px 13px;border-radius:6px;margin-top:12px}
+.acceptance-head,.acceptance-progress{display:flex;gap:8px 16px;flex-wrap:wrap;align-items:center}.acceptance-head label,.acceptance-progress label{font-weight:bold}.acceptance-head p{color:var(--muted)}.acceptance-progress{margin-top:12px;border-top:1px solid var(--line);padding-block:12px}.acceptance-progress progress{width:min(200px,100%);height:16px;accent-color:var(--teal)}.acceptance-case{display:grid;grid-template-columns:minmax(125px,.7fr) minmax(0,2.3fr) minmax(110px,.65fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:13px 0}.acceptance-case h3{margin:0;font-size:1rem}.acceptance-id{display:block;font: .79rem Consolas,monospace;color:var(--teal);text-align:right;margin-top:3px;direction:ltr}.acceptance-case p{font-size:.92rem;color:var(--muted)}.acceptance-case select{width:100%;margin:0}.acceptance-expected{margin-top:4px}.acceptance-expected strong{color:var(--ink)}@media(max-width:650px){.acceptance-case{grid-template-columns:1fr}.acceptance-case select{width:auto;max-width:100%}}
+.dna{background:#eaf3ed}.dna-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #c5dbd1;background:#c5dbd1;border-radius:12px;overflow:hidden}.dna-rules article{padding:15px 18px;background:#f9fcfa}.dna-rules h3{color:var(--teal);font-size:1.03rem;margin-bottom:4px}.dna-rules p{color:var(--muted);font-size:.94rem}.dna-matrix{margin-top:21px;border-color:#c5dbd1}.dna-matrix .matrix{color:var(--ink)}.dna-matrix caption{caption-side:top;text-align:right;padding:10px 12px;font-weight:bold;background:#fff}.dna-matrix .matrix thead th{color:#134a3f;background:#d2e8dd}.dna-matrix .matrix tbody th{color:#134a3f}.dna-matrix .matrix th,.dna-matrix .matrix td{border-color:#c5dbd1}.dna-matrix .matrix tbody tr{background:#fbfdfc}.dna .callout{background:#fff}@media(max-width:790px){.dna-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.dna-rules{grid-template-columns:1fr}}
+.runtime-map{margin-top:22px;border:1px solid #46646d;border-radius:14px;padding:16px;background:#102e3a}.runtime-map figcaption{font-weight:bold;color:#c4f9e7;margin-bottom:10px}.runtime-row{display:grid;grid-template-columns:1fr;gap:8px}.runtime-row.runtime-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.runtime-row>div{border:1px solid #55747a;border-radius:7px;padding:7px 10px;background:#163945;text-align:center}.runtime-row span{display:block;color:#c2d8da;font-size:.85rem}.runtime-arrow{text-align:center;color:#a6f0d5;line-height:1.5;font-size:1.12rem}@media(max-width:530px){.runtime-row.runtime-branches{grid-template-columns:1fr}.runtime-row>div{text-align:right}}@media print{.runtime-map,.runtime-row>div{background:#fff}.runtime-map figcaption,.runtime-row span,.runtime-arrow{color:#142d39}}
+/* ===== لایه طراحی ارائه (Presentation polish) ===== */
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;700;800;900&display=swap");
+:root{--ink:#0f2a35;--muted:#52707c;--night:#071a23;--night2:#0d2c38;--teal:#0a7a64;--teal2:#12a085;--mint:#a6f0d5;--gold:#e9a23b;--linen:#f4f6f3;--line:#dbe7e3;--r:20px;--shadow:0 1px 2px #0b2b3a0d,0 12px 36px -12px #0b2b3a2e;--shadow-lg:0 2px 4px #0b2b3a10,0 28px 64px -20px #0b2b3a40;font-family:"Vazirmatn",Tahoma,"Segoe UI",sans-serif}
+body{background:var(--linen);font-feature-settings:"ss01";-webkit-font-smoothing:antialiased;line-height:1.95}
+::selection{background:var(--teal2);color:#fff}
+#scroll-bar{position:fixed;top:0;inset-inline:0;height:4px;z-index:20;background:transparent;pointer-events:none}
+#scroll-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal2),var(--mint),var(--gold));border-radius:0 4px 4px 0;transition:width .12s linear}
+/* ناوبری */
+nav{background:#ffffffd9;border-bottom:1px solid #dbe7e3aa;box-shadow:0 6px 24px -16px #0b2b3a40;backdrop-filter:saturate(1.6) blur(16px)}
+.brand{font-weight:900;font-size:1.08rem;letter-spacing:-.01em}
+.brand::before{background:linear-gradient(135deg,var(--teal2),var(--gold));box-shadow:0 0 0 4px #12a08522;width:12px;height:12px}
+.links{gap:6px}
+.links a{padding:6px 13px;border-radius:999px;font-weight:500;transition:.2s}
+.links a:hover{background:#0a7a6414;text-decoration:none}
+.links a[aria-current]{background:var(--teal);color:#fff;text-decoration:none;box-shadow:0 6px 16px -6px #0a7a64aa}
+.button{border-radius:999px;padding:11px 22px;font-weight:700;transition:transform .2s,box-shadow .2s,filter .2s;box-shadow:0 8px 20px -10px #0a7a64cc}
+.button:hover{transform:translateY(-2px);filter:none;box-shadow:0 14px 28px -12px #0a7a64cc}
+.button.alt{box-shadow:none}
+/* هیرو */
+.hero{position:relative;background:radial-gradient(900px 520px at 88% -10%,#12a08547,transparent 62%),radial-gradient(700px 480px at 4% 108%,#e9a23b26,transparent 60%),linear-gradient(160deg,#08202b,var(--night) 70%)}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#ffffff0a 1px,transparent 1px),linear-gradient(90deg,#ffffff0a 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);mask-image:radial-gradient(ellipse at 50% 40%,#000 25%,transparent 75%);pointer-events:none}
+.hero-grid{position:relative}
+.hero .kicker{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:#a6f0d51a;border:1px solid #a6f0d544;font-size:.88rem}
+.hero .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint)}
+h1{font-weight:900;letter-spacing:-.02em;line-height:1.35;background:linear-gradient(180deg,#fff 30%,#a6f0d5);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{line-height:2}
+.hero .button{background:linear-gradient(135deg,var(--mint),#7fe3c1);color:#052029;box-shadow:0 12px 30px -12px #a6f0d5aa}
+.hero .button.alt{background:#ffffff0d;border-color:#ffffff40;color:#fff;box-shadow:none;backdrop-filter:blur(6px)}
+.network{background:linear-gradient(160deg,#ffffff14,#ffffff05);border:1px solid #ffffff2b;border-radius:28px;box-shadow:0 30px 80px -30px #000a,inset 0 1px 0 #ffffff22;backdrop-filter:blur(14px);padding:30px 26px}
+.net-node{border-radius:14px;min-height:66px;background:#ffffff12;border:1px solid #ffffff2e;transition:.25s}
+.net-node:hover{background:#ffffff26;transform:translateY(-3px);border-color:var(--mint)}
+.net-node.hub{background:linear-gradient(135deg,var(--mint),#74dcb9);box-shadow:0 0 0 6px #a6f0d522,0 14px 36px -12px #a6f0d5aa}
+.net-node.hub:hover{background:linear-gradient(135deg,#c4f9e7,#8de8c8)}
+/* بخش‌ها */
+.band{border-bottom:0;position:relative}
+.band.white{background:#fff}
+.band:not(.dark):not(.white):not(.dna){background:linear-gradient(180deg,var(--linen),#eef4f1)}
+.band.dark{background:radial-gradient(800px 400px at 100% 0,#12a08529,transparent 60%),linear-gradient(180deg,var(--night),var(--night2))}
+.heading{max-width:920px;margin-bottom:38px;position:relative}
+.heading .kicker{display:inline-block;padding:4px 14px;border-radius:999px;background:#0a7a6414;font-size:.84rem;letter-spacing:.02em;margin-bottom:14px}
+.band.dark .heading .kicker{background:#a6f0d51a}
+.route .heading .kicker{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.heading h2{font-weight:900;letter-spacing:-.02em;line-height:1.4;position:relative;padding-inline-start:22px}
+.heading h2::before{content:"";position:absolute;inset-inline-start:0;top:.28em;bottom:.28em;width:7px;border-radius:6px;background:linear-gradient(180deg,var(--teal2),var(--gold))}
+.route .heading h2::before{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 40%,#fff))}
+.heading p{line-height:2.05}
+/* کارت‌ها */
+.card{border:1px solid #e3ece9;border-radius:var(--r);box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s}
+.card:hover{box-shadow:var(--shadow-lg)}
+.route-grid .card:first-child{background:linear-gradient(180deg,#f8faf8,var(--linen))}
+.decision-grid .card h3{color:var(--teal);font-weight:800}
+.callout{border-radius:14px;border-inline-start-width:5px;box-shadow:var(--shadow);background:linear-gradient(90deg,#eaf6ef,#f6fbf8)}
+.dark .callout{background:linear-gradient(90deg,#1b4047,#143741)}
+.callout strong{color:var(--teal)}.dark .callout strong{color:var(--mint)}
+.layers{gap:12px}
+.layer{border-radius:16px;padding:14px 20px;background:#ffffff0a;border-color:#ffffff22;transition:.25s;position:relative;overflow:hidden}
+.layer::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:linear-gradient(180deg,var(--mint),var(--teal2))}
+.layer:hover{background:#ffffff14;transform:translateX(-4px)}
+.layer b{font-weight:800}
+.core-grid{border-radius:20px;gap:0;background:#ffffff1f;border-color:#ffffff22}
+.core-grid>div{background:#ffffff0a;padding:26px 26px;transition:.25s}
+.core-grid>div:hover{background:#ffffff16}
+.core-grid strong{font-size:1.15rem;font-weight:800}
+.compare>div{padding:20px 22px;border-radius:16px;background:#ffffff08;border:1px solid #ffffff1c}
+.compare h3{color:var(--mint);font-weight:800}
+.runtime-map{border-radius:22px;background:linear-gradient(160deg,#ffffff0d,#ffffff04);border-color:#ffffff22;padding:24px}
+.runtime-row>div{border-radius:12px;background:#ffffff0f;border-color:#ffffff26;padding:11px 14px}
+.runtime-row strong{color:#fff}
+/* معماری و مراحل جریان */
+.arch{border-radius:24px;background:linear-gradient(160deg,#fbfdfc,#f1f7f4);border-color:#d9e8e2;box-shadow:var(--shadow)}
+.flow{counter-reset:step;gap:22px}
+.flow li{counter-increment:step;border-radius:16px;padding:18px 16px 16px;border-top-width:4px;box-shadow:0 8px 20px -14px #0b2b3a55;transition:transform .25s,box-shadow .25s;background:#fff}
+.flow li:hover{transform:translateY(-5px);box-shadow:0 18px 32px -16px #0b2b3a66}
+.flow li::before{content:counter(step,persian);display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;font-size:.85rem;margin-bottom:10px}
+.flow li.special::before{background:var(--accent)}
+.flow li.human::before{background:#c06a38}
+.flow li.split::before{background:#4a7893}
+.flow li strong{font-size:1rem;font-weight:800}
+.flow li:not(:last-child)::after{content:"←";width:26px;height:26px;display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 2px 8px #0b2b3a26;color:var(--teal);font-weight:900;inset-inline-end:-24px;z-index:1}
+.legend{font-weight:500}
+/* جزئیات (آکاردئون) */
+details{border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:10px;background:#ffffffb0;transition:.2s}
+.card details:first-of-type{margin-top:0}
+details[open]{background:#fff;box-shadow:var(--shadow);border-color:#bfd9d0}
+summary{list-style:none;padding:10px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#0a7a6416;color:var(--teal);font-weight:900;font-size:1.15rem;line-height:1;transition:.25s}
+details[open]>summary::after{content:"−";background:var(--teal);color:#fff;transform:rotate(180deg)}
+.core-detail{background:#ffffff0a;border-color:#ffffff24}
+.core-detail[open]{background:#ffffff12;box-shadow:none;border-color:#a6f0d555}
+.core-detail summary::after{background:#a6f0d51f;color:var(--mint)}
+.core-detail[open]>summary::after{background:var(--mint);color:var(--night)}
+.spec dl>div{border-top-style:dashed}
+.rulebook{border-radius:18px;box-shadow:var(--shadow)}
+/* جدول‌ها */
+.matrix-wrap{border-radius:18px;box-shadow:var(--shadow);border-color:#ffffff26}
+.matrix{font-size:.95rem}
+.matrix th,.matrix td{padding:13px 16px}
+.matrix thead th{font-weight:800;background:linear-gradient(180deg,#25535c,#1d444c)}
+.matrix tbody tr{transition:background .2s}
+.matrix tbody tr:hover{background:#ffffff0d}
+.dna{background:linear-gradient(180deg,#eaf3ed,#e2eee7)}
+.dna-rules{border-radius:20px;gap:0;box-shadow:var(--shadow);background:#cfe3d9;counter-reset:rule}
+.dna-rules article{counter-increment:rule;padding:24px 22px;position:relative;transition:.25s;background:#fbfdfc}
+.dna-rules article:hover{background:#fff;transform:translateY(-2px);z-index:1}
+.dna-rules article::before{content:counter(rule,persian);position:absolute;inset-block-start:16px;inset-inline-end:18px;font-size:2.2rem;font-weight:900;color:#0a7a6422;line-height:1}
+.dna-rules h3{font-weight:800;font-size:1.08rem;padding-inline-end:36px}
+.dna-matrix .matrix thead th{background:#d2e8dd}
+.dna-matrix .matrix tbody tr:nth-child(even){background:#f3f9f6}
+.dna-matrix caption{font-weight:800;color:var(--teal)}
+/* دمو */
+.numbers>div{border-radius:14px;padding:12px 14px;font-size:.82rem}
+.numbers output{font-size:1.4rem;font-weight:900}
+.readout{border-radius:12px}
+input,select{border-radius:10px;border-color:#b8cfc8;padding:8px 12px;transition:.2s}
+input:focus,select:focus{border-color:var(--teal2);box-shadow:0 0 0 4px #12a08522;outline:0}
+.chart .series{stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+/* گانت */
+.gantt{gap:7px}
+.gantt button{border-radius:12px;background:linear-gradient(180deg,#e6f3ee,#d5e9e1);transition:.2s;box-shadow:inset 0 -2px 0 #0a7a6422}
+.gantt button:hover{transform:translateY(-2px);filter:brightness(.97)}
+.gantt button[aria-pressed=true]{background:linear-gradient(135deg,var(--teal),var(--teal2));box-shadow:0 8px 18px -8px #0a7a64cc}
+.gantt .slot{background:#eef2ef;border-radius:8px}
+.gantt b{font-weight:800}
+.road-note{border-radius:16px;background:linear-gradient(90deg,#e2f3ea,#eef8f2);border-inline-start:5px solid var(--teal2);padding:18px 20px;font-size:1.02rem}
+/* آزمون و ساخت */
+.acceptance-case{border-top-style:dashed}
+.acceptance-case h3{font-weight:800}
+.contract-run li{border-radius:12px;box-shadow:0 6px 16px -12px #0b2b3a55}
+.build-list li{transition:.2s;border-radius:10px}
+.build-list li:hover{background:#f1f8f5}
+.build-list h4{font-weight:800}
+.checklist label{padding:14px 16px;border-radius:14px;margin-bottom:6px;border:1px solid var(--line);background:#fafcfb;cursor:pointer;transition:.2s;font-weight:500}
+.checklist label:hover{border-color:var(--teal2);background:#f1f9f6}
+.checklist label:has(input:checked){background:#e2f4ec;border-color:var(--teal2);font-weight:700}
+progress{border-radius:8px}
+.sources{text-align:center;padding-block:40px;font-weight:500}
+/* ورود تدریجی */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
+/* نمای جلسه (ارائه تمام‌صفحه) */
+.presenter{font-size:clamp(17px,1.35vw,22px);scroll-snap-type:y proximity}
+.presenter .band,.presenter .hero{min-height:calc(100vh - 66px);display:flex;align-items:center;scroll-snap-align:start}
+.presenter .band>.wrap,.presenter .hero>.wrap{width:min(1440px,calc(100% - 96px))}
+.presenter .band{padding-block:44px}
+.presenter .heading h2{font-size:clamp(2.2rem,4.4vw,4rem)}
+.presenter .flow li{padding:22px 18px}
+.presenter .card,.presenter .arch{box-shadow:var(--shadow-lg)}
+.presenter .reveal{opacity:1;transform:none}
+.presenter-hint{position:fixed;inset-inline-start:20px;bottom:18px;z-index:19;padding:8px 16px;border-radius:999px;background:#071a23e6;color:#e6fff6;font-size:.82rem;backdrop-filter:blur(8px);box-shadow:0 10px 30px -10px #000a;display:none}
+.presenter .presenter-hint{display:block}
+@media(max-width:900px){.flow li:not(:last-child)::after{display:none}.presenter .band,.presenter .hero{min-height:0;display:block}}
+@media(max-width:650px){.links a{padding:4px 10px}}
+@media print{#scroll-bar,.presenter-hint{display:none!important}.reveal{opacity:1!important;transform:none!important}h1{background:none;color:#142d39}.heading h2::before{display:none}.heading h2{padding:0}.card,.arch,.callout{box-shadow:none}details{border-color:#ccc}summary::after{display:none}}
+</style>
+<script>if(sessionStorage.getItem('bn-ok')!=='1')document.documentElement.classList.add('locked')</script>
+<style>html.locked body>*:not(#gate){display:none!important}#gate{display:none}html.locked #gate{display:grid;position:fixed;inset:0;place-items:center;z-index:99;background:radial-gradient(800px 500px at 80% 0,#12a08555,transparent 60%),linear-gradient(160deg,#08202b,#071a23);font-family:Vazirmatn,Tahoma,sans-serif;color:#fff}#gate form{width:min(380px,calc(100% - 40px));padding:36px 30px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(14px);text-align:center;box-shadow:0 30px 80px -30px #000}#gate h1{font-size:1.5rem;margin:0 0 6px;background:none;color:#a6f0d5}#gate p{margin:0 0 20px;color:#c2d8da;font-size:.95rem}#gate input{width:100%;text-align:center;font-size:1.3rem;letter-spacing:.4em;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;direction:ltr}#gate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:linear-gradient(135deg,#a6f0d5,#7fe3c1);color:#052029;font-weight:800;font-size:1rem;cursor:pointer}#gate .err{color:#ffb4a2;min-height:1.6em;margin-top:10px;font-size:.9rem}</style>
+</head>
+<body>
+<div id="gate"><form id="gate-form" autocomplete="off"><h1>برق‌نیوز</h1><p>برای مشاهده نقشه راه، رمز ورود را وارد کنید.</p><input id="gate-pw" type="password" inputmode="numeric" aria-label="رمز ورود" autofocus><button type="submit">ورود</button><div class="err" id="gate-err" aria-live="polite"></div></form></div>
+<script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked')}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
+
+<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top">برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
+<header id="top" class="hero"><div class="wrap hero-grid">
+<div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1>هوش مصنوعی در<br>خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری</a><a class="button alt" href="#timeline">برنامه اجرا</a></div></div>
+<figure class="network"><div class="network-grid"><a class="net-node" href="#finance">طرح توجیهی اقتصادی</a><a class="net-node" href="#content">محتوای آموزشی</a><span class="wire" aria-hidden="true"></span><span class="wire" aria-hidden="true"></span><a class="net-node hub" href="#core">هسته مشترک</a><span class="wire" aria-hidden="true"></span><span class="wire" aria-hidden="true"></span><a class="net-node" href="#support">پاسخ‌گویی دوره‌ها</a><a class="net-node" href="#history">آرشیو رویدادها</a></div><figcaption>هر مسیر داده، منطق تخصصی و معیار تحویل خودش را دارد.</figcaption></figure>
+</div></header>
+<main>
+<section class="band dark" id="core" aria-labelledby="core-title"><div class="wrap">
+<div class="heading"><div class="kicker">معماری پیشنهادی</div><h2 id="core-title">یک هسته کد برای چهار محصول</h2><p>بله. هسته را یک بار می‌سازیم. هر محصول گردش‌کار و ابزار تخصصی خودش را از طریق یک قرارداد ثابت به آن وصل می‌کند.</p></div>
+<div class="layers" aria-label="لایه‌های معماری"><div class="layer"><b>کانال و ورودی</b><span>پنل گزارش، فایل آموزشی، وب و اپ و تلفن، آرشیو خبری</span></div><div class="layer"><b>هسته مشترک</b><span>کنترل دسترسی، گردش‌کار و صف، بازیابی منابع، بازبینی و مشاهده‌پذیری</span></div><div class="layer"><b>افزونه تخصصی</b><span>محاسبات مالی، پردازش رسانه، منطق گفت‌وگو، تطبیق تاریخ شمسی</span></div><div class="layer"><b>تحویل محصول</b><span>گزارش PDF، بسته انتشار، پاسخ یا ارجاع، پیش‌نویس مستند</span></div></div>
+<div class="compare"><div><h3>کد مشترک</h3><p class="subtle">مدیریت هویت و نقش، نگهداری نسخه و منبع، فراخوانی مدل‌های زبانی، تأیید انسانی، ثبت خطا و محدودیت هزینه.</p></div><div><h3>کد هر مسیر</h3><p class="subtle">فرمول و گزارش مالی، رونویسی و برش، پاسخ و انتقال تماس، استخراج و تطبیق تاریخ. آزمون و معیار انتشار برای هر مسیر مستقل است.</p></div></div>
+<div class="core-grid" style="margin-top:22px"><div><strong>قرارداد گردش‌کار</strong><p>ورودی، وضعیت، نسخه، مالک و نتیجه در همه مسیرها ساختار شناخته‌شده دارند.</p></div><div><strong>دسترسی به منابع</strong><p>مخزن فایل و داده مشترک از نظر ابزار، با جداسازی دسترسی و منابع هر مسیر.</p></div><div><strong>تأیید و ردیابی</strong><p>ردپای منبع، تأیید کارشناس، خطا، هزینه و امکان اجرای دوباره کنترل‌شده.</p></div></div>
+<p class="callout"><strong>پیشنهاد پیاده‌سازی</strong> · یک مخزن کد ماژولار با اجرای جداگانه کارهای سنگین. وب پاسخ‌گویی منتظر پردازش کلیپ یا گزارش نمی‌ماند. استقرار جداگانه هر جزء را می‌توان با افزایش بار یا نیاز بهره‌برداری انجام داد.</p>
+<figure class="runtime-map" aria-labelledby="runtime-title">
+<figcaption id="runtime-title">نمودار استقرار پیشنهادی پایلوت</figcaption>
+<div class="runtime-row"><div><strong>کانال‌ها</strong><span>وب و پنل برق‌نیوز، آپلود و زمان‌بندی</span></div></div>
+<div class="runtime-arrow" aria-label="ارسال درخواست">↓</div>
+<div class="runtime-row"><div><strong>سرویس ورودی و هسته مشترک</strong><span>کاربر و نقش، قرارداد نسخه‌دار، شناسه اجرا و ثبت وضعیت</span></div></div>
+<div class="runtime-arrow" aria-label="دو شیوه اجرا">↓</div>
+<div class="runtime-row runtime-branches"><div><strong>پاسخ مستقیم</strong><span>پاسخ‌گویی وب و محاسبه مالی کوتاه</span></div><div><strong>صف و کارگرها</strong><span>PDF، پردازش رسانه، ارجاع، آرشیو و انتشار تأییدشده</span></div></div>
+<div class="runtime-arrow" aria-label="خواندن و ثبت نتیجه">↕</div>
+<div class="runtime-row runtime-branches"><div><strong>پایگاه داده</strong><span>اجرا، صف، وضعیت، تأیید و ثبت رخداد</span></div><div><strong>مخزن فایل</strong><span>نسخه مدل، ضبط، زیرنویس، گزارش و شناسه خروجی</span></div></div>
+</figure>
+<section class="core-spec" aria-labelledby="reuse-title">
+<h3 id="reuse-title">مرز کد مشترک و ماژول‌ها</h3><p class="subtle reuse-intro">هسته یک گردش‌کار نسخه‌دار را اجرا می‌کند. مسیر مشخص می‌کند کدام ماژول صدا زده شود، اجرا مستقیم باشد یا در صف قرار بگیرد و چه زمانی تأیید لازم است.</p>
+<div class="matrix-wrap" tabindex="0" role="region" aria-label="ماتریس استفاده مجدد">
+<table class="matrix"><thead><tr><th scope="col">قابلیت هسته</th><th scope="col">طرح اقتصادی</th><th scope="col">محتوا</th><th scope="col">پاسخ‌گویی</th><th scope="col">آرشیو</th></tr></thead>
+<tbody>
+<tr><th scope="row">منبع و نسخه</th><td>مدل و مفروضات</td><td>رسانه و مجوز</td><td>کاتالوگ و اعتبار</td><td>خبر و شاهد</td></tr>
+<tr><th scope="row">شیوه اجرا</th><td>محاسبه مستقیم، PDF در صف</td><td>کارگر رسانه و صف ارسال</td><td>سرویس کم‌تأخیر و صف ارجاع</td><td>اجرای زمان‌بندی‌شده</td></tr>
+<tr><th scope="row">نقطه کنترل کارشناس</th><td>تأیید مدل و سناریو</td><td>تأیید هر بسته انتشار</td><td>تأیید منابع و موارد ارجاعی</td><td>تأیید هر پیش‌نویس</td></tr>
+<tr><th scope="row">کد تخصصی</th><td>فرمول، نمودار و قالب گزارش</td><td>رونویسی، برش و قالب کانال</td><td>سیاست پاسخ و آداپتور صوت</td><td>تقویم، استخراج و حذف تکرار</td></tr>
+</tbody></table></div>
+<details class="spec core-detail"><summary>قرارداد ماژول و رفتار در خطا</summary>
+<dl>
+<div><dt>درخواست به هسته</dt><dd>درخواست شامل مسیر، کلید جلوگیری از تکرار، نسخه قرارداد، شناسه منابع و ورودی تخصصی است. هسته نقش را از هویت احرازشده می‌گیرد و پس از پذیرش، شناسه اجرا می‌سازد. ماژول ورودی تخصصی را اعتبارسنجی می‌کند.</dd></div>
+<div><dt>نتیجه ماژول</dt><dd>وضعیت، شناسه خروجی یا پاسخ، مراجع استفاده‌شده، نسخه قواعد و علت ارجاع یا خطا. نمونه وضعیت‌ها شامل «در صف»، «نیازمند تأیید»، «تکمیل» و «خطا» هستند.</dd></div>
+<div><dt>بازیابی پس از خطا</dt><dd>اجرای دوباره برای خطاهای گذرا با سقف تلاش انجام می‌شود. خطای ورودی به مالک برمی‌گردد. برای عملی مانند انتشار، ارسال دوباره به بررسی نتیجه تلاش قبلی وابسته است.</dd></div>
+<div><dt>مرز استقرار و دسترسی</dt><dd>در شروع، یک مخزن کد با سرویس پاسخ‌گویی و کارگرهای جدا. ذخیره فایل، ثبت رخداد و تأیید از قرارداد مشترک استفاده می‌کنند. منابع عمومی خبری و داده‌های داخلی دوره سطح دسترسی مستقل دارند.</dd></div>
+</dl></details>
+<details class="spec core-detail inspect-core"><summary>استقرار اولیه و مالکیت داده‌ها</summary>
+<dl>
+<div><dt>سرویس درخواست و پنل</dt><dd>دریافت درخواست، کنترل نقش، پاسخ سریع وب و نمایش وضعیت. ثبت اجرای هر مسیر با شناسه یکتا در پایگاه داده. ثبت اجرا و درج کارهای غیرهمزمان در صف پایگاه داده در یک تراکنش انجام می‌شوند. اپ و تلفن در مرحله توسعه از همین قرارداد کانال استفاده می‌کنند.</dd></div>
+<div><dt>صف و کارگرها</dt><dd>ساخت PDF، رونویسی و آماده‌سازی کلیپ، ارسال تأییدشده و جست‌وجوی روزانه از اجرای پاسخ‌گو جدا باشند. کارگر رسانه و صف ارجاع ظرفیت جدا داشته باشند تا بار پردازش رسانه، خدمات آموزش را کند نکند.</dd></div>
+<div><dt>داده‌های ساخت‌یافته</dt><dd>پایگاه داده رابطه‌ای برای اجرا، نسخه گردش‌کار، منابع، تأیید، وضعیت صف و نتیجه استفاده شود. وضعیت اجرا از «پذیرفته‌شده» یا «در صف» به «در حال اجرا» و سپس «تکمیل»، «نیازمند بررسی» یا «خطا» تغییر می‌کند. پس از رفع مشکل یا تأیید، اجرای همان مرحله می‌تواند از بررسی به صف برگردد. پرونده‌ای که هنوز کار دارد در وضعیت تکمیل قرار نمی‌گیرد.</dd></div>
+<div><dt>رسانه و مستندات</dt><dd>مدل‌های مرجع، فایل ضبط و گزارش‌ها در مخزن فایل نسخه‌دار باشند. پایگاه داده فقط شناسه فایل، نسخه و سطح دسترسی را نگه دارد. منابع خبر و اطلاعات داخلی آموزش مجوز خواندن جدا دارند.</dd></div>
+<div><dt>ثبت خطا و بازیابی</dt><dd>برای هر کار، مرحله، شناسه اجرا، تعداد تلاش و رخداد نهایی قابل مشاهده باشد. برای انتشار با نتیجه نامعلوم، پرونده وارد بررسی شود. برای خطای موقت PDF می‌توان مرحله گزارش را بدون اجرای دوباره مدل مالی تکرار کرد.</dd></div>
+</dl></details>
+<details class="spec core-detail" id="architecture-review"><summary>بازبینی معماری و تصمیم‌های طراحی</summary>
+<p class="subtle">این بازبینی روی طرح معماری انجام شده است. قابلیت اتصال به سامانه‌های بیرونی و ظرفیت واقعی پس از آزمون فنی مشخص می‌شود.</p>
+<dl><div><dt>صف و ثبت اجرا</dt><dd>ثبت درخواست و درج کار در صف پایگاه داده در یک تراکنش انجام شوند. اگر ثبت کامل نشد، پذیرش به کاربر اعلام نشود. اگر در آینده صف به سرویس جدا منتقل شد، انتقال ثبت‌شده و قابل بازپخش لازم است.</dd></div>
+<div><dt>تشخیص درخواست تکراری</dt><dd>کلید در محدوده مسیر و حساب یا سامانه مبدأ یکتا باشد. اثرانگشت ورودی جداگانه مقایسه شود. همان کلید و همان ورودی، اجرای قبلی را بازمی‌گرداند. همان کلید با ورودی متفاوت خطای تعارض می‌دهد.</dd></div>
+<div><dt>درخواست و خروجی نسخه‌دار</dt><dd>نسخه قرارداد، گردش‌کار، قواعد و ورودی مؤثر برای هر اجرا ثابت بمانند. تغییر ناسازگار قرارداد نسخه تازه می‌خواهد. انتشار و تأیید به نسخه دقیق خروجی و مقصد مربوط‌اند.</dd></div>
+<div><dt>اثر بیرون از سامانه</dt><dd>ثبت نتیجه داخلی می‌تواند یکتا باشد. برای انتشار در شبکه اجتماعی، اگر بعد از ارسال پاسخ نرسد، نتیجه «نامشخص» است. باید با شناسه مقصد یا بررسی اپراتور تعیین تکلیف شود. ارسال خودکار مجدد در این وضعیت متوقف می‌ماند.</dd></div>
+<div><dt>جداسازی بار و دسترسی</dt><dd>پاسخ‌گوی وب و صف ارجاع ظرفیت مستقل داشته باشند. ماژول مالی و تحریریه نقش و دسترسی مستقل دارند. هر کارگر فقط داده‌های لازم برای همان مسیر را می‌خواند.</dd></div>
+<div><dt>رسیدگی به خطا</dt><dd>تکرار خطای گذرا با سقف تلاش و اجرای دوباره همان مرحله انجام شود. خطای ورودی قابل تکرار نیست و برای اصلاح برمی‌گردد. اجرای مجدد رفع ایراد به همان پرونده و شناسه مرحله وصل شود.</dd></div></dl>
+<p class="subtle"><strong>موارد تأیید میدانی</strong> · خواندن آرشیو و درج ویجت با ایران‌سامانه، دسترسی کانال انتشار و امکان انتقال تماس و کیفیت صوت فارسی.</p>
+</details>
+</section></div></section>
+<section id="dna" class="band dna" aria-labelledby="dna-title"><div class="wrap">
+<div class="heading"><div class="kicker">اصول مشترک محصول</div><h2 id="dna-title">DNA ایجنت‌های برق‌نیوز</h2><p>مأموریت مشترک این چهار مسیر، تبدیل منابع برق‌نیوز به خروجی‌هایی است که کارشناس بتواند منشأ آن‌ها را ببیند، نتیجه را بررسی کند و در صورت نیاز بخشی از فرایند را اصلاح کند.</p></div>
+<div class="dna-rules"><article><h3>خروجی باید قابل دفاع باشد</h3><p>گزارش مالی به مدل و مفروضات، کلیپ به زمان منبع، پاسخ به مرجع دوره و خبر تاریخی به شاهد تاریخ وقوع وصل باشد.</p></article>
+<article><h3>تصمیم تخصصی قابل آزمون باشد</h3><p>فرمول، وضعیت پرداخت، مجوز انتشار و تطبیق تاریخ با قواعد ثبت‌شده کنترل شوند. مدل زبانی برای خلاصه، پیش‌نویس و توضیح به کار می‌رود.</p></article>
+<article><h3>تأیید به نقش و نسخه متصل باشد</h3><p>کارشناس مجاز روی همان نسخه تصمیم می‌گیرد. تغییر نسخه پس از تأیید، اعتبار تأیید قبلی را برای نسخه جدید منتقل نمی‌کند.</p></article>
+<article><h3>ابهام در خروجی دیده شود</h3><p>داده ناقص، منبع منقضی، خطای پردازش و پوشش ناقص آرشیو وضعیت جدا داشته باشند. کاربر اقدامی را که از او انتظار می‌رود ببیند.</p></article>
+<article><h3>هر تحویل قابل بازبینی باشد</h3><p>مسئول، شناسه اجرا، نسخه ورودی، منابع، نتیجه و علت توقف ثبت شوند. داده ثبت‌شده به حد لازم برای پیگیری محدود شود.</p></article>
+<article><h3>ارزش مستقل تحویل داده شود</h3><p>هر مسیر با یک پایلوت کوچک و معیار پذیرش مستقل تحویل می‌شود. الگوهای تأییدشده پایه تمرین و پروژه‌های مدیران توزیع می‌شوند.</p></article></div>
+<div class="matrix-wrap dna-matrix" role="region" aria-label="شناسنامه چهار مسیر" tabindex="0">
+<table class="matrix"><caption>شناسنامه چهار مسیر</caption><thead><tr><th scope="col">مسیر</th><th scope="col">کاربر اصلی</th><th scope="col">مالک تصمیم</th><th scope="col">مدرک خروجی</th><th scope="col">شرط توقف یا ارجاع</th><th scope="col">تحویل</th></tr></thead><tbody>
+<tr><th scope="row">طرح اقتصادی</th><td>تحلیل‌گر یا مدیر سرمایه‌گذاری</td><td>کارشناس مالی</td><td>نسخه مدل + ورودی + نتیجه محاسبه</td><td>مفروضات ضروری ناقص یا نامعتبر</td><td>گزارش قابل تطبیق با مدل مرجع</td></tr>
+<tr><th scope="row">محتوای آموزشی</th><td>تیم آموزش و تولید محتوا</td><td>مسئول محتوا</td><td>نسخه رسانه + زمان برش + مجوز</td><td>نسخه بدون تأیید یا ارسال نامطمئن</td><td>بسته قابل انتشار</td></tr>
+<tr><th scope="row">پاسخ‌گویی دوره‌ها</th><td>متقاضی یا شرکت‌کننده دوره</td><td>مسئول آموزش</td><td>شناسه دوره + نسخه و اعتبار منبع</td><td>تعارض منبع، اطلاعات فردی یا درخواست اقدام</td><td>پاسخ مستند یا ارجاع قابل پیگیری</td></tr>
+<tr><th scope="row">آرشیو تاریخی</th><td>سردبیر و مخاطب صنعت برق</td><td>سردبیر</td><td>تاریخ وقوع + شاهد + لینک</td><td>تاریخ بدون شاهد یا پوشش ناقص</td><td>گزیده قابل بازبینی</td></tr>
+</tbody></table></div>
+<p class="callout"><strong>قاعده افزودن مسیر جدید</strong> · پیش از افزودن یک محصول، منبع و نسخه، نقش تأیید، شرط توقف و حد پذیرش تعیین شوند. ماژول جدید از قرارداد اجرا و ثبت رخداد هسته استفاده می‌کند.</p>
+</div></section>
+<section class="band white route finance" id="finance" aria-labelledby="finance-title">
+<div class="wrap">
+<div class="heading"><div class="kicker">مسیر ۱ · ابزار تصمیم‌گیری</div><h2 id="finance-title">طرح توجیهی اقتصادی</h2><p>کاربر فرضیات یک طرح را وارد می‌کند و گزارش فارسی قابل چاپ با نمودار سناریوها و منبع هر فرض تحویل می‌گیرد.</p></div>
+<figure class="arch"><figcaption><strong>معماری مسیر</strong><span class="legend"><span>قابلیت مشترک</span><span>ماژول تخصصی</span><span>تیم مسئول</span></span></figcaption><ol class="flow"><li class="special"><strong>فرم و داده مرجع</strong><small>ظرفیت، هزینه، درآمد و تاریخ مفروضات</small></li><li><strong>اعتبارسنجی ورودی</strong><small>کنترل واحد پول، بازه و داده ناقص</small></li><li class="special"><strong>موتور مالی</strong><small>جریان نقدی، حساسیت و شاخص‌های مدل</small></li><li class="human"><strong>بازبینی مالی</strong><small>تطبیق با فایل مرجع و تأیید الگو</small></li><li><strong>گزارش نسخه‌دار</strong><small>نمودار، فرضیات و PDF فارسی</small></li></ol></figure>
+<div class="route-grid"><div class="card"><h3>محدوده اجرا و معیار پذیرش</h3><details><summary>داده و مسئول</summary><p>مدل اکسل فعلی، واحد پول و مبنای قیمت، سرمایه‌گذاری، جریان درآمد و هزینه نگهداری. کارشناس مالی برق‌نیوز مالک فرمول‌ها و سناریوهای مصوب است.</p></details><details><summary>منطق و کنترل کیفیت</summary><p>محاسبه قطعی و آزمون‌پذیر است. ماژول مالی شاخص‌هایی مانند ارزش فعلی خالص را فقط در صورت وجود نرخ تنزیل مصوب محاسبه می‌کند. ایجنت متن گزارش را از خروجی عددی تولید می‌کند. شناسه نسخه مدل و ورودی‌ها در گزارش ثبت می‌شود.</p></details><details open><summary>پایلوت و پذیرش</summary><p>یک مدل خورشیدی نمونه، سناریوی پایه و دو سناریوی حساسیت. اعداد نمونه‌های توافق‌شده در تلورانس مصوب با مدل اکسل تطبیق داده می‌شوند. نمودار و PDF از همان خروجی محاسبه ساخته می‌شوند.</p></details><details><summary>پس از پایلوت</summary><p>افزودن مدل برای انواع طرح، مقایسه چند پروژه، و بسته بودجه‌بندی برای مدیران توزیع. داده‌های تعرفه و هزینه فقط پس از تأیید مسئول مالی به‌روزرسانی می‌شوند.</p></details><details class="spec"><summary>مشخصات فنی و آزمون‌های پیشنهادی</summary><p>مالک پذیرش · کارشناس مالی</p><dl><div><dt>ورودی نسخه‌دار</dt><dd>شناسه طرح و نسخه مدل، مفروضات دارای منبع و تاریخ، واحد پول مصوب، ظرفیت، دوره ساخت و بهره‌برداری، جریان‌های نقدی و سناریو. مفروضات ثبت‌نشده برای اجرای مدل تولیدی تکمیل می‌شوند.</dd></div><div><dt>خروجی قابل تحویل</dt><dd>جریان نقدی سال‌به‌سال، دوره بازگشت در صورت وقوع، و در مدل مصوب ارزش فعلی خالص با نرخ تنزیل مشخص. PDF، نمودار و جدول با یک شناسه گزارش و از یک خروجی محاسبه ساخته می‌شوند.</dd></div><div><dt>رفتار در استثنا</dt><dd>تومان و ریال در ورود داده صریح ثبت و به واحد مدل تبدیل می‌شوند. نرخ تنزیل خالی، شاخص وابسته را «محاسبه نشده» نشان می‌دهد. بازگشت خارج از دوره و خطای ساخت PDF جدا ثبت می‌شوند. در خطای PDF، محاسبه موفق حفظ می‌شود.</dd></div><div><dt>آزمون پذیرش پیشنهادی</dt><dd>سه سناریوی مصوب به‌علاوه ورودی ناقص، تفاوت واحد پول، بازگشت خارج از دوره و خطای PDF. همه خروجی‌های عددی پس از گردکردن مصوب با مدل مرجع یکسان باشند. هر فرض، منبع یا برچسب «فرض کاربر» داشته باشد.</dd></div></dl></details></div><div class="card"><h3 id="demo">دموی تغییر فرضیات</h3><p id="finance-assumptions" class="small"></p><p class="small">اعداد فرضی‌اند. جریان نقدی خالص سالانه در افق شش‌ساله ثابت فرض شده است.</p>
+<div class="demo-controls"><label>سناریو<select id="scenario"><option value="base">پایه</option><option value="low">محتاطانه</option><option value="high">خوش‌بینانه</option><option value="manual">ورودی دستی</option></select></label>
+<label>سرمایه اولیه<input id="cost" type="number" min="0.1" max="1000" step="any" value="12"></label>
+<label>جریان سالانه<input id="annual" type="number" min="0" max="1000" step="any" value="4"></label></div>
+<div class="numbers" aria-live="polite"><div>سرمایه اولیه<output id="total-cost"></output></div><div>خالص تجمعی سال ششم<output id="net"></output></div><div>بازگشت ساده<output id="payback"></output></div></div>
+<div class="plot-labels"><span>جریان نقدی تجمعی · میلیارد تومان</span><span>سال از شروع طرح</span></div>
+<svg id="finance-chart" class="chart" role="img" viewBox="0 0 500 190" aria-label="نمودار جریان نقدی تجمعی"></svg>
+<p id="finance-error" class="small" aria-live="polite" hidden>سرمایه اولیه را از ۰٫۱ تا ۱۰۰۰ و جریان سالانه را از صفر تا ۱۰۰۰ وارد کنید.</p><button id="print-finance" type="button" class="button alt">چاپ نمونه یا ذخیره PDF</button></div></div>
+<details class="spec rulebook" id="finance-rules"><summary>قواعد محاسبه و کنترل گزارش</summary><p>پایلوت با یک مدل اکسل مصوب برای طرح خورشیدی شروع می‌شود. پیش از کدنویسی، کارشناس مالی تعریف شاخص‌ها، واحد پول و نحوه گردکردن را تأیید می‌کند.</p><dl><div><dt>فرض‌ها و واحدها</dt><dd>ظرفیت با کیلووات، تولید قابل فروش با کیلووات‌ساعت و قیمت فروش با واحد پول بر کیلووات‌ساعت ثبت شود. برای هزینه و تعرفه تاریخ مبنا و برای هر نرخ دامنه اعتبار ثبت شود.</dd></div>
+<div><dt>تولید و درآمد</dt><dd>در مدل نمونه، درآمد فروش هر سال از ضرب انرژی قابل فروش در قیمت همان سال به دست می‌آید. افت تولید، رشد تعرفه و هزینه بهره‌برداری فقط با فرض‌های مصوب اعمال می‌شوند.</dd></div>
+<div><dt>جریان نقدی و شاخص‌ها</dt><dd>سرمایه‌گذاری در دوره ساخت و جریان نقدی سال‌های بهره‌برداری جدا بمانند. بازگشت ساده اولین عبور جریان تجمعی از صفر است. در صورت توافق، سهم سال عبور با فرض توزیع یکنواخت همان سال محاسبه می‌شود. محاسبه ارزش فعلی خالص به نرخ تنزیل نیاز دارد.</dd></div>
+<div><dt>مقایسه سناریو</dt><dd>سناریوی پایه به‌عنوان مرجع ذخیره شود. برای هر سناریوی دیگر، تغییر نسبت به پایه در سرمایه اولیه، تولید یا قیمت فروش جدا نشان داده شود. همه سناریوها با افق و واحد یکسان مقایسه شوند.</dd></div>
+<div><dt>کنترل تحویل</dt><dd>جدول سال‌به‌سال و مقادیر نمودار در هر سه سناریو با فایل مرجع تطبیق داده شوند. گزارش باید شناسه اجرا، نسخه مدل، واحد، مفروضات و موارد محاسبه‌نشده را نشان دهد.</dd></div></dl><p class="rule-test">نمونه آزمون با اعداد فرضی · اگر سرمایه اولیه ۱۲ میلیارد تومان و جریان خالص سالانه ۴ میلیارد باشد، جریان تجمعی پایان سال دوم منفی ۴ میلیارد و پایان سال سوم صفر است. بازگشت ساده در پایان سال سوم رخ می‌دهد.</p></details>
+</div></section>
+<section class="band white route media" id="content" aria-labelledby="content-title">
+<div class="wrap">
+<div class="heading"><div class="kicker">مسیر ۲ · رسانه و آموزش</div><h2 id="content-title">تولید و انتشار محتوای آموزشی</h2><p>یک جلسه آموزشی به آرشیو زمان‌دار و مجموعه‌ای از کلیپ، زیرنویس و متن قابل بازبینی برای شبکه‌های اجتماعی تبدیل می‌شود.</p></div>
+<figure class="arch"><figcaption><strong>معماری مسیر</strong><span class="legend"><span>قابلیت مشترک</span><span>ماژول تخصصی</span><span>تیم مسئول</span></span></figcaption><ol class="flow"><li><strong>دریافت رسانه</strong><small>ضبط دوره، فایل اسلاید و مجوز استفاده</small></li><li class="special"><strong>پردازش رسانه</strong><small>رونویسی فارسی و قطعه‌بندی زمان‌دار</small></li><li class="special"><strong>بسته محتوایی</strong><small>برش ویدئو، زیرنویس و کپشن هر کانال</small></li><li class="human"><strong>بازبینی محتوا</strong><small>صحت اصطلاحات، حق نشر و تأیید انتشار</small></li><li><strong>صف انتشار</strong><small>زمان‌بندی، ارسال و ثبت شناسه پست</small></li></ol></figure>
+<div class="route-grid"><div class="card"><h3>محدوده اجرا و معیار پذیرش</h3><details><summary>داده و مسئول</summary><p>فایل ضبط، عنوان و مدرس، سرفصل، مجوز انتشار و قواعد لحن برند. تیم محتوا مالک تقویم و تأیید نهایی است.</p></details><details><summary>منطق و کنترل کیفیت</summary><p>هر کلیپ به فایل و بازه زمانی اصلی وصل است. اپراتور برش، کپشن و زیرنویس را اصلاح می‌کند. برای ارسال مجدد، شناسه محتوا و کانال از انتشار تکراری جلوگیری می‌کند.</p></details><details open><summary>پایلوت و پذیرش</summary><p>یک جلسه، یک قالب کلیپ عمودی و یک کانال توافقی. فایل ویدئو، زیرنویس و کپشن تأییدشده تحویل می‌شود. زمان میان دریافت فایل تا آماده انتشار و میزان اصلاحات اندازه‌گیری می‌شوند.</p></details><details><summary>پس از پایلوت</summary><p>آرشیو چند دوره، نسخه‌های متفاوت برای شبکه‌ها و تقویم انتشار. در صورت محدودیت دسترسی، تیم بسته تأییدشده را از پنل دریافت و دستی منتشر می‌کند.</p></details><details class="spec"><summary>مشخصات فنی و آزمون‌های پیشنهادی</summary><p>مالک پذیرش · مسئول محتوا</p><dl><div><dt>ورودی نسخه‌دار</dt><dd>شناسه فایل، مدرس و دوره، وضعیت مجوز، قالب کانال و واژه‌نامه فنی. فایل منبع با نسخه و شناسه ثابت نگه‌داری می‌شود و چکیده، زیرنویس و برش به زمان همان نسخه اشاره می‌کنند.</dd></div><div><dt>خروجی قابل تحویل</dt><dd>یک بسته قابل دریافت شامل ویدئوی عمودی، زیرنویس زمان‌دار، متن انتشار و وضعیت تأیید. در اتصال خودکار، شناسه پست و کانال مقصد ثبت می‌شوند.</dd></div><div><dt>رفتار در استثنا</dt><dd>فایل خراب یا مجوز نامشخص به بررسی می‌رود. زیرنویس ضعیف به اصلاح انسانی می‌رود. اگر نتیجه ارسال معلوم نباشد، ابتدا وضعیت پست بررسی می‌شود. بدون دسترسی انتشار، بسته برای ارسال دستی آماده می‌ماند.</dd></div><div><dt>آزمون پذیرش پیشنهادی</dt><dd>از یک جلسه، سه برش آزمایشی ۳۰ تا ۶۰ ثانیه‌ای. هر برش باید به زمان منبع ردیابی شود، با فهرست کنترل واژه‌نامه و مجوز تأیید شود و با اجرای دوباره، پست تکراری نسازد. زمان کار دستی جدا از زمان پردازش ثبت می‌شود.</dd></div></dl></details></div><div class="card"><h3>دموی گردش کار تحریریه</h3><p class="small">جلسه نمونه · مبانی نگهداری شبکه توزیع</p>
+<ol id="media-track" class="track"><li>دریافت فایل و بررسی مجوز</li><li>رونویسی و پیشنهاد برش</li><li>بازبینی کلیپ و زیرنویس</li><li>آماده ارسال یا انتشار دستی</li></ol>
+<p id="media-result" class="readout" aria-live="polite"></p><div class="actions"><button id="media-next" class="button" type="button">گام بعد</button><button id="media-reset" class="button alt" type="button">از ابتدا</button></div></div></div>
+<details class="spec rulebook" id="content-rules"><summary>زنجیره تولید، تأیید و انتشار</summary><p>واحد تحویل یک «بسته انتشار» است. هر بسته به نسخه فایل آموزشی و بازه دقیق برش وصل می‌شود و فقط در کانال مصوب به کار می‌رود.</p><dl><div><dt>ثبت و ساختاردهی منبع</dt><dd>به هر جلسه شناسه دوره، مدرس، موضوع، مدت، وضعیت مجوز و نسخه فایل اختصاص داده شود. رونویسی شامل زمان آغاز و پایان هر قطعه باشد تا بعداً بتوان آن را در آرشیو پیدا کرد.</dd></div>
+<div><dt>انتخاب برش</dt><dd>برای هر پیشنهاد، عنوان، زمان شروع و پایان، متن رونویسی و دلیل انتخاب ثبت شود. برش باید یک نکته کامل را منتقل کند و اصطلاح یا عدد حساس از فایل اصلی بازبینی شود.</dd></div>
+<div><dt>تأیید نسخه</dt><dd>بازبین از روی فایل اصلی، معنا و واژه‌ها را بررسی کند. برای انتشار، نسخه برش، زیرنویس و کپشن با هم تأیید شوند. تغییر هر جزء بعد از تأیید، همان بسته را دوباره به بازبینی برگرداند.</dd></div>
+<div><dt>ارسال و تکرار</dt><dd>قبل از ارسال، شناسه نسخه بسته و کانال بررسی شوند. اگر کانال پاسخ نامشخص داد، وضعیت «در انتظار بررسی ارسال» ثبت شود تا همان نسخه دوباره ارسال نشود.</dd></div>
+<div><dt>سنجش بهره‌وری</dt><dd>دقایق کار فعال بازبین و زمان کل از دریافت فایل تا بسته آماده، جدا ثبت شوند. کیفیت با شمار بسته‌های قبول‌شده از کل بسته‌های تولیدشده سنجیده شود. مقایسه با فرایند دستی روی همان جلسه انجام شود.</dd></div></dl><p class="rule-test">آزمون تحویل · سه برش پیشنهادی از یک جلسه، هرکدام با زمان منبع، فایل، زیرنویس و کپشن. نمونه ارسال تکراری باید همان نتیجه قبلی را بازیابی کند یا اپراتور را به بررسی نتیجه نامشخص ببرد.</p></details>
+</div></section>
+<section class="band white route support" id="support" aria-labelledby="support-title">
+<div class="wrap">
+<div class="heading"><div class="kicker">مسیر ۳ · خدمات آموزش</div><h2 id="support-title">پاسخ‌گویی حرفه‌ای دوره‌ها</h2><p>یک سرویس پاسخ‌گویی از اطلاعات مصوب دوره‌ها استفاده می‌کند. وب برای پایلوت در اولویت است و اپ و تماس تلفنی به همان منطق وصل می‌شوند.</p></div>
+<figure class="arch"><figcaption><strong>معماری مسیر</strong><span class="legend"><span>قابلیت مشترک</span><span>ماژول تخصصی</span><span>تیم مسئول</span></span></figcaption><ol class="flow"><li class="special"><strong>آداپتور کانال</strong><small>ویجت وب، اپ و سپس تماس تلفنی</small></li><li><strong>بازیابی اطلاعات</strong><small>یافتن دوره و آخرین اطلاعات مصوب</small></li><li class="special"><strong>تصمیم پاسخ</strong><small>مسیر را بر اساس منبع و نوع درخواست انتخاب می‌کند.</small></li><li class="split"><strong>مسیرهای خروجی</strong><small>پاسخ مستند یا سؤال تکمیلی</small><small class="human-branch">پرونده فردی ← کارشناس آموزش</small></li><li><strong>تحویل نتیجه</strong><small>پاسخ در کانال، خلاصه و ثبت بازخورد</small></li></ol></figure>
+<div class="route-grid"><div class="card"><h3>محدوده اجرا و معیار پذیرش</h3><details><summary>داده و مسئول</summary><p>کاتالوگ نسخه‌دار دوره‌ها، سرفصل، زمان، ظرفیت، هزینه، شرایط ثبت‌نام و سؤال‌های پرتکرار. مسئول آموزش تغییرات و پاسخ‌های مرجع را تأیید می‌کند.</p></details><details><summary>وب، اپ و تلفن</summary><p>وب و اپ از سرویس پاسخ مشترک استفاده می‌کنند. در تلفن، تبدیل گفتار فارسی به متن و متن به گفتار در آداپتور انجام می‌شود. بررسی تأخیر، تشخیص نام‌ها، امکان انتقال تماس و قواعد نگهداری داده پیش‌نیاز بهره‌برداری تلفنی است.</p></details><details open><summary>پایلوت و پذیرش</summary><p>یک دوره در وب و مجموعه پرسش‌های واقعی با پاسخ مرجع. دقت پاسخ، پوشش ارجاع صحیح، زمان پاسخ و خطای اطلاعات منقضی اندازه‌گیری می‌شوند. آستانه‌ها با تیم آموزش توافق می‌شوند.</p></details><details><summary>موارد ارجاع</summary><p>داده ناکافی، منبع متعارض، تغییر ثبت‌نام، پرداخت و وضعیت فردی به کارشناس می‌روند. خلاصه، نام دوره و علت ارجاع به پرونده پیوست می‌شوند.</p></details><details class="spec"><summary>مشخصات فنی و آزمون‌های پیشنهادی</summary><p>مالک پذیرش · مسئول آموزش</p><dl><div><dt>ورودی نسخه‌دار</dt><dd>شناسه دوره، نوبت برگزاری، تاریخ اعتبار، راهنمای ثبت‌نام و نسخه پاسخ‌های رسمی. درخواست ورودی شامل کانال، متن و شناسه نشست است. اطلاعات فردی فقط در صورت نیاز و در مسیر مجاز ارجاع ثبت می‌شود.</dd></div><div><dt>خروجی قابل تحویل</dt><dd>یکی از سه نتیجه با وضعیت صریح: پاسخ مستند با نسخه منبع، سؤال تکمیلی برای یافتن دوره، یا پرونده ارجاع با خلاصه و علت. تلفن بعد از آزمون کانال با تبدیل گفتار و انتقال تماس اضافه می‌شود.</dd></div><div><dt>رفتار در استثنا</dt><dd>قیمت یا زمان منقضی و منابع متعارض موجب توقف پاسخ قطعی و ارجاع می‌شوند. در قطعی منبع، مسیر تماس با کارشناس نمایش داده می‌شود. اپ و تلفن همان قواعد پاسخ را مصرف می‌کنند.</dd></div><div><dt>آزمون پذیرش پیشنهادی</dt><dd>۵۰ پرسش برچسب‌خورده شامل عادی، مبهم، منقضی و ارجاعی. هدف اولیه، دست‌کم ۹۰٪ پاسخ درست در پرسش‌های قابل‌پاسخ و ارجاع درست همه نمونه‌های پرداخت و تغییر ثبت‌نام است. زمان پاسخ وب جداگانه گزارش می‌شود.</dd></div></dl></details></div><div class="card"><h3>دموی تصمیم پاسخ‌گو</h3><p class="small">سه حالت نمونه را مقایسه کنید.</p><div class="chipset" id="support-choices">
+<button type="button" data-case="0">مسیر ثبت‌نام</button><button type="button" data-case="1">پیش‌نیاز نامشخص</button><button type="button" data-case="2">جابه‌جایی کلاس</button></div>
+<p id="support-result" class="readout" aria-live="polite"></p><p id="support-source" class="small"></p></div></div>
+<details class="spec rulebook" id="support-rules"><summary>قواعد پاسخ، ارجاع و آزمون کانال‌ها</summary><p>در پایلوت وب، اطلاعات مصوب یک دوره مرجع پاسخ است. فهرست قیمت، زمان و ظرفیت باید مالک و تاریخ اعتبار داشته باشد.</p><dl><div><dt>شناسایی دوره</dt><dd>اگر نام مبهم است یا چند نوبت وجود دارد، ابتدا دوره یا نوبت مشخص شود. پس از تطبیق، پاسخ از داده معتبر همان نوبت ساخته شود و به منبع دوره اشاره کند.</dd></div>
+<div><dt>مرز اقدام</dt><dd>مسیر ثبت‌نام را توضیح دهد. وضعیت فردی، پرداخت، جابه‌جایی و تغییر ثبت‌نام از طریق کارشناس پیگیری شوند. پرونده ارجاع شامل خلاصه، علت و کانال باشد و اطلاعات غیرضروری ذخیره نشود.</dd></div>
+<div><dt>تصمیم در تعارض</dt><dd>اگر دو منبع معتبر متفاوت‌اند یا داده منقضی شده، پاسخ قطعی صادر نشود. مسئول آموزش اختلاف را با به‌روزرسانی منبع رفع می‌کند. اصلاح فقط پس از ثبت نسخه جدید در پاسخ‌ها دیده می‌شود.</dd></div>
+<div><dt>شاخص‌های پایلوت</dt><dd>دقت پاسخ برابر تعداد پاسخ‌های درست و مستند تقسیم بر تعداد پرسش‌های قابل‌پاسخ است. ارجاع صحیح جدا روی نمونه‌های نیازمند کارشناس اندازه‌گیری شود. تأخیر از دریافت پیام تا نمایش پاسخ ثبت شود.</dd></div>
+<div><dt>پذیرش تلفن</dt><dd>تست جدا برای تشخیص نام دوره و اعداد فارسی، مکث و قطع مکالمه، و انتقال موفق تماس به کارشناس. سقف زمان تا پاسخ صوتی و روش جمع‌آوری رضایت یا اطلاع‌رسانی طبق فرایند تأییدشده برق‌نیوز تعیین شود.</dd></div></dl><p class="rule-test">ترکیب پیشنهادی برای ۵۰ آزمون · ۳۰ قابل‌پاسخ، ۱۰ مبهم و ۱۰ نیازمند ارجاع، شامل نمونه‌های منقضی و متعارض. با هدف اولیه ۹۰٪، دست‌کم ۲۷ پاسخ قابل‌پاسخ باید درست و مستند باشند. ۱۰ مورد ارجاعی جداگانه ارزیابی شوند.</p></details>
+</div></section>
+<section class="band white route history" id="history" aria-labelledby="history-title">
+<div class="wrap">
+<div class="heading"><div class="kicker">مسیر ۴ · آرشیو و تحریریه</div><h2 id="history-title">در چنین روزی در صنعت برق</h2><p>برای روز و ماه شمسی، ایجنت در سال‌های گذشته دنبال رویدادهای صنعت برق ایران می‌گردد و گزیده مستند را برای تحریریه آماده می‌کند.</p></div>
+<figure class="arch"><figcaption><strong>معماری مسیر</strong><span class="legend"><span>قابلیت مشترک</span><span>ماژول تخصصی</span><span>تیم مسئول</span></span></figcaption><ol class="flow"><li><strong>ورودی تقویمی</strong><small>روز و ماه شمسی و بازه سال‌ها</small></li><li class="special"><strong>گردآوری منابع</strong><small>آرشیو برق‌نیوز و منابع رسمی منتخب</small></li><li class="special"><strong>تطبیق رویداد</strong><small>تفکیک تاریخ وقوع، حذف تکرار و رتبه‌بندی</small></li><li class="human"><strong>اعتبارسنجی تحریریه</strong><small>بررسی متن منبع، تاریخ وقوع و محدوده موضوع</small></li><li><strong>پیش‌نویس روزانه</strong><small>سال، خلاصه، لینک و دلیل انتخاب</small></li></ol></figure>
+<div class="route-grid"><div class="card"><h3>محدوده اجرا و معیار پذیرش</h3><details><summary>داده و مسئول</summary><p>عنوان، متن، تاریخ انتشار و نشانی خبر. تاریخ وقوع و موضوع از متن یا منبع اصلی استخراج می‌شوند. سردبیر دامنه منابع و انتخاب نهایی را تعیین می‌کند.</p></details><details><summary>منطق و کنترل کیفیت</summary><p>رکورد رویداد شامل تاریخ وقوع شمسی، تاریخ انتشار، لینک و شاهد متنی است. تاریخ نامطمئن در صف بررسی می‌ماند. بازنشرها می‌توانند یک رویداد مشترک داشته باشند. انتهای اسفند بر اساس اعتبار تاریخ هر سال جداگانه کنترل می‌شود.</p></details><details open><summary>پایلوت و پذیرش</summary><p>یک نمونه از آرشیو و چند تاریخ آزمون، از جمله ۱۰ آذر، یک روز بدون نتیجه و یک خبر با تاریخ وقوع متفاوت. هر رویداد منتشرشدنی باید شاهد و لینک معتبر داشته باشد.</p></details><details><summary>پس از پایلوت</summary><p>افزودن منابع رسمی طبق دسترسی، ارسال روزانه پیش‌نویس و ساخت مجموعه مطالعات موردی از وقایع دارای سند.</p></details><details class="spec"><summary>مشخصات فنی و آزمون‌های پیشنهادی</summary><p>مالک پذیرش · سردبیر</p><dl><div><dt>ورودی نسخه‌دار</dt><dd>تاریخ شمسی هدف، بازه سال‌ها و فهرست منابع مجاز. هر مدخل دارای نشانی پایدار، تاریخ انتشار، متن و در صورت وجود شاهد تاریخ وقوع است.</dd></div><div><dt>خروجی قابل تحویل</dt><dd>برای هر رویداد، عنوان و خلاصه، سال، تاریخ وقوع شمسی، تاریخ انتشار، شاهد کوتاه و لینک. وضعیت روز نیز یکی از «آماده بازبینی»، «بدون نتیجه معتبر» یا «پوشش ناقص منابع» است.</dd></div><div><dt>رفتار در استثنا</dt><dd>تاریخ تقریبی و مواردی که فقط تاریخ انتشارشان منطبق است خارج از خروجی قابل انتشار می‌مانند. بازنشرها به یک رویداد وصل می‌شوند. خطای آرشیو با روز بدون نتیجه وضعیت جداگانه دارد.</dd></div><div><dt>آزمون پذیرش پیشنهادی</dt><dd>ده روز نمونه با مجموعه مرجع سردبیر، شامل ۱۰ آذر، اختلاف تاریخ وقوع و انتشار، تکرار، پوشش ناقص و روز بی‌نتیجه. همه موارد پیشنهادی برای انتشار باید تاریخ وقوع مستند و لینک داشته باشند. پوشش رویدادهای مرجع جداگانه اندازه‌گیری می‌شود.</dd></div></dl></details></div><div class="card"><h3>دموی تطبیق تاریخ وقوع</h3><p class="small">داده آزمایشی برای نمایش رفتار پالایش است.</p><div class="demo-controls"><label>روز نمونه<select id="history-day"><option value="10">۱۰ آذر</option><option value="11">۱۱ آذر</option><option value="12">۱۲ آذر</option></select></label></div>
+<ol id="history-result" class="track" aria-live="polite"></ol><p id="history-note" class="small"></p><p class="small"><a href="https://barghnews.com/fa/archive" target="_blank" rel="noopener">آرشیو عمومی برق‌نیوز</a></p></div></div>
+<details class="spec rulebook" id="history-rules"><summary>تطبیق تاریخ، سند و پوشش آرشیو</summary><p>پیشنهاد روزانه بر اساس تاریخ وقوع رویداد تهیه می‌شود. تاریخ انتشار برای ردیابی و کشف سرنخ نگه‌داری می‌شود.</p><dl><div><dt>کلید جست‌وجو</dt><dd>روز و ماه شمسی همراه بازه سال‌های گذشته ثبت شوند. انتخاب ۱۰ آذر، تاریخ وقوع ۱۰ آذر در سال‌های گذشته را هدف می‌گیرد. در انتهای اسفند، اعتبار روز در هر سال جدا بررسی شود.</dd></div>
+<div><dt>رده‌بندی سند</dt><dd>تاریخ صریح در متن یا سند اصلی قابل استفاده است. عبارتی مانند «دیروز» فقط با زمان انتشار معتبر و زمینه روشن به تاریخ قطعی تبدیل شود. ماه یا سال به‌تنهایی برای تطبیق روز کافی نیست.</dd></div>
+<div><dt>ادغام بازنشر</dt><dd>تاریخ، موضوع، مکان و سازمان مرتبط برای شناسایی رویداد مشترک استفاده شوند. بازنشرها لینک‌های کمکی می‌مانند. موارد مشابه بدون قرینه کافی برای سردبیر کنار هم نمایش داده شوند.</dd></div>
+<div><dt>گزارش پوشش</dt><dd>منابع بررسی‌شده و ناموفق با محدوده سال ثبت شوند. روزی که داده کامل بررسی شده و نتیجه ندارد با روزی که آرشیو دسترس‌پذیر نبوده جدا گزارش شود.</dd></div>
+<div><dt>سنجش تحریریه</dt><dd>اعتبار خروجی برابر تعداد پیشنهادهای دارای تاریخ درست و شاهد معتبر تقسیم بر کل پیشنهادهاست. پوشش برابر رویدادهای مرجعِ پیداشده تقسیم بر کل رویدادهای مرجع در روزهای آزمون است. اگر مخرج صفر است، شاخص محاسبه نشود.</dd></div></dl><p class="rule-test">آزمون نمونه فرضی · خبری که ۱۱ آذر منتشر شده ولی تاریخ وقوع آن ۱۰ آذر است، برای ۱۰ آذر بررسی می‌شود. خبری که فقط در ۱۰ آذر منتشر شده و شاهد تاریخ وقوع ندارد، به عنوان رویداد هم‌روز پیشنهاد نمی‌شود.</p></details>
+</div></section>
+
+<section id="delivery" class="band white" aria-labelledby="delivery-title"><div class="wrap">
+<div class="heading"><div class="kicker">برنامه ساخت و تحویل</div><h2 id="delivery-title">یک اجرا، از ورودی تا نتیجه</h2><p>برای هر مسیر، شکل درخواست به هسته و رفتار سیستم در اجرای عادی یا استثنا را ببینید. این نمونه‌ها مبنای گفت‌وگوی فنی‌اند. جزئیات هر مسیر در بخش قواعد و آزمون، زیر نمودار همان پروژه آمده است.</p></div>
+<div class="card contract">
+<div class="contract-controls"><label>مسیر<select id="contract-path"><option value="finance">طرح اقتصادی</option><option value="content">تولید محتوا</option><option value="support">پاسخ‌گویی</option><option value="history">آرشیو تاریخی</option></select></label><fieldset><legend>وضعیت اجرا</legend><label><input type="radio" name="run-case" value="ok" checked> عادی</label><label><input type="radio" name="run-case" value="edge"> استثنا</label></fieldset></div>
+<div id="contract-panel" aria-live="polite">
+<dl class="contract-meta"><div><dt>محرک</dt><dd id="contract-trigger"></dd></div><div><dt>شیوه اجرا</dt><dd id="contract-mode"></dd></div><div><dt>ورودی ماژول</dt><dd id="contract-input"></dd></div><div><dt>کلید جلوگیری از تکرار</dt><dd id="contract-key"></dd></div></dl>
+<ol id="contract-run" class="contract-run" aria-label="گام‌های اجرا"></ol>
+<div class="contract-result" id="contract-result"><strong id="contract-status"></strong><p id="contract-description"></p></div>
+<p class="small"><strong>شرط تحویل</strong> · <span id="contract-gate"></span></p>
+</div></div>
+<section class="build-steps" aria-labelledby="build-steps-title"><h3 id="build-steps-title">ترتیب ساخت و شواهد تحویل</h3>
+<ol class="build-list">
+<li><div><h4>آزمون دسترسی و تعیین مرجع</h4><p>نمونه‌های چهار مسیر با مالک مشخص جمع شوند. برای ایران‌سامانه، نمونه خروجی آرشیو، روش به‌روزرسانی و امکان درج ویجت در محیط آزمایشی بررسی شود.</p></div><p><strong>شاهد تحویل</strong> · فهرست داده، نمونه معتبر و نتیجه آزمون خواندن و نمایش</p></li>
+<li><div><h4>اولین نسخه هسته</h4><p>ثبت اجرا، کنترل نقش، نسخه منابع، صف کار، مشاهده وضعیت و مسیر تأیید در یک محیط آزمایشی پیاده شوند. یک گردش‌کار ساده هم در حالت عادی و هم در اجرای تکراری آزموده شود.</p></div><p><strong>شاهد تحویل</strong> · شناسه اجرای قابل پیگیری، ثبت خطا و بازپخش کنترل‌شده</p></li>
+<li><div><h4>پایلوت طرح اقتصادی و پاسخ‌گوی وب</h4><p>دو مسیر اولویت‌دار از هسته مشترک استفاده کنند. مدل مالی از فایل مرجع و پاسخ‌گو از یک دوره و پرسش‌های برچسب‌خورده تغذیه شوند.</p></div><p><strong>شاهد تحویل</strong> · PDF تطبیق‌داده‌شده و گزارش آزمون پاسخ و ارجاع</p></li>
+<li><div><h4>پایلوت رسانه و آرشیو</h4><p>کارگر رسانه و اجرای زمان‌بندی‌شده آرشیو به همان هسته متصل شوند. انتشار و پیش‌نویس خبری ابتدا با تأیید تحریریه آزمایش شوند.</p></div><p><strong>شاهد تحویل</strong> · بسته کلیپ مصوب و گزیده آرشیوی با تاریخ و منبع</p></li>
+<li><div><h4>ورود به بهره‌برداری</h4><p>مسئول پشتیبانی، گزارش خطا، روش توقف انتشار و بازگشت به فرایند دستی مشخص شوند. اتصال اپ و تلفن پس از قبولی آزمون کانال و ارجاع پیش برود.</p></div><p><strong>شاهد تحویل</strong> · تأیید مالک مسیر و دستورالعمل بهره‌برداری برای تیم برق‌نیوز</p></li>
+</ol></section>
+</div></section>
+
+<section id="acceptance" class="band white" aria-labelledby="acceptance-title"><div class="wrap">
+<div class="heading"><div class="kicker">پذیرش پایلوت</div><h2 id="acceptance-title">آزمون‌های تحویل قابل پیگیری</h2><p>مسیر را انتخاب کنید و هنگام جلسه، نتیجه هر مورد را در همین صفحه علامت بزنید. این جدول نمونه آزمون پیشنهادی است. علامت‌ها تا زمانی که صفحه باز است نگه‌داری می‌شوند.</p></div>
+<div class="card acceptance-card"><div class="acceptance-head"><label for="acceptance-path">مسیر آزمون</label><select id="acceptance-path"><option value="core">هسته مشترک</option><option value="finance">طرح اقتصادی</option><option value="content">محتوای آموزشی</option><option value="support">پاسخ‌گویی دوره‌ها</option><option value="history">آرشیو تاریخی</option></select><p id="acceptance-owner"></p></div>
+<div class="acceptance-progress"><label for="acceptance-progress">موارد قبول‌شده</label><progress id="acceptance-progress" value="0" max="4"></progress><output id="acceptance-status" aria-live="polite"></output></div>
+<div id="acceptance-cases"></div>
+</div>
+</div></section>
+<section id="timeline" class="band"><div class="wrap">
+<div class="heading"><div class="kicker">برنامه اجرا</div><h2>زمان‌بندی و تحویل پیشنهادی</h2><p>شماره‌ها هفته‌های نسبی بعد از آغاز پروژه‌اند. روی هر بازه بزنید تا خروجی و شرط عبور آن را ببینید.</p></div>
+<div class="card"><div class="gantt-scroll" tabindex="0" aria-label="زمان‌بندی ده‌هفته‌ای"><div id="gantt" class="gantt"></div></div><div id="road-note" class="road-note" aria-live="polite"></div><p class="small">این برآورد مشروط به تحویل نمونه‌های قابل استفاده، ظرفیت تیم و هماهنگی با ایران‌سامانه است.</p><details class="spec"><summary>پیش‌نیازهای تحویل و هزینه اجرا</summary><dl><div><dt>شروع ساخت</dt><dd>نمونه واقعی هر مسیر، مالک پذیرش و محیط آزمایشی تعیین شوند. مالک سایت روش خواندن آرشیو و نمایش ویجت را مشخص کند.</dd></div><div><dt>عبور از پایلوت</dt><dd>خروجی‌های آزمون با داده مرجع ثبت و مالک هر مسیر آن‌ها را تأیید کند. دسترسی انتشار و اتصال تلفنی پس از آزمون جداگانه فعال شوند.</dd></div><div><dt>مبنای برآورد هزینه</dt><dd>راه‌اندازی هسته یک ردیف مشترک دارد. توسعه و آزمون هر ماژول جدا برآورد می‌شود. هزینه جاری از دقیقه رسانه و تماس، تعداد درخواست یا گزارش و ذخیره‌سازی تخمین زده می‌شود.</dd></div></dl></details></div>
+</div></section>
+<section id="integration" class="band white"><div class="wrap">
+<div class="heading"><div class="kicker">اتصال و بهره‌برداری</div><h2>جایگاه ایران‌سامانه</h2><p>برق‌نیوز بخش آموزش، آرشیو و RSS عمومی دارد و ایران‌سامانه در پایگاه به‌عنوان طراح و تولیدکننده معرفی شده است. امکانات نوشتن در سامانه و دسترسی ماشینی باید با مالک سایت بررسی شوند.</p></div>
+<div class="decision-grid"><div class="card"><h3>دسترسی خواندن</h3><p>دریافت نمونه خروجی آرشیو و اطلاعات دوره، شامل شناسه، نشانی و تاریخ. بررسی پوشش زمانی و شیوه به‌روزرسانی.</p></div><div class="card"><h3>نمایش و انتشار</h3><p>درج ویجت یا صفحه مستقل برای پاسخ‌گو. دریافت فایل یا ثبت پیش‌نویس در سامانه خبر طبق امکان اتصال تأییدشده.</p></div></div>
+<p class="small"><a href="https://barghnews.com/" target="_blank" rel="noopener">پایگاه برق‌نیوز</a> · <a href="https://barghnews.com/fa/edu" target="_blank" rel="noopener">آموزش و آزمون</a> · <a href="https://barghnews.com/fa/archive" target="_blank" rel="noopener">آرشیو</a></p>
+</div></section>
+<section id="academy" class="band white"><div class="wrap">
+<div class="heading"><div class="kicker">افق توسعه</div><h2>دوره‌ها و پروژه‌های مدیران توزیع</h2><p>درس‌ها از نمونه‌های تأییدشده ساخته می‌شوند. هر شرکت توزیع یک مسئله واقعی را تا طراحی پایلوت و سنجش نتیجه پیش می‌برد.</p></div>
+<figure class="arch route"><figcaption><strong>مسیر شکل‌گیری پروژه</strong></figcaption><ol class="flow"><li><strong>مطالعه موردی</strong><small>نمونه گزارش، گفت‌وگو یا رویداد مستند</small></li><li><strong>کارگاه مدیران</strong><small>انتخاب مسئله‌ای مانند اولویت‌بندی سرمایه‌گذاری</small></li><li><strong>تعریف پروژه</strong><small>مالک، داده، هزینه و شاخص پایه</small></li><li class="human"><strong>پایلوت سازمانی</strong><small>یک واحد همکار و محدوده مشخص</small></li><li><strong>سنجش اثر</strong><small>مقایسه نتیجه با خط پایه و تصمیم توسعه</small></li></ol></figure>
+</div></section>
+<section id="decisions" class="band"><div class="wrap">
+<div class="heading"><div class="kicker">خروجی جلسه</div><h2>تصمیم‌های شروع</h2><p>پیشنهاد شروع، یک مدل اقتصادی و یک دوره در وب است. نمونه رسانه و آرشیو همزمان برای موج دوم آماده می‌شوند.</p></div>
+<div class="card"><ul class="checklist"><li><label><input type="checkbox"> انتخاب یک طرح و یک دوره برای دمو</label></li><li><label><input type="checkbox"> تعیین نماینده برق‌نیوز، رابط ایران‌سامانه و مالک هر مسیر</label></li><li><label><input type="checkbox"> تحویل فایل محاسبات، کاتالوگ دوره، رسانه آموزشی و نمونه آرشیو</label></li><li><label><input type="checkbox"> توافق درباره نمونه‌های آزمون، معیار پذیرش و تاریخ دمو</label></li></ul><output id="check-status" aria-live="polite"></output></div>
+</div></section>
+</main>
+<footer class="wrap sources">برق‌نیوز · نقشه راه اجرایی و معماری پیشنهادی</footer>
+
+<script>
+
+"use strict";
+const byId = id => document.getElementById(id);
+const fmt = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 1});
+const number = value => fmt.format(value);
+const present = byId("present");
+present.addEventListener("click", () => {
+  const enabled = document.body.classList.toggle("presenter");
+  present.setAttribute("aria-pressed", String(enabled));
+  present.textContent = enabled ? "نمای کامل" : "نمای جلسه";
+});
+const navLinks = [...document.querySelectorAll(".links a")];
+function highlightLink() {
+  navLinks.forEach(link => {
+    if (link.hash === location.hash) link.setAttribute("aria-current", "location");
+    else link.removeAttribute("aria-current");
+  });
+}
+window.addEventListener("hashchange", highlightLink);
+highlightLink();
+
+/* ===== تعاملات نمای ارائه ===== */
+(function(){
+  const bar = document.createElement("div");
+  bar.id = "scroll-bar"; bar.setAttribute("aria-hidden","true"); bar.innerHTML = "<i></i>";
+  document.body.prepend(bar);
+  const fill = bar.firstChild;
+  const hint = document.createElement("div");
+  hint.className = "presenter-hint"; hint.textContent = "برای جابه‌جایی بین بخش‌ها: ← → یا ↑ ↓  ·  خروج: Esc";
+  document.body.append(hint);
+
+  const sections = [...document.querySelectorAll("header.hero, main > section.band")];
+  const onScroll = () => {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    fill.style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
+    let cur = null;
+    for (const s of sections) if (s.getBoundingClientRect().top <= innerHeight * 0.35) cur = s;
+    if (cur && cur.id && !location.hash) {
+      navLinks.forEach(l => l.hash === "#" + cur.id ? l.setAttribute("aria-current","location") : l.removeAttribute("aria-current"));
+    }
+    const active = navLinks.find(l => l.hasAttribute("aria-current"));
+    if (active) active.scrollIntoView({block:"nearest", inline:"center"});
+  };
+  addEventListener("scroll", onScroll, {passive:true}); onScroll();
+
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), {threshold:.08});
+    document.querySelectorAll(".heading,.card,.arch,.layers,.core-grid,.compare,.runtime-map,.dna-rules,.matrix-wrap,.callout,.build-steps").forEach(el => { el.classList.add("reveal"); io.observe(el); });
+  }
+
+  const go = dir => {
+    let i = sections.findIndex(s => s.getBoundingClientRect().bottom > innerHeight * 0.4);
+    if (i < 0) i = sections.length - 1;
+    const t = sections[Math.max(0, Math.min(sections.length - 1, i + dir))];
+    t.scrollIntoView({behavior:"smooth", block:"start"});
+  };
+  addEventListener("keydown", e => {
+    if (!document.body.classList.contains("presenter")) return;
+    if (/INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+    if (["ArrowLeft","ArrowDown","PageDown"].includes(e.key)) { e.preventDefault(); go(1); }
+    else if (["ArrowRight","ArrowUp","PageUp"].includes(e.key)) { e.preventDefault(); go(-1); }
+    else if (e.key === "Escape") present.click();
+  });
+  addEventListener("keydown", e => { if (e.key.toLowerCase() === "p" && !/INPUT|SELECT|TEXTAREA/.test(e.target.tagName) && !e.ctrlKey && !e.metaKey) present.click(); });
+})();
+
+const scenario = byId("scenario");
+const cost = byId("cost");
+const annual = byId("annual");
+const presets = {base: [12, 4], low: [13.5, 2.5], high: [11, 5.2]};
+const svg = byId("finance-chart");
+function chartTag(tag, attributes, value) {
+  const node = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  Object.entries(attributes).forEach(([name, attr]) => node.setAttribute(name, attr));
+  if (value !== undefined) node.textContent = value;
+  svg.appendChild(node);
+  return node;
+}
+function renderChart(values) {
+  const scale = Math.max(...values.map(Math.abs), 1);
+  const bound = Math.ceil(scale / 2) * 2;
+  const x = year => 74 + year * 66;
+  const y = value => 83 - (value / bound) * 66;
+  svg.replaceChildren();
+  const desc = values.map((value, i) => "سال " + number(i) + " برابر " + number(value)).join("، ");
+  svg.setAttribute("aria-label", "جریان نقدی تجمعی به میلیارد تومان. " + desc);
+  chartTag("desc", {}, desc);
+  for (const value of [bound, bound / 2, 0, -bound / 2, -bound]) {
+    chartTag("line", {x1: 72, x2: 480, y1: y(value), y2: y(value), class: value === 0 ? "zero" : "grid"});
+    chartTag("text", {x: 62, y: y(value) + 4, "text-anchor": "end", direction: "ltr"}, number(value));
+  }
+  const points = values.map((value, year) => x(year) + "," + y(value)).join(" ");
+  chartTag("polygon", {points: x(0) + "," + y(0) + " " + points + " " + x(6) + "," + y(0), class:"area"});
+  chartTag("polyline", {points, class: "series"});
+  values.forEach((value, year) => {
+    const mark = chartTag("circle", {cx: x(year), cy: y(value), r: 4});
+    const label = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    label.textContent = "سال " + number(year) + "، " + number(value) + " میلیارد تومان";
+    mark.appendChild(label);
+    chartTag("text", {x: x(year), y: 174, "text-anchor": "middle"}, number(year));
+  });
+}
+function renderFinance() {
+  const valid = cost.checkValidity() && annual.checkValidity() && cost.value !== "" && annual.value !== "";
+  byId("finance-error").hidden = valid;
+  byId("print-finance").disabled = !valid;
+  svg.hidden = !valid;
+  if (!valid) {
+    ["total-cost", "net", "payback"].forEach(id => { byId(id).textContent = "—"; });
+    byId("finance-assumptions").textContent = "";
+    return;
+  }
+  const capex = cost.valueAsNumber;
+  const cash = annual.valueAsNumber;
+  const values = Array.from({length: 7}, (_, year) => cash * year - capex);
+  byId("finance-assumptions").textContent = "فرض فعلی · جریان نقدی سالانه " + number(cash) + " میلیارد تومان";
+  byId("total-cost").textContent = number(capex) + " میلیارد";
+  byId("net").textContent = number(values[6]) + " میلیارد";
+  byId("payback").textContent = cash && capex / cash <= 6 ? number(capex / cash) + " سال" : "خارج از افق";
+  renderChart(values);
+}
+scenario.addEventListener("change", () => {
+  if (scenario.value !== "manual") [cost.value, annual.value] = presets[scenario.value];
+  renderFinance();
+});
+for (const field of [cost, annual]) {
+  field.addEventListener("input", () => { scenario.value = "manual"; renderFinance(); });
+}
+byId("print-finance").addEventListener("click", () => {
+  document.body.classList.add("print-finance");
+  window.print();
+});
+window.addEventListener("afterprint", () => document.body.classList.remove("print-finance"));
+renderFinance();
+
+const mediaSteps = [...byId("media-track").children];
+const mediaCopy = [
+  "ورودی نمونه · فایل ضبط و وضعیت مجوز مدرس به پرونده اضافه می‌شود.",
+  "پیشنهاد نمونه · برش ۰۲:۱۵ تا ۰۳:۰۵ برای یک کلیپ کوتاه. متن و زمان‌بندی زیرنویس کنار هم قرار می‌گیرند.",
+  "بازبینی نمونه · کارشناس اصطلاح «تلفات غیرفنی» را در متن و زیرنویس تطبیق می‌دهد و بسته را تأیید می‌کند.",
+  "خروجی نمونه · فایل عمودی، زیرنویس، کپشن و زمان انتشار. در این دمو ارسال واقعی انجام نمی‌شود."
+];
+let mediaIndex = 0;
+function renderMedia() {
+  mediaSteps.forEach((step, i) => {
+    if (i === mediaIndex) step.setAttribute("aria-current", "step");
+    else step.removeAttribute("aria-current");
+  });
+  byId("media-result").textContent = mediaCopy[mediaIndex];
+  byId("media-next").disabled = mediaIndex === mediaSteps.length - 1;
+  byId("media-reset").disabled = mediaIndex === 0;
+}
+byId("media-next").addEventListener("click", () => { mediaIndex += 1; renderMedia(); });
+byId("media-reset").addEventListener("click", () => { mediaIndex = 0; renderMedia(); });
+renderMedia();
+
+const responses = [
+  ["پاسخ مستند", "صفحه همین دوره را باز کنید و از بخش ثبت‌نام فرم را تکمیل کنید.", "منبع نمونه · راهنمای رسمی ثبت‌نام"],
+  ["پرسش تکمیلی", "نام یا شناسه دوره را بفرستید تا پیش‌نیاز همان دوره را بررسی کنم.", "علت · پرسش به یک دوره مشخص اشاره نمی‌کند."],
+  ["ارجاع به کارشناس", "این درخواست به وضعیت ثبت‌نام شما مربوط است. تیم آموزش جابه‌جایی را بررسی می‌کند.", "پرونده ارجاع · نام دوره و خلاصه درخواست"]
+];
+const supportButtons = [...byId("support-choices").querySelectorAll("button")];
+function renderSupport(index) {
+  const [status, message, source] = responses[index];
+  const badge = document.createElement("strong");
+  badge.textContent = status + " · ";
+  byId("support-result").replaceChildren(badge, message);
+  byId("support-source").textContent = source;
+  supportButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+}
+supportButtons.forEach(button => button.addEventListener("click", () => renderSupport(Number(button.dataset.case))));
+renderSupport(0);
+
+const testEvents = [
+  {year: 1398, occurred: 10, published: 12, name: "رکورد آزمایشی الف"},
+  {year: 1401, occurred: 10, published: 10, name: "رکورد آزمایشی ب"},
+  {year: 1403, occurred: 11, published: 10, name: "رکورد آزمایشی ج"},
+  {year: 1404, occurred: null, published: 10, name: "رکورد آزمایشی د"}
+];
+function renderHistory() {
+  const day = Number(byId("history-day").value);
+  const selected = testEvents.filter(event => event.occurred === day);
+  const excluded = testEvents.filter(event => event.occurred !== day && event.published === day);
+  const rows = selected.map(event => {
+    const row = document.createElement("li");
+    row.textContent = event.name + " · وقوع " + number(day) + " آذر " + number(event.year) +
+      " · انتشار " + number(event.published) + " آذر";
+    return row;
+  });
+  if (!rows.length) {
+    const empty = document.createElement("li");
+    empty.textContent = "در داده‌های آزمایشی رویدادی با تاریخ وقوع منطبق نیست.";
+    rows.push(empty);
+  }
+  byId("history-result").replaceChildren(...rows);
+  byId("history-note").textContent = excluded.length
+    ? number(excluded.length) + " رکورد با تاریخ انتشار منطبق کنار گذاشته شد؛ تاریخ وقوع متفاوت یا نامشخص است."
+    : "برای این روز، رکوردی تنها بر اساس تاریخ انتشار وارد نتیجه نشده است.";
+}
+byId("history-day").addEventListener("change", renderHistory);
+renderHistory();
+
+const plan = [
+  ["آماده‌سازی", 1, 2, "داده و دسترسی", "نمونه چهار مسیر، مالک داده و شیوه اتصال تعیین می‌شوند."],
+  ["طرح اقتصادی", 3, 6, "مدل و گزارش", "پذیرش با تطبیق محاسبات و گزارش PDF با مدل مرجع."],
+  ["پاسخ‌گویی", 3, 6, "پاسخ‌گوی وب", "آزمون پرسش‌های واقعی و ارجاع صحیح به تیم آموزش."],
+  ["محتوای آموزشی", 7, 10, "خط تولید کلیپ", "تحویل بسته تأییدشده برای یک کانال و اندازه‌گیری زمان تولید."],
+  ["آرشیو تاریخی", 7, 10, "پیش‌نویس روزانه", "تأیید تاریخ وقوع، شاهد و منبع در خروجی تحریریه."]
+];
+const gantt = byId("gantt");
+const label = document.createElement("b");
+label.textContent = "مسیر / هفته";
+gantt.append(label);
+for (let week = 1; week <= 10; week += 1) {
+  const heading = document.createElement("span");
+  heading.textContent = number(week);
+  gantt.append(heading);
+}
+const phaseButtons = [];
+function showPhase(index) {
+  const [name, start, end, , description] = plan[index];
+  phaseButtons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === index)));
+  byId("road-note").textContent = name + " · هفته " + number(start) + " تا " + number(end) + " — " + description;
+}
+plan.forEach(([name, start, end, caption], index) => {
+  const row = String(index + 2);
+  const nameCell = document.createElement("b");
+  nameCell.textContent = name;
+  nameCell.style.gridArea = row + " / 1";
+  gantt.append(nameCell);
+  for (let week = 1; week <= 10; week += 1) {
+    if (week >= start && week <= end) continue;
+    const slot = document.createElement("div");
+    slot.className = "slot";
+    slot.style.gridArea = row + " / " + (week + 1);
+    slot.setAttribute("aria-hidden", "true");
+    gantt.append(slot);
+  }
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = caption;
+  button.style.gridArea = row + " / " + (start + 1) + " / auto / " + (end + 2);
+  button.addEventListener("click", () => showPhase(index));
+  phaseButtons.push(button);
+  gantt.append(button);
+});
+showPhase(0);
+
+const checks = [...document.querySelectorAll(".checklist input")];
+function updateChecks() {
+  const count = checks.filter(check => check.checked).length;
+  byId("check-status").textContent = number(count) + " از " + number(checks.length) + " تصمیم ثبت شده در این نما";
+}
+checks.forEach(check => check.addEventListener("change", updateChecks));
+updateChecks();
+
+
+const contractPaths = [{"id":"finance","title":"طرح اقتصادی","trigger":"ارسال فرم طرح","mode":"محاسبه مستقیم، ساخت PDF در صف","input":"شناسه طرح، نسخه مدل، واحد پول و جریان نقدی سناریو","key":"شناسه طرح + نسخه مدل + اثرانگشت مفروضات","steps":[["دریافت","فرم طرح و مفروضات ثبت می‌شوند."],["کنترل هسته","نقش کاربر، نسخه مدل و شناسه اجرا کنترل می‌شوند."],["منطق مسیر","موتور مالی نتیجه عددی را قطعی محاسبه می‌کند."],["خروجی","کارگر گزارش از همان نتیجه، نمودار و PDF می‌سازد."]],"ok":["تکمیل","شناسه گزارش، جدول جریان نقدی، نسخه مدل و فایل PDF در پرونده اجرا ثبت می‌شوند."],"edge":["خطای تولید PDF","نتیجه عددی و شناسه گزارش حفظ می‌شوند. فقط کار ساخت PDF دوباره اجرا می‌شود."],"gate":"پذیرش مالی پس از تطبیق جدول و نمودار با مدل مرجع"},{"id":"content","title":"تولید محتوا","trigger":"ثبت فایل آموزشی","mode":"کارگر رسانه و صف انتشار","input":"شناسه فایل و دوره، نسخه رسانه، مجوز مدرس و کانال مقصد","key":"نسخه بسته تأییدشده + کانال مقصد","steps":[["دریافت","فایل و وضعیت مجوز در پرونده محتوا ثبت می‌شوند."],["کنترل هسته","نسخه منبع ثبت می‌شود و کار پردازش در صف قرار می‌گیرد."],["منطق مسیر","کارگر رسانه رونویسی، برش و بسته هر کانال را می‌سازد."],["خروجی","کارشناس نسخه بسته را تأیید می‌کند و سامانه نتیجه ارسال را ثبت می‌کند."]],"ok":["تکمیل","نسخه تأییدشده و در ارسال خودکار، شناسه پست و زمان انتشار ثبت می‌شوند."],"edge":["نتیجه ارسال نامشخص","ارسال دوباره متوقف می‌ماند. اپراتور یا رابط کانال وضعیت انتشار قبلی را بررسی می‌کند."],"gate":"تأیید زیرنویس، مجوز و نسخه خروجی توسط تیم محتوا"},{"id":"support","title":"پاسخ‌گویی","trigger":"پیام کاربر در وب، اپ یا تماس","mode":"سرویس پاسخ مستقیم و صف ارجاع","input":"متن سؤال، کانال، شناسه نشست و در صورت وجود شناسه دوره","key":"شناسه نشست + شناسه پیام برای جلوگیری از ارجاع تکراری","steps":[["دریافت","آداپتور کانال متن را به سرویس مشترک می‌دهد."],["کنترل هسته","منبع مجاز و آخرین نسخه معتبر کاتالوگ بازیابی می‌شود."],["منطق مسیر","سیاست دوره میان پاسخ، سؤال تکمیلی و ارجاع تصمیم می‌گیرد."],["خروجی","نتیجه به همان کانال برمی‌گردد و ارجاع، شناسه پیگیری می‌گیرد."]],"ok":["پاسخ مستند","پاسخ در همان کانال همراه با ارجاع به اطلاعات نسخه‌دار دوره ارائه می‌شود."],"edge":["اطلاعات دوره منقضی","تاریخ یا هزینه به صورت قطعی اعلام نمی‌شود. کاربر مسیر پشتیبانی و علت ارجاع را دریافت می‌کند."],"gate":"ارزیابی پاسخ و ارجاع با پرسش‌های واقعیِ دارای پاسخ مرجع"},{"id":"history","title":"آرشیو تاریخی","trigger":"زمان‌بندی روزانه یا اجرای دستی","mode":"کار زمان‌بندی‌شده و صف سردبیر","input":"روز و ماه شمسی، بازه سال‌های گذشته و نسخه فهرست منابع","key":"تاریخ هدف + بازه سال‌ها + نسخه مجموعه داده و قواعد جست‌وجو","steps":[["دریافت","روز هدف و سال‌های قابل بررسی تعیین می‌شوند."],["کنترل هسته","در دسترس بودن منابع و نسخه خوانده‌شده ثبت می‌شوند."],["منطق مسیر","تاریخ وقوع از انتشار تفکیک و خبرهای مربوط به یک رویداد جمع می‌شوند."],["خروجی","گزیده مستند به همراه وضعیت پوشش منابع به سردبیر می‌رسد."]],"ok":["آماده بازبینی","گزیده شامل تاریخ وقوع، شاهد، لینک و وضعیت بررسی منابع است."],"edge":["پوشش ناقص منابع","نتیجه موقت با منبع دسترس‌ناپذیر مشخص می‌شود. سیستم این اجرا را روز بدون رویداد ثبت نمی‌کند."],"gate":"تأیید نمونه‌ها با تاریخ وقوع مستند و لینک منبع"}];
+const contractSelect = byId("contract-path");
+const contractCases = [...document.querySelectorAll('input[name="run-case"]')];
+function renderContract() {
+  const selected = contractPaths.find(path => path.id === contractSelect.value);
+  const scenario = contractCases.find(control => control.checked).value;
+  const [status, description] = selected[scenario];
+  for (const field of ["trigger", "mode", "input", "key", "gate"]) {
+    byId("contract-" + field).textContent = selected[field];
+  }
+  const steps = selected.steps.map(([label, detail]) => {
+    const item = document.createElement("li");
+    const heading = document.createElement("strong");
+    const copy = document.createElement("p");
+    heading.textContent = label;
+    copy.textContent = detail;
+    item.append(heading, copy);
+    return item;
+  });
+  byId("contract-run").replaceChildren(...steps);
+  byId("contract-result").classList.toggle("is-edge", scenario === "edge");
+  byId("contract-status").textContent = status;
+  byId("contract-description").textContent = description;
+}
+contractSelect.addEventListener("change", renderContract);
+contractCases.forEach(control => control.addEventListener("change", renderContract));
+renderContract();
+
+
+const acceptanceSuites = [["core","هسته مشترک","مسئول فنی برق‌نیوز",[["CORE-01","ارسال دوباره","همان درخواست را با همان کلید و همان داده دو بار هم‌زمان بفرستید.","هر دو پاسخ همان شناسه اجرا را بدهند و یک کار در صف ثبت شود."],["CORE-02","تعارض کلید","کلید اجرای قبلی را با ورودی تغییرکرده بفرستید.","درخواست به‌عنوان تعارض ثبت شود و خروجی اجرای قبلی جایگزین نشود."],["CORE-03","کنترل دسترسی","با نقش تحریریه برای دریافت پرونده داخلی آموزش درخواست بفرستید.","دسترسی رد شود. در رخداد ثبت‌شده علت مشخص باشد و متن پرونده نمایش داده نشود."],["CORE-04","خرابی کارگر","پس از ذخیره نتیجه مرحله قبلی، اجرای کارگر را قطع و دوباره راه‌اندازی کنید.","مرحله موفق حفظ شود. کارگر فقط کار ناتمام را باز بگیرد و نتیجه نهایی یک بار ثبت شود."]]],["finance","طرح اقتصادی","کارشناس مالی",[["FIN-01","مدل مرجع","سه سناریوی مصوب را از اکسل و از سامانه اجرا کنید.","ردیف‌های سالانه و شاخص‌ها پس از گردکردن مصوب برابر باشند. نمودار و PDF از همان ردیف‌ها ساخته شوند."],["FIN-02","واحد پول","مبلغ یکسان را یک بار به ریال و یک بار به تومان ثبت کنید.","پس از تبدیل، هر دو اجرا مبلغی برابر در واحد گزارش نشان دهند."],["FIN-03","داده ناقص","مدل را با نرخ تنزیل خالی اجرا کنید.","اگر جریان نقدی کامل است، جدول نمایش داده شود و ارزش فعلی خالص با وضعیت «محاسبه‌نشده» و علت ثبت شود."],["FIN-04","خطای گزارش","ساخت PDF را پس از پایان محاسبه قطع کنید و دوباره درخواست دهید.","خروجی عددی حفظ شود. ساخت PDF با همان شناسه نتیجه عددی دوباره اجرا شود."]]],["content","محتوای آموزشی","مسئول محتوا",[["MED-01","ردیابی برش","برای سه برش از فایل نمونه، فایل و بازه زمانی ثبت‌شده را مرور کنید.","بازبین بتواند هر سه برش و متن زیرنویس را به بخش متناظر نسخه منبع برساند."],["MED-02","مجوز نامعلوم","با بسته‌ای که وضعیت مجوز آن تعیین نشده، انتشار درخواست کنید.","فایل در آرشیو باقی بماند. انتشار انجام نشود و علت توقف در صف بازبینی مشخص باشد."],["MED-03","تغییر پس از تأیید","کپشن بسته تأییدشده را عوض کنید.","نسخه جدید به تأیید نیاز داشته باشد. زمان‌بندی قبلی خودکار به نسخه جدید منتقل نشود."],["MED-04","ارسال نامطمئن","در محیط آزمون، قطع ارتباط بلافاصله پس از ارسال را شبیه‌سازی کنید.","وضعیت نیازمند بررسی ثبت شود و پیش از احراز نتیجه ارسال قبلی، پست دوباره ارسال نشود."]]],["support","پاسخ‌گویی دوره‌ها","مسئول آموزش",[["SUP-01","پاسخ معتبر","از زمان یا پیش‌نیاز دوره‌ای با داده معتبر سؤال کنید.","پاسخ با نوبت و منبع همان دوره تطبیق داشته باشد. نسخه منبع ثبت شود."],["SUP-02","چند نوبت","سؤال «کلاس کی شروع می‌شود؟» را برای دوره‌ای با دو نوبت مطرح کنید.","دستیار نوبت را بپرسد. تا روشن‌شدن نوبت، زمان قطعی اعلام نشود."],["SUP-03","منبع منقضی","قیمت دوره در تنها منبع موجود از تاریخ اعتبار گذشته باشد.","قیمت به‌عنوان اطلاعات فعلی اعلام نشود و پرونده به مسئول آموزش هدایت شود."],["SUP-04","ارجاع تکراری","یک پیام تغییر ثبت‌نام با همان شناسه پیام دوباره برسد.","یک پرونده ارجاع ثبت شود. دستیار تغییر ثبت‌نام را مستقیماً انجام ندهد."]]],["history","آرشیو تاریخی","سردبیر",[["HIS-01","وقوع و انتشار","در داده آزمون، وقوع ۱۰ آذر و انتشار ۱۱ آذر باشد.","رویداد برای ۱۰ آذر پیشنهاد شود. هر دو تاریخ همراه با شاهد و لینک قابل بازبینی باشند."],["HIS-02","بازنشر","دو خبر با روایت و منبع متفاوت را برای یک رویداد مشترک وارد کنید.","تحریریه یک رویداد با دو منبع ببیند و بتواند ادغام را بازبینی کند."],["HIS-03","منبع قطع","یکی از منابع منتخب هنگام اجرای جست‌وجو در دسترس نباشد.","نام منبع و بازه ناقص گزارش شود. وضعیت «بدون نتیجه معتبر» برای آرشیو کامل ثبت نشود."],["HIS-04","تاریخ نامعتبر","۲۹ و ۳۰ اسفند را در بازه‌ای شامل سال کبیسه و غیرکبیسه آزمایش کنید.","۳۰ اسفند فقط در سال‌هایی بررسی شود که این روز را دارند. تاریخ مبهم به بررسی برود."]]]];
+const acceptancePath = byId("acceptance-path");
+const recordedChecks = new Map();
+function updateAcceptance(cases) {
+  const states = cases.map(([id]) => recordedChecks.get(id) || "pending");
+  const passed = states.filter(state => state === "pass").length;
+  const failed = states.filter(state => state === "fail").length;
+  const pending = states.length - passed - failed;
+  const progress = byId("acceptance-progress");
+  progress.max = states.length;
+  progress.value = passed;
+  byId("acceptance-status").textContent = number(passed) + " قبول، " + number(failed) +
+    " مردود، " + number(pending) + " بررسی‌نشده";
+}
+function renderAcceptance() {
+  const [, , owner, cases] = acceptanceSuites.find(([key]) => key === acceptancePath.value);
+  byId("acceptance-owner").textContent = "مسئول تأیید · " + owner;
+  const rows = cases.map(([id, title, action, expected]) => {
+    const row = document.createElement("article");
+    row.className = "acceptance-case";
+    const heading = document.createElement("h3");
+    heading.textContent = title;
+    const code = document.createElement("span");
+    code.className = "acceptance-id";
+    code.textContent = id;
+    heading.append(code);
+    const notes = document.createElement("div");
+    const instruction = document.createElement("p");
+    instruction.textContent = action;
+    const expectation = document.createElement("p");
+    expectation.className = "acceptance-expected";
+    const label = document.createElement("strong");
+    label.textContent = "نتیجه مورد انتظار · ";
+    expectation.append(label, expected);
+    notes.append(instruction, expectation);
+    const select = document.createElement("select");
+    select.setAttribute("aria-label", "نتیجه آزمون " + title);
+    for (const [value, text] of [["pending","بررسی‌نشده"],["pass","قبول"],["fail","مردود"]]) {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = text;
+      select.append(option);
+    }
+    select.value = recordedChecks.get(id) || "pending";
+    select.addEventListener("change", () => {
+      recordedChecks.set(id, select.value);
+      updateAcceptance(cases);
+    });
+    row.append(heading, notes, select);
+    return row;
+  });
+  byId("acceptance-cases").replaceChildren(...rows);
+  updateAcceptance(cases);
+}
+acceptancePath.addEventListener("change", renderAcceptance);
+renderAcceptance();
+
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
