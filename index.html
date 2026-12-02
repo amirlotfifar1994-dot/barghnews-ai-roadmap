@@ -253,7 +253,7 @@ nav.at-top .button.alt{background:#ffffff14;color:#fff;border-color:#ffffff38}
 .ico{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent,var(--teal)),color-mix(in srgb,var(--accent,var(--teal2)) 50%,#e9a23b));box-shadow:0 18px 36px -14px var(--accent,var(--teal)),inset 0 1px 0 #ffffff55;animation:floaty 5s ease-in-out infinite;position:relative}
 .ico::after{content:"";position:absolute;inset:-7px;border-radius:30px;border:1px dashed color-mix(in srgb,var(--accent,var(--teal)) 45%,transparent)}
 .ico svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.band.dark .ico{--accent:#14a58a}
+.band.dark .ico{--accent:#2a9d8f}
 @keyframes floaty{50%{transform:translateY(-6px) rotate(-3deg)}}
 .heading h2::before{display:none}.heading h2{padding:0}
 /* جریان‌ها */
@@ -267,9 +267,9 @@ nav.at-top .button.alt{background:#ffffff14;color:#fff;border-color:#ffffff38}
 @media(max-width:900px){.hero{min-height:0;display:block}.hero-grid{grid-template-columns:1fr;width:calc(100% - 40px);padding-block:90px 60px}.constellation{max-width:480px;margin-inline:auto}.heading{grid-template-columns:1fr}.heading>*,.heading>.ico{grid-column:1;grid-row:auto}.ico{width:60px;height:60px;border-radius:20px;margin-bottom:16px}.scroll-cue{display:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.chart .series,.fcc .ln{stroke-dashoffset:0!important}}
 /* ===== نسخه ۴: رنگ هدفمند، کاشی، نقشه، پنجره بازشو ===== */
-:root{--c-core:#14a58a;--c-dna:#2f9e6b;--c-finance:#0d8a6a;--c-content:#7a4fd0;--c-support:#1f7bd0;--c-history:#d0741f;--c-delivery:#4f5bd5;--c-acceptance:#d6456b;--c-timeline:#0e9aa7;--c-integration:#0e8fc4;--c-academy:#c58a10;--c-decisions:#2f9e6b}
-.route.finance{--accent:#0d8a6a;--tint:#e3f6ef}.route.media{--accent:#7a4fd0;--tint:#f0e9fc}.route.support{--accent:#1f7bd0;--tint:#e4f0fc}.route.history{--accent:#d0741f;--tint:#fdecd9}
-#core{--accent:#14a58a}#dna{--accent:#2f9e6b;--tint:#e3f4ea}#delivery{--accent:#4f5bd5;--tint:#e8eafc}#acceptance{--accent:#d6456b;--tint:#fde7ed}#timeline{--accent:#0e9aa7;--tint:#dcf3f5}#integration{--accent:#0e8fc4;--tint:#def1fa}#academy{--accent:#c58a10;--tint:#fcf0d4}#decisions{--accent:#2f9e6b;--tint:#e3f4ea}#map{--accent:#0a7a64}
+:root{--c-core:#2a9d8f;--c-dna:#3d7f8c;--c-finance:#2f9462;--c-content:#7b61c9;--c-support:#3b82c4;--c-history:#d17a3a;--c-delivery:#5468c9;--c-acceptance:#cf5578;--c-timeline:#2b9aa8;--c-integration:#3d90b8;--c-academy:#c4962d;--c-decisions:#3aa17e}
+.route.finance{--accent:#2f9462;--tint:#e3f6ef}.route.media{--accent:#7b61c9;--tint:#f0e9fc}.route.support{--accent:#3b82c4;--tint:#e4f0fc}.route.history{--accent:#d17a3a;--tint:#fdecd9}
+#core{--accent:#2a9d8f}#dna{--accent:#3d7f8c;--tint:#e3f4ea}#delivery{--accent:#5468c9;--tint:#e8eafc}#acceptance{--accent:#cf5578;--tint:#fde7ed}#timeline{--accent:#2b9aa8;--tint:#dcf3f5}#integration{--accent:#3d90b8;--tint:#def1fa}#academy{--accent:#c4962d;--tint:#fcf0d4}#decisions{--accent:#3aa17e;--tint:#e3f4ea}#map{--accent:#0a7a64}
 .band::before{content:"";position:absolute;top:0;inset-inline:0;height:5px;background:linear-gradient(90deg,var(--accent,var(--teal2)),transparent 55%);opacity:.9}
 .heading .kicker{color:var(--accent,var(--teal));background:color-mix(in srgb,var(--accent,var(--teal)) 13%,transparent)}
 .band.dark .heading .kicker{color:var(--mint);background:#a6f0d51a}
@@ -346,8 +346,8 @@ body.modal-open{overflow:hidden}
 @media(max-width:1000px){.map-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.build-list{grid-template-columns:repeat(2,minmax(0,1fr))}.build-list::before{display:none}}
 @media(max-width:600px){.map-groups,.build-list{grid-template-columns:1fr}.tiles{grid-template-columns:1fr}.m-scroll{padding:16px 16px 22px}}
 /* ===== پیش‌بینی و نمودارها ===== */
-:root{--c-forecast:#6f9a1c}
-#forecast{--accent:#5f8a12;--tint:#eef5dc;background:linear-gradient(180deg,#f4f8e9,#fff 60%)}
+:root{--c-forecast:#7f9a2c}
+#forecast{--accent:#7f9a2c;--tint:#eef5dc;background:linear-gradient(180deg,#f4f8e9,#fff 60%)}
 .fc-controls{display:grid;grid-template-columns:auto auto 1fr;gap:18px 34px;align-items:center;margin-top:18px}
 .fc-controls>details{grid-column:1/-1}
 .fc-ctl{display:grid;gap:7px}.fc-lab{font-weight:700;font-size:.92rem}
@@ -359,8 +359,8 @@ body.modal-open{overflow:hidden}
 .fc-legend span{display:inline-flex;align-items:center;gap:7px;font-size:.86rem;font-weight:700}.fc-legend i{width:12px;height:12px;border-radius:4px;background:var(--c)}
 .fc-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}
 .fc-kpi{padding:18px 20px;border-radius:20px;background:#fff;border:1px solid #dfe9cf;box-shadow:var(--shadow);position:relative;overflow:hidden}
-.fc-kpi::after{content:"";position:absolute;inset-inline-end:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--k,#5f8a12) 22%,transparent),transparent 70%)}
-.fc-kpi small{display:block;color:var(--muted);font-size:.84rem}.fc-kpi b{display:block;font:900 2rem/1.35 var(--display);color:var(--k,#5f8a12)}.fc-kpi em{display:block;font-style:normal;color:var(--muted);font-size:.78rem}
+.fc-kpi::after{content:"";position:absolute;inset-inline-end:-26px;top:-26px;width:90px;height:90px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--k,#7f9a2c) 22%,transparent),transparent 70%)}
+.fc-kpi small{display:block;color:var(--muted);font-size:.84rem}.fc-kpi b{display:block;font:900 2rem/1.35 var(--display);color:var(--k,#7f9a2c)}.fc-kpi em{display:block;font-style:normal;color:var(--muted);font-size:.78rem}
 .fc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
 .fc-chart{margin:0;padding:18px 20px 14px}.fc-chart figcaption strong{display:block;font-family:var(--display);font-size:1.05rem}.fc-chart figcaption small{display:block;color:var(--muted);font-size:.84rem;margin-bottom:6px}
 .fcc{width:100%;height:auto;display:block;overflow:visible;direction:ltr}
@@ -496,6 +496,79 @@ nav.at-top .links a[aria-current]::before{background:var(--mint)}
 .fc-panel{border-top-width:3px}
 dialog.modal{border-radius:22px}
 @media(max-width:900px){.hero-grid>div:first-child{text-align:center}.hero p{margin-inline:auto}.hero .kicker{margin-inline:auto}.heading{margin-bottom:34px}}
+/* ===== نسخه ۶: پالت یکدست، چیدمان مینیمال ===== */
+:root{--ink:#10222d;--muted:#5d707b;--night:#0b1f2a;--night2:#0b1f2a;--line:#e7ecea;--linen:#f6f8f6;--teal:#1f8a74;--teal2:#2a9d8f;--mint:#9fe8cf}
+.wrap{width:min(1120px,calc(100% - 48px))}.hero-grid{width:min(1120px,calc(100% - 48px))}
+body{background:#fff;color:#1b2f3b}
+.band{padding-block:clamp(60px,7.5vw,100px)}
+.band::before{display:none}
+.band.white,.map{background:#fff}
+.band:not(.dark):not(.white):not(.dna):not(.map),.dna,#forecast{background:var(--linen)}
+.band.white+.band.white,.band.map+.band.dark{border-top:1px solid var(--line)}
+.band.dark{background:var(--night)}
+.hero{background:radial-gradient(760px 420px at 85% -10%,#2a9d8f33,transparent 65%),var(--night)}
+.hero::after{display:none}.hero::before{opacity:.5}
+.hl{background:none;color:var(--mint)}
+.logo{background:var(--teal2);box-shadow:none}
+.route,.route.finance,.route.media,.route.support,.route.history,#dna,#delivery,#acceptance,#timeline,#integration,#academy,#decisions,#forecast{--tint:color-mix(in srgb,var(--accent) 8%,#fff)}
+.heading{margin-bottom:40px}
+.heading h2{font-size:clamp(1.65rem,3vw,2.35rem);line-height:1.6;font-weight:800;color:var(--ink)}
+.band.dark .heading h2{color:#fff}
+.heading p{font-size:1.05rem;color:var(--muted);max-width:640px}
+.band.dark .heading p{color:#b9d0d3}
+.heading .kicker{font-weight:700;font-size:.82rem}
+.ico,.mc-ico,.m-ico{background:color-mix(in srgb,var(--accent,var(--c,var(--teal))) 11%,#fff);color:var(--accent,var(--c,var(--teal)));box-shadow:none;animation:none}
+.ico{width:56px;height:56px;border-radius:16px}.ico svg{width:28px;height:28px}
+.band.dark .ico{background:#ffffff12;color:var(--mint)}
+.mc-ico{background:color-mix(in srgb,var(--c) 11%,#fff);color:var(--c);transition:.25s}
+.map-card:hover .mc-ico{background:var(--c);color:#fff}
+.map-card{border-color:var(--line)}.map-card:hover,.map-card:focus-visible{border-color:var(--c)}
+.map-group h3::before{display:none}.map-group h3{color:var(--muted);font-weight:700;letter-spacing:.02em}
+.m-ico{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--accent)}
+.m-head{background:#fff;border-bottom:1px solid var(--line)}
+.card,.arch,.tile,.fc-kpi,.build-list li,.flow li{border-color:var(--line)}
+.card{background:#fff}
+.route-grid .card:first-child{background:var(--linen)}
+.band.dna .card,.band.dna .dna-rules article{background:#fff}
+.dna-rules{background:var(--line);border-color:var(--line)}
+.arch{background:var(--linen)}
+.flow li{background:#fff;border-top-color:var(--accent,var(--teal2))}
+.flow li.special{background:#fff}.flow li.human{background:#fff;border-top-color:#c9824a}
+.flow li::before{background:var(--accent,var(--teal));width:26px;height:26px;font-size:.78rem}
+.flow li.human::before{background:#c9824a}
+.tile{border-color:var(--line)}
+.tile:hover,.tile:focus-visible{border-color:color-mix(in srgb,var(--accent,var(--teal)) 60%,#fff)}
+.tile:active,.map-card:active,.build-list li:active,.fc-tabs button:active{transform:scale(.985)}
+.callout{background:var(--tint,var(--linen));border-inline-start-width:3px}.callout strong{color:var(--accent,var(--teal))}
+.dark .callout{background:#ffffff0c}.dark .callout strong{color:var(--mint)}
+.core-grid{background:#ffffff1a;border-color:#ffffff1a}.core-grid>div{background:var(--night)}
+.runtime-map{background:none;border-color:#ffffff1f}
+.matrix thead th{background:#ffffff12}
+.dna-matrix .matrix thead th{background:var(--linen)}
+.gantt button{background:color-mix(in srgb,var(--accent) 12%,#fff);color:var(--ink);box-shadow:none}
+.gantt button[aria-pressed=true]{background:var(--accent);color:#fff}
+.road-note{background:var(--tint)}
+.build-list li{background:#fff}.build-list li::before{background:var(--accent);box-shadow:none}
+.build-list::before{display:none}
+.fc-kpi{background:#fff}.fc-kpi b{color:var(--ink)}
+.fc-chips button[aria-pressed=true]{background:var(--ink);box-shadow:none}
+.fc-tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink)}
+.fc-tabs button[aria-selected=true]::before{background:#fff}
+.fc-panel{border-top:1px solid var(--line)}
+.fc-hz>div{background:var(--tint);border-inline-start-width:3px}
+.m-body .evidence{background:var(--tint,var(--linen))}
+.hero .button{background:var(--mint);color:#06222b}.hero .button.alt{background:none;border-color:#ffffff40}
+.button{background:var(--ink)}.button.alt{background:#fff;color:var(--ink);border-color:var(--line)}
+.stats{background:#ffffff0a;border-color:#ffffff1f}.stats b{color:#fff}
+#scroll-bar i{background:var(--teal2)}
+.links a[aria-current]{box-shadow:inset 0 -2px 0 var(--ink);color:var(--ink)}
+nav.at-top .links a[aria-current]{box-shadow:inset 0 -2px 0 var(--mint)}
+.links-thumb{background:var(--ink);box-shadow:none}nav.at-top .links-thumb{background:var(--mint)}
+.fc-controls{display:flex;flex-wrap:wrap;align-items:center;gap:20px 40px}.fc-chips{width:fit-content}.fc-legend{margin-inline-start:auto;justify-content:flex-start}.fc-controls>.tiles{flex:1 1 100%;margin:0;border-top:1px solid var(--line);padding-top:16px}.tiles.solo{grid-template-columns:minmax(0,440px)}
+@media(max-width:700px){.fc-legend{margin-inline-start:0}#fc-h{width:100%}.fc-ctl{width:100%}}
+.to-top{position:fixed;inset-inline-end:18px;bottom:18px;z-index:18;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:1.2rem;box-shadow:0 8px 24px -10px #0b1f2a55;opacity:0;pointer-events:none;transform:translateY(10px);transition:.3s}
+.to-top.show{opacity:1;pointer-events:auto;transform:none}.to-top:hover{background:var(--ink);color:#fff}
+@media print{.to-top{display:none}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -798,10 +871,10 @@ highlightLink();
 
   /* ===== نقشه صفحه: مرکز ناوبری ===== */
   const MAP = [
-    ["معماری", "#14a58a", [["core","هسته مشترک","یک پایه فنی برای چهار محصول"],["dna","DNA محصول","شش اصل مشترک کیفیت و اعتماد"]]],
-    ["چهار محصول", "#7a4fd0", [["finance","طرح اقتصادی","از فرض‌ها تا گزارش PDF"],["content","تولید محتوا","از ضبط جلسه تا بسته انتشار"],["support","پاسخ‌گویی","پاسخ مستند به متقاضیان دوره"],["history","آرشیو تاریخی","رویدادهای صنعت برق، با شاهد"]]],
-    ["اجرا و تحویل", "#4f5bd5", [["delivery","برنامه ساخت","یک اجرا، از ورودی تا نتیجه"],["acceptance","آزمون تحویل","معیار پذیرش قابل پیگیری"],["timeline","زمان‌بندی","برنامه ده‌هفته‌ای"],["forecast","پیش‌بینی","دستاورد هر مسیر تا ۱۲ ماه"]]],
-    ["توسعه و تصمیم", "#c58a10", [["integration","ایران‌سامانه","اتصال و بهره‌برداری"],["academy","آموزش مدیران","از مطالعه موردی تا پروژه"],["decisions","تصمیم‌های جلسه","آنچه باید قطعی شود"]]]
+    ["معماری", "#2a9d8f", [["core","هسته مشترک","یک پایه فنی برای چهار محصول"],["dna","DNA محصول","شش اصل مشترک کیفیت و اعتماد"]]],
+    ["چهار محصول", "#7b61c9", [["finance","طرح اقتصادی","از فرض‌ها تا گزارش PDF"],["content","تولید محتوا","از ضبط جلسه تا بسته انتشار"],["support","پاسخ‌گویی","پاسخ مستند به متقاضیان دوره"],["history","آرشیو تاریخی","رویدادهای صنعت برق، با شاهد"]]],
+    ["اجرا و تحویل", "#5468c9", [["delivery","برنامه ساخت","یک اجرا، از ورودی تا نتیجه"],["acceptance","آزمون تحویل","معیار پذیرش قابل پیگیری"],["timeline","زمان‌بندی","برنامه ده‌هفته‌ای"],["forecast","پیش‌بینی","دستاورد هر مسیر تا ۱۲ ماه"]]],
+    ["توسعه و تصمیم", "#c4962d", [["integration","ایران‌سامانه","اتصال و بهره‌برداری"],["academy","آموزش مدیران","از مطالعه موردی تا پروژه"],["decisions","تصمیم‌های جلسه","آنچه باید قطعی شود"]]]
   ];
   const mapSec = document.createElement("section");
   mapSec.className = "band map"; mapSec.id = "map";
@@ -1183,10 +1256,10 @@ const $ = id => document.getElementById(id);
 const fa = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 0}), fa1 = new Intl.NumberFormat("fa-IR", {maximumFractionDigits: 1});
 const DEF = () => ({
   routes: [
-    {id:"finance", name:"طرح اقتصادی", c:"#0d8a6a", unit:"گزارش مالی تأییدشده", cap:6, min:240, start:2, half:4},
-    {id:"content", name:"تولید محتوا", c:"#7a4fd0", unit:"بسته انتشار", cap:30, min:45, start:3.5, half:4.5},
-    {id:"support", name:"پاسخ‌گویی", c:"#1f7bd0", unit:"پاسخ مستند", cap:800, min:5, start:2, half:2.5},
-    {id:"history", name:"آرشیو تاریخی", c:"#d0741f", unit:"گزیده تاریخی تأییدشده", cap:30, min:30, start:3.5, half:3.5}
+    {id:"finance", name:"طرح اقتصادی", c:"#2f9462", unit:"گزارش مالی تأییدشده", cap:6, min:240, start:2, half:4},
+    {id:"content", name:"تولید محتوا", c:"#7b61c9", unit:"بسته انتشار", cap:30, min:45, start:3.5, half:4.5},
+    {id:"support", name:"پاسخ‌گویی", c:"#3b82c4", unit:"پاسخ مستند", cap:800, min:5, start:2, half:2.5},
+    {id:"history", name:"آرشیو تاریخی", c:"#d17a3a", unit:"گزیده تاریخی تأییدشده", cap:30, min:30, start:3.5, half:3.5}
   ], reuse: [55, 45, 40]
 });
 let M = DEF();
@@ -1224,8 +1297,8 @@ function chartB() {
 }
 function chartC() {
   const lo = cumAll("low"), ba = cumAll(scn), hi = cumAll("high"), mx = nice(Math.max(...hi) * 1.05);
-  let s = axes(mx, v => fa.format(v)) + '<path class="band" fill="#5f8a12" d="' + area(pairs(hi), pairs(lo), mx) + '"/><path class="ln" style="stroke:#5f8a12" d="' + path(pairs(ba), mx) + '"/>';
-  [3, 6, 12, 18, 24].filter(m => m <= HZ).forEach(m => { const i = m * 2, x = px(m), y = py(ba[i], mx); s += '<circle class="dot" cx="' + x + '" cy="' + y + '" r="6" fill="#5f8a12"/><text class="lbl" x="' + x + '" y="' + (y - 12) + '" text-anchor="middle">' + fa.format(Math.round(ba[i])) + '</text>'; });
+  let s = axes(mx, v => fa.format(v)) + '<path class="band" fill="#7f9a2c" d="' + area(pairs(hi), pairs(lo), mx) + '"/><path class="ln" style="stroke:#7f9a2c" d="' + path(pairs(ba), mx) + '"/>';
+  [3, 6, 12, 18, 24].filter(m => m <= HZ).forEach(m => { const i = m * 2, x = px(m), y = py(ba[i], mx); s += '<circle class="dot" cx="' + x + '" cy="' + y + '" r="6" fill="#7f9a2c"/><text class="lbl" x="' + x + '" y="' + (y - 12) + '" text-anchor="middle">' + fa.format(Math.round(ba[i])) + '</text>'; });
   $("fc-c").innerHTML = s;
 }
 function chartD() {
@@ -1240,10 +1313,10 @@ function kpis() {
   const t80 = s => Math.max(...M.routes.map(r => monthTo(r, .8, s) || 99));
   const fm = v => v > 48 ? "—" : fa1.format(v);
   const cards = [
-    ["ساعت صرفه‌جویی تا پایان افق", fa.format(Math.round(tot(scn))), "بازه: " + fa.format(Math.round(tot("low"))) + " تا " + fa.format(Math.round(tot("high"))), "#5f8a12"],
-    ["ساعت صرفه‌جویی در ماهِ آخر", fa.format(Math.round(mo(scn))), "بازه: " + fa.format(Math.round(mo("low"))) + " تا " + fa.format(Math.round(mo("high"))), "#0d8a6a"],
-    ["معادل نیروی تمام‌وقت", fa1.format(mo(scn) / 160), "هر نفر ≈ ۱۶۰ ساعت در ماه", "#1f7bd0"],
-    ["ماه رسیدن همه مسیرها به ۸۰٪ ظرفیت", fm(t80(scn)), "محتاطانه " + fm(t80("low")) + " · خوش‌بینانه " + fm(t80("high")), "#d0741f"]
+    ["ساعت صرفه‌جویی تا پایان افق", fa.format(Math.round(tot(scn))), "بازه: " + fa.format(Math.round(tot("low"))) + " تا " + fa.format(Math.round(tot("high"))), "#7f9a2c"],
+    ["ساعت صرفه‌جویی در ماهِ آخر", fa.format(Math.round(mo(scn))), "بازه: " + fa.format(Math.round(mo("low"))) + " تا " + fa.format(Math.round(mo("high"))), "#2f9462"],
+    ["معادل نیروی تمام‌وقت", fa1.format(mo(scn) / 160), "هر نفر ≈ ۱۶۰ ساعت در ماه", "#3b82c4"],
+    ["ماه رسیدن همه مسیرها به ۸۰٪ ظرفیت", fm(t80(scn)), "محتاطانه " + fm(t80("low")) + " · خوش‌بینانه " + fm(t80("high")), "#d17a3a"]
   ];
   $("fc-kpis").innerHTML = cards.map(c => '<div class="fc-kpi" style="--k:' + c[3] + '"><small>' + c[0] + '</small><b>' + c[1] + '</b><em>' + c[2] + '</em></div>').join("");
 }
@@ -1273,15 +1346,15 @@ function coreChart() {
   const w = [100, ...M.reuse], mxv = 100, bw = 38, gap = 100; let s = "";
   for (let i = 0; i <= 4; i++) { const v = 25 * i, y = T + (H - T - B) * (1 - v / mxv); s += '<line class="g" x1="' + L + '" x2="' + (W - Rr) + '" y1="' + y + '" y2="' + y + '"/><text x="' + (L - 8) + '" y="' + (y + 4) + '" text-anchor="end">' + fa.format(v) + '</text>'; }
   w.forEach((v, i) => { const x = L + 28 + i * 124, h1 = (H - T - B) * 1, h2 = (H - T - B) * v / mxv, y0 = T + (H - T - B);
-    s += '<rect x="' + x + '" y="' + (y0 - h1) + '" width="' + bw + '" height="' + h1 + '" rx="8" fill="#c9d6d1"/><rect x="' + (x + bw + 6) + '" y="' + (y0 - h2) + '" width="' + bw + '" height="' + h2 + '" rx="8" fill="#14a58a"/><text class="lbl" x="' + (x + bw + 25) + '" y="' + (y0 - h2 - 7) + '" text-anchor="middle">' + fa.format(v) + '</text><text x="' + (x + bw + 3) + '" y="' + (H - 16) + '" text-anchor="middle">مسیر ' + fa.format(i + 1) + '</text>'; });
-  s += '<rect x="' + (W - 230) + '" y="2" width="12" height="12" rx="4" fill="#c9d6d1"/><text x="' + (W - 212) + '" y="13">بدون هسته مشترک</text><rect x="' + (W - 108) + '" y="2" width="12" height="12" rx="4" fill="#14a58a"/><text x="' + (W - 90) + '" y="13">با هسته مشترک</text>';
+    s += '<rect x="' + x + '" y="' + (y0 - h1) + '" width="' + bw + '" height="' + h1 + '" rx="8" fill="#c9d6d1"/><rect x="' + (x + bw + 6) + '" y="' + (y0 - h2) + '" width="' + bw + '" height="' + h2 + '" rx="8" fill="#2a9d8f"/><text class="lbl" x="' + (x + bw + 25) + '" y="' + (y0 - h2 - 7) + '" text-anchor="middle">' + fa.format(v) + '</text><text x="' + (x + bw + 3) + '" y="' + (H - 16) + '" text-anchor="middle">مسیر ' + fa.format(i + 1) + '</text>'; });
+  s += '<rect x="' + (W - 230) + '" y="2" width="12" height="12" rx="4" fill="#c9d6d1"/><text x="' + (W - 212) + '" y="13">بدون هسته مشترک</text><rect x="' + (W - 108) + '" y="2" width="12" height="12" rx="4" fill="#2a9d8f"/><text x="' + (W - 90) + '" y="13">با هسته مشترک</text>';
   return '<svg class="fcc" viewBox="0 0 560 270" role="img" aria-label="کار نسبی هر مسیر با و بدون هسته">' + s + '</svg>';
 }
 function panel() {
   const el = $("fc-panel");
   if (tab === "core") {
     const sv = Math.round((400 - (100 + M.reuse.reduce((a, b) => a + b, 0))) / 4);
-    el.style.setProperty("--accent", "#14a58a"); el.style.setProperty("--tint", "#e1f5f0");
+    el.style.setProperty("--accent", "#2a9d8f"); el.style.setProperty("--tint", "#e1f5f0");
     el.innerHTML = '<div><h4>کار نسبی ساخت هر مسیر (شاخص فرضی، مسیر اول = ۱۰۰)</h4><div class="fc-mini"><div><small>صرفه‌جویی کار مهندسی در ۴ مسیر</small><b>' + fa.format(sv) + '٪</b></div><div><small>مسیر روی یک قرارداد</small><b>۴</b></div><div><small>ساخت پایه</small><b>یک بار</b></div></div>' + coreChart() + '</div><div>' + horizons("core") + '</div>';
   } else {
     const r = M.routes.find(x => x.id === tab), h50 = monthTo(r, .5, scn);
@@ -1290,7 +1363,7 @@ function panel() {
   }
 }
 function tabs() {
-  const items = [{id:"core", name:"هسته مشترک", c:"#14a58a"}, ...M.routes];
+  const items = [{id:"core", name:"هسته مشترک", c:"#2a9d8f"}, ...M.routes];
   $("fc-tabs").innerHTML = items.map(t => '<button type="button" role="tab" style="--c:' + t.c + '" data-t="' + t.id + '" aria-selected="' + (t.id === tab) + '">' + t.name + '</button>').join("");
 }
 function renderAll() { chartA(); chartB(); chartC(); chartD(); kpis(); tabs(); panel(); }
@@ -1303,7 +1376,7 @@ $("fc-tabs").addEventListener("click", e => { const b = e.target.closest("button
 function inputs() {
   const row = (lab, id, v, min, max, step) => '<label>' + lab + '<input type="number" data-k="' + id + '" value="' + v + '" min="' + min + '" max="' + max + '" step="' + step + '"></label>';
   $("fc-inputs").innerHTML = '<div class="fc-asm">' + M.routes.map((r, i) => '<fieldset style="--c:' + r.c + '"><legend>' + r.name + ' <small>(' + r.unit + ')</small></legend>' + row("ظرفیت ماهانه (بالغ)", i + ":cap", r.cap, 1, 5000, "any") + row("دقیقه کار دستی هر خروجی", i + ":min", r.min, 1, 2000, "any") + row("ماه شروع بهره‌برداری", i + ":start", r.start, 0, 12, 0.5) + row("ماه تا رسیدن به نیمی از ظرفیت", i + ":half", r.half, 1, 12, 0.5) + '</fieldset>').join("") +
-    '<fieldset style="--c:#14a58a"><legend>هسته مشترک <small>(کار نسبی مسیرهای ۲ تا ۴، درصد)</small></legend>' + M.reuse.map((v, i) => row("مسیر " + fa.format(i + 2), "reuse:" + i, v, 10, 100, 1)).join("") + '</fieldset></div>';
+    '<fieldset style="--c:#2a9d8f"><legend>هسته مشترک <small>(کار نسبی مسیرهای ۲ تا ۴، درصد)</small></legend>' + M.reuse.map((v, i) => row("مسیر " + fa.format(i + 2), "reuse:" + i, v, 10, 100, 1)).join("") + '</fieldset></div>';
 }
 $("fc-inputs").addEventListener("input", e => { const t = e.target; if (!t.dataset.k) return; const v = parseFloat(t.value); if (!(v >= +t.min && v <= +t.max)) return; const [a, b] = t.dataset.k.split(":"); if (a === "reuse") M.reuse[+b] = v; else M.routes[+a][b] = v; renderAll(); });
 $("fc-reset").addEventListener("click", () => { M = DEF(); inputs(); renderAll(); });
@@ -1312,7 +1385,7 @@ inputs(); renderAll();
 /* نمودار مسیرهای فعال در هر هفته (از همان برنامه زمان‌بندی) */
 try {
   const card = document.querySelector("#timeline .card"), host = document.createElement("div"); host.className = "wk-chart";
-  const cols = ["#8a9d98", "#0d8a6a", "#1f7bd0", "#7a4fd0", "#d0741f"], bw = 38, gp = 14, Wk = 560, Hk = 190, y0 = 150, u = 44;
+  const cols = ["#8a9d98", "#2f9462", "#3b82c4", "#7b61c9", "#d17a3a"], bw = 38, gp = 14, Wk = 560, Hk = 190, y0 = 150, u = 44;
   let s = "";
   for (let i = 0; i <= 2; i++) { const y = y0 - i * u; s += '<line class="g" x1="40" x2="' + (Wk - 8) + '" y1="' + y + '" y2="' + y + '"/><text x="30" y="' + (y + 4) + '" text-anchor="end">' + fa.format(i) + '</text>'; }
   for (let w = 1; w <= 10; w++) { let k = 0; const x = 48 + (w - 1) * (bw + gp); plan.forEach((p, i) => { if (w >= p[1] && w <= p[2]) { s += '<rect x="' + x + '" y="' + (y0 - (k + 1) * u + 2) + '" width="' + bw + '" height="' + (u - 4) + '" rx="8" fill="' + cols[i] + '"><title>' + p[0] + '</title></rect>'; k++; } }); s += '<text x="' + (x + bw / 2) + '" y="172" text-anchor="middle">' + fa.format(w) + '</text>'; }
@@ -1349,6 +1422,7 @@ try {
   update(); setTimeout(update, 400);
 })();
 </script>
+<script>(function(){const b=document.createElement('button');b.className='to-top';b.type='button';b.setAttribute('aria-label','بازگشت به بالا');b.textContent='↑';b.onclick=()=>scrollTo({top:0,behavior:'smooth'});document.body.append(b);addEventListener('scroll',()=>b.classList.toggle('show',scrollY>900),{passive:true});})();</script>
 </body>
 </html>
 
