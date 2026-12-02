@@ -447,6 +447,55 @@ strong,b,dt,th{font-weight:700}
  .network figcaption{font-size:.8rem;padding-inline:8px}
 }
 @media(max-width:330px){.actions{grid-template-columns:1fr}}
+/* ===== نسخه مینیمال: کادر کمتر، وسط‌چین هدفمند ===== */
+.band::before{inset-inline:0;margin-inline:auto;width:56px;height:4px;border-radius:0 0 6px 6px;background:var(--accent,var(--teal2));opacity:1}
+.heading{display:block;text-align:center;max-width:780px;margin-inline:auto;margin-bottom:44px}
+.heading>.ico{margin:0 auto 20px}
+.ico{width:60px;height:60px;border-radius:18px;box-shadow:0 10px 22px -12px var(--accent,var(--teal))}
+.ico::after{display:none}.ico svg{width:30px;height:30px}
+.heading .kicker{background:none!important;padding:0;font-size:.85rem;margin-bottom:10px;color:var(--accent,var(--teal))}
+.heading .kicker::before,.heading .kicker::after{content:"";display:inline-block;width:20px;height:2px;border-radius:2px;background:currentColor;opacity:.45;vertical-align:middle;margin-inline:10px}
+.band.dark .heading .kicker{color:var(--mint)}
+.heading p{margin-inline:auto}
+.card{border-radius:16px;box-shadow:none;border:1px solid #e6eeeb}.card:hover{box-shadow:none}
+.arch{border-radius:18px;box-shadow:none;background:#fafcfb}
+.flow li{box-shadow:none;border-radius:12px;border:1px solid #e6eeeb;border-top-width:3px}.flow li:hover{transform:translateY(-2px);box-shadow:none}
+.flow li:not(:last-child)::after{box-shadow:none;border:1px solid var(--line)}
+.callout{box-shadow:none;border-radius:10px;background:var(--tint,#eef6f2)}.dark .callout{background:#ffffff0d}
+.matrix-wrap,.dna-rules,.rulebook,.fc-kpi{box-shadow:none}
+.dna-rules{border-radius:16px}
+.tile{border-radius:14px;background:#fff;box-shadow:none;border-color:#e4ece9}
+.tile:hover,.tile:focus-visible{transform:translateY(-2px);box-shadow:none}
+.band.dark .tile{background:none}
+.t-go{background:none}
+.map-groups{gap:34px}
+.map-group{background:none;border:0;padding:0}.map-group h3{justify-content:center;font-size:.9rem;margin-bottom:4px}
+.map-card{border-radius:14px;box-shadow:none;border-color:#e6eeeb}.map-card:hover,.map-card:focus-visible{transform:translateY(-2px);box-shadow:none}
+.fc-kpi{text-align:center;border-radius:16px;border-color:#e3ebd6}.fc-kpi::after{display:none}
+.stats{text-align:center}.stats>div{text-align:center}
+.core-grid{border-radius:16px}.core-grid>div{text-align:center}
+.compare>div{background:none;border:0;border-top:2px solid #ffffff22;border-radius:0;padding:14px 0 0}
+.layer{border:0;border-bottom:1px solid #ffffff1c;border-radius:0;background:none;padding:13px 4px}.layer::before{display:none}.layer:hover{transform:none;background:none}
+.build-list li{align-items:center;text-align:center;border-radius:16px;box-shadow:none;background:#fff;padding:62px 14px 16px}
+.build-list li::before{inset-inline-start:auto;left:50%;transform:translateX(-50%)}
+.build-list li:hover,.build-list li:focus-visible{transform:translateY(-2px);box-shadow:none}
+.checklist label{border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:15px 4px;margin:0}
+.checklist label:hover{background:none}.checklist label:has(input:checked){background:none}
+.road-note{text-align:center;border-radius:12px;border-inline-start:0;border-top:3px solid var(--accent,var(--teal2))}
+.numbers>div,.fc-mini div{border-radius:12px}
+.runtime-map,.network .constellation{box-shadow:none}
+.runtime-map{border-radius:16px}
+.button{box-shadow:none}.button:hover{box-shadow:none;transform:translateY(-1px)}.hero .button{box-shadow:none}
+nav{box-shadow:none;border-bottom:1px solid #dbe7e3}
+.links{gap:2px}
+.links a,.links a:hover{border-radius:0;background:none;padding:10px 8px}
+.links a[aria-current]{background:none;color:var(--teal);box-shadow:inset 0 -2px 0 var(--teal)}
+.links a[aria-current]::before{background:var(--d,var(--teal));box-shadow:none}
+nav.at-top .links a[aria-current]{background:none;color:var(--mint);box-shadow:inset 0 -2px 0 var(--mint)}
+nav.at-top .links a[aria-current]::before{background:var(--mint)}
+.fc-panel{border-top-width:3px}
+dialog.modal{border-radius:22px}
+@media(max-width:900px){.hero-grid>div:first-child{text-align:center}.hero p{margin-inline:auto}.hero .kicker{margin-inline:auto}.heading{margin-bottom:34px}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
