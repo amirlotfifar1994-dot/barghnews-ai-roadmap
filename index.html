@@ -759,6 +759,17 @@ main>section.band::after{display:none}
 .route .chart{border-radius:14px;background:#fbfdfc;border:1px solid var(--line);padding:6px}
 @media(max-width:900px){.route .flow{grid-template-columns:1fr}.route .flow li:not(:last-child)::after{display:none}.route .route-grid{grid-template-columns:1fr}}
 @media(max-width:560px){.route .demo-controls,.route .numbers{grid-template-columns:1fr 1fr}}
+/* v15 media demo */
+#media-track{list-style:none;margin:14px 0;padding:0;counter-reset:mt;position:relative}
+#media-track::before{content:"";position:absolute;inset-block:18px;inset-inline-start:17px;width:2px;background:color-mix(in srgb,var(--acc) 25%,#e7ecea)}
+#media-track li{counter-increment:mt;position:relative;display:flex;align-items:center;gap:12px;padding:8px 0;margin:0;background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;color:var(--ink);font-weight:700;transition:.3s}
+#media-track li::before{content:counter(mt,persian);flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:800 .9rem var(--display,inherit);color:#fff;background:var(--acc);position:relative;z-index:1;transition:.3s}
+#media-track li[aria-current=step]{color:var(--acc)}
+#media-track li[aria-current=step]::before{box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 22%,transparent);transform:scale(1.1)}
+#media-track li[aria-current=step]~li{color:var(--muted);font-weight:500}
+#media-track li[aria-current=step]~li::before{background:#fff;color:var(--muted);border:2px solid color-mix(in srgb,var(--acc) 30%,#dfe6e3)}
+#content .readout{padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--acc) 9%,#fff);border:1px dashed color-mix(in srgb,var(--acc) 45%,#fff);font-size:.92rem;line-height:1.9}
+#content .actions{display:flex;gap:10px;margin-top:14px}#content .actions .button{flex:1;text-align:center}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
