@@ -423,6 +423,30 @@ strong,b,dt,th{font-weight:700}
 .matrix th{font-family:var(--display);font-weight:700}
 .brand{font-weight:900;font-size:1.15rem}
 .links a{font-weight:500;font-size:.92rem}
+/* ===== هیرو حرفه‌ای‌تر ===== */
+.hl{background:linear-gradient(90deg,#8ff3cf,#f1cf7a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero .button span{display:inline-block;margin-inline-start:8px;transition:transform .25s}.hero .button:hover span{transform:translateX(-5px)}
+.hero p{max-width:540px;font-size:clamp(1.02rem,1.5vw,1.25rem)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:36px;border:1px solid #ffffff26;border-radius:22px;background:linear-gradient(160deg,#ffffff12,#ffffff05);backdrop-filter:blur(10px);overflow:hidden}
+.stats>div{flex:none;padding:16px 18px;border:0;border-radius:0;background:none;backdrop-filter:none;border-inline-start:1px solid #ffffff1c}
+.stats>div:first-child{border-inline-start:0}
+.stats b{font-size:2.1rem}.stats dt{font-size:.8rem;line-height:1.7}
+@media(max-width:900px){
+ .hero{margin-top:-120px;padding-top:120px}
+ .hero-grid{padding-block:44px 56px;gap:30px;width:calc(100% - 36px)}
+ .hero .kicker{font-size:.8rem;padding:5px 13px;margin-bottom:14px}
+ h1{font-size:clamp(1.9rem,8.4vw,2.5rem);line-height:1.55;margin-bottom:14px}
+ .hero p{font-size:1rem;line-height:2;color:#cfe6df}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+ .actions .button{padding:14px 10px;width:100%;font-size:.95rem}
+ .stats{margin-top:24px;border-radius:18px}
+ .stats>div{padding:13px 8px;text-align:center}
+ .stats b{font-size:1.7rem}.stats dt{font-size:.7rem;line-height:1.55}
+ .network{margin-inline:-10px}
+ .constellation{max-width:none}
+ .network figcaption{font-size:.8rem;padding-inline:8px}
+}
+@media(max-width:330px){.actions{grid-template-columns:1fr}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -435,7 +459,7 @@ strong,b,dt,th{font-weight:700}
 
 <nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#forecast">پیش‌بینی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
 <header id="top" class="hero"><div class="wrap hero-grid">
-<div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1>هوش مصنوعی در خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری</a><a class="button alt" href="#timeline">برنامه اجرا</a></div>
+<div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1><span class="hl">هوش مصنوعی</span> در خبر، آموزش و تصمیم‌گیری</h1><p>چهار محصول روی یک هسته مشترک، با امکان تحویل و ارزیابی مستقل هر مسیر.</p><div class="actions"><a class="button" href="#core">مشاهده معماری <span aria-hidden="true">←</span></a><a class="button alt" href="#timeline">برنامه اجرا</a></div>
 <dl class="stats"><div><dt>مسیر محصولی مستقل</dt><dd><b data-count="4">۴</b></dd></div><div><dt>هسته مشترک</dt><dd><b data-count="1">۱</b></dd></div><div><dt>هفته تا تحویل پایلوت‌ها</dt><dd><b data-count="10">۱۰</b></dd></div></dl></div>
 <figure class="network"><svg class="constellation" viewBox="0 0 520 440" role="img" aria-label="هسته مشترک متصل به چهار مسیر محصولی">
 <defs><radialGradient id="hubg" cx="50%" cy="40%" r="70%"><stop offset="0" stop-color="#d6fff0"/><stop offset="1" stop-color="#4fd1a5"/></radialGradient><linearGradient id="lineg" x1="0" x2="1"><stop offset="0" stop-color="#a6f0d5" stop-opacity=".2"/><stop offset="1" stop-color="#a6f0d5"/></linearGradient></defs>
@@ -1250,6 +1274,8 @@ try {
 </script>
 <script>
 (function(){
+  const cs = document.querySelector(".constellation");
+  if (cs) { const fit = () => cs.setAttribute("viewBox", innerWidth < 700 ? "26 24 468 392" : "0 0 520 440"); fit(); addEventListener("resize", fit); }
   const links = document.querySelector("nav .links"); if (!links) return;
   const wrap = document.createElement("div"); wrap.className = "links-wrap";
   links.before(wrap); wrap.append(links);
