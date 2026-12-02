@@ -30,6 +30,11 @@ nav{position:sticky;top:0;z-index:4;background:#f6f5eff5;border-bottom:1px solid
 .dna{background:#eaf3ed}.dna-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;border:1px solid #c5dbd1;background:#c5dbd1;border-radius:12px;overflow:hidden}.dna-rules article{padding:15px 18px;background:#f9fcfa}.dna-rules h3{color:var(--teal);font-size:1.03rem;margin-bottom:4px}.dna-rules p{color:var(--muted);font-size:.94rem}.dna-matrix{margin-top:21px;border-color:#c5dbd1}.dna-matrix .matrix{color:var(--ink)}.dna-matrix caption{caption-side:top;text-align:right;padding:10px 12px;font-weight:bold;background:#fff}.dna-matrix .matrix thead th{color:#134a3f;background:#d2e8dd}.dna-matrix .matrix tbody th{color:#134a3f}.dna-matrix .matrix th,.dna-matrix .matrix td{border-color:#c5dbd1}.dna-matrix .matrix tbody tr{background:#fbfdfc}.dna .callout{background:#fff}@media(max-width:790px){.dna-rules{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:530px){.dna-rules{grid-template-columns:1fr}}
 .runtime-map{margin-top:22px;border:1px solid #46646d;border-radius:14px;padding:16px;background:#102e3a}.runtime-map figcaption{font-weight:bold;color:#c4f9e7;margin-bottom:10px}.runtime-row{display:grid;grid-template-columns:1fr;gap:8px}.runtime-row.runtime-branches{grid-template-columns:repeat(2,minmax(0,1fr))}.runtime-row>div{border:1px solid #55747a;border-radius:7px;padding:7px 10px;background:#163945;text-align:center}.runtime-row span{display:block;color:#c2d8da;font-size:.85rem}.runtime-arrow{text-align:center;color:#a6f0d5;line-height:1.5;font-size:1.12rem}@media(max-width:530px){.runtime-row.runtime-branches{grid-template-columns:1fr}.runtime-row>div{text-align:right}}@media print{.runtime-map,.runtime-row>div{background:#fff}.runtime-map figcaption,.runtime-row span,.runtime-arrow{color:#142d39}}
 /* ===== لایه طراحی ارائه (Presentation polish) ===== */
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/estedad-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/estedad-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/estedad-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/estedad-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
 @font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 @font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/vazirmatn-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
 @font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
@@ -397,6 +402,27 @@ nav.at-top .links-track::before{background:#ffffff26}
 .links-track:hover .links-thumb,.links-track.drag .links-thumb{top:1px;height:12px}
 @media(max-width:650px){.links-wrap{order:3;flex-basis:100%}}
 @media print{.fcc .ln{stroke-dashoffset:0;animation:none}}
+/* ===== تایپوگرافی فارسی ===== */
+html{text-rendering:optimizeLegibility;font-kerning:normal;-webkit-text-size-adjust:100%}
+body{font-size:1.0625rem;line-height:2.05;font-weight:400;color:#183644}
+h1,h2,h3,h4,.brand,.kicker,summary,.button,.tile strong,.map-card strong,.m-head h3,.fc-tabs button,.stats b,.numbers output{letter-spacing:0!important;word-spacing:.04em}
+h1{font-weight:900;line-height:1.5;font-size:clamp(2.3rem,4.9vw,4.5rem)}
+h2,.heading h2{font-weight:800;line-height:1.55;font-size:clamp(1.8rem,3.6vw,3.1rem)}
+h3,.card h3,.fc-sub,.compare h3,.decision-grid .card h3{font-family:var(--display);font-weight:800;line-height:1.7}
+h4{font-family:var(--display);font-weight:700}
+.tile strong,.map-card strong,.m-head h3,.t-body strong{font-weight:700}
+.kicker,.heading .kicker{font-weight:700;font-size:.9rem}
+p,dd,small,li{text-wrap:pretty}
+h1,h2{text-wrap:balance}
+.heading p,.hero p{font-weight:400;line-height:2.1}
+.heading p{font-size:clamp(1.02rem,1.4vw,1.2rem)}
+strong,b,dt,th{font-weight:700}
+.button{font-weight:700;font-size:1rem}
+.t-body small,.map-card small,.fc-kpi small,.flow li small{line-height:1.8}
+.flow li strong,.layer b,.core-grid strong,.dna-rules h3,.build-list h4,.fc-hz strong{font-family:var(--display);font-weight:700}
+.matrix th{font-family:var(--display);font-weight:700}
+.brand{font-weight:900;font-size:1.15rem}
+.links a{font-weight:500;font-size:.92rem}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
