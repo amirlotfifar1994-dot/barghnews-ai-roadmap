@@ -972,6 +972,15 @@ body #core .callout strong{color:#8a5a0c!important}
 body #core .matrix th,body #core .matrix td{color:#0b1a24!important;background:#fff!important;border-color:#d5dfdb!important}
 body #core .tile{background:#fff!important;color:#0b1a24!important}
 body #core .tile *{color:#0b1a24!important}
+/* v25 costs */
+#costs{--acc:#12705e}
+.cost-total{max-width:420px;margin:0 auto 16px;text-align:center;padding:18px;border-radius:var(--r-lg);background:#12705e;color:#fff}
+.cost-total small{display:block;opacity:.85}.cost-total b{font:900 1.6rem var(--display)}
+.cost-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.cost{padding:18px;text-align:center;background:#fff;border:1px solid #cfdad6;border-radius:var(--r-md);box-shadow:var(--sh-1)}
+.cost h3{font-size:.95rem}.cost b{display:block;font:800 1.2rem var(--display);color:#12705e;margin:6px 0}.cost p{font-size:.85rem;color:var(--muted);margin:0 auto}
+.cost-more{margin-top:16px;padding:12px 18px;background:#fff;border:1px solid #cfdad6;border-radius:var(--r-md)}
+.cost-more summary{cursor:pointer;font-weight:700}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -983,7 +992,7 @@ body #core .tile *{color:#0b1a24!important}
 <script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked');scrollTo(0,0)}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
 
 
-<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#forecast">پیش‌بینی</a><a href="#academy">آموزش مدیران</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
+<nav aria-label="ناوبری ارائه"><div class="wrap nav"><a class="brand" href="#top"><svg class="logo" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>برق‌نیوز</a><div class="links"><a href="#core">هسته مشترک</a><a href="#dna">DNA محصول</a><a href="#finance">طرح اقتصادی</a><a href="#content">تولید محتوا</a><a href="#support">پاسخ‌گویی</a><a href="#history">آرشیو تاریخی</a><a href="#delivery">برنامه ساخت</a><a href="#acceptance">آزمون تحویل</a><a href="#timeline">زمان‌بندی</a><a href="#forecast">پیش‌بینی</a><a href="#academy">آموزش مدیران</a><a href="#costs">هزینه‌ها</a><a href="#decisions">تصمیم‌های جلسه</a></div><button type="button" id="present" class="button alt" aria-pressed="false">نمای جلسه</button></div></nav>
 <header id="top" class="hero"><div class="wrap hero-grid">
 <div><div class="kicker">برق‌نیوز · نقشه راه اجرایی</div><h1><span class="hl">هوش مصنوعی</span> در خبر، آموزش و تصمیم‌گیری</h1><p>در این طرح، چهار محصول هوش مصنوعی بر پایه یک هسته مشترک ساخته می‌شوند و هر مسیر را می‌توان به‌طور مستقل تحویل گرفت و ارزیابی کرد.</p><div class="actions"><a class="button" href="#core">مشاهده معماری <span aria-hidden="true">←</span></a><a class="button alt" href="#timeline">برنامه اجرا</a></div>
 <dl class="stats"><div><dt>مسیر محصولی مستقل</dt><dd><b data-count="4">۴</b></dd></div><div><dt>هسته مشترک</dt><dd><b data-count="1">۱</b></dd></div><div><dt>هفته تا تحویل پایلوت‌ها</dt><dd><b data-count="10">۱۰</b></dd></div></dl></div>
@@ -1178,6 +1187,22 @@ body #core .tile *{color:#0b1a24!important}
 <section id="academy" class="band white"><div class="wrap">
 <div class="heading"><div class="kicker">افق توسعه</div><h2>دوره‌ها و پروژه‌های مدیران توزیع</h2><p>درس‌ها بر پایه نمونه‌های تأییدشده تدوین می‌شوند و هر شرکت توزیع، یک مسئله واقعی را تا مرحله پایلوت و سنجش نتیجه پیش می‌برد.</p></div>
 <figure class="arch route"><figcaption><strong>مسیر شکل‌گیری پروژه</strong></figcaption><ol class="flow"><li><strong>مطالعه موردی</strong><small>نمونه گزارش، گفت‌وگو یا رویداد مستند</small></li><li><strong>کارگاه مدیران</strong><small>انتخاب مسئله‌ای مانند اولویت‌بندی سرمایه‌گذاری</small></li><li><strong>تعریف پروژه</strong><small>مالک، داده، هزینه و شاخص پایه</small></li><li class="human"><strong>پایلوت سازمانی</strong><small>یک واحد همکار و محدوده مشخص</small></li><li><strong>سنجش اثر</strong><small>مقایسه نتیجه با خط پایه و تصمیم توسعه</small></li></ol></figure>
+</div></section>
+<section id="costs" class="band" aria-labelledby="costs-title"><div class="wrap">
+<div class="heading"><div class="kicker">برآورد آذر ۱۴۰۵</div><h2 id="costs-title">هزینه‌های ماهانه زیرساخت</h2><p>برآوردی برای دوره پایلوت با استفاده از API، بدون هزینه ساخت و توسعه.</p></div>
+<div class="cost-total"><small>جمع تقریبی ماهانه</small><b>۵ تا ۱۴ میلیون تومان</b></div>
+<div class="cost-grid">
+<div class="cost"><h3>سرور برنامه</h3><b>۱٫۲ تا ۳٫۶ میلیون</b><p>۴ هسته و ۸ گیگابایت حافظه</p></div>
+<div class="cost"><h3>مدل زبانی (API)</h3><b>۱ تا ۶ میلیون</b><p>حدود ۱۲ میلیون توکن ورودی و ۱٫۵ میلیون خروجی</p></div>
+<div class="cost"><h3>تبدیل گفتار به متن</h3><b>۲ تا ۳ میلیون</b><p>حدود ۳۰ ساعت صدا</p></div>
+<div class="cost"><h3>پشتیبان‌گیری و موارد جانبی</h3><b>۰٫۵ تا ۱٫۵ میلیون</b><p>فرض برآوردی</p></div>
+</div>
+<details class="spec cost-more"><summary>مقایسه، مفروضات و منابع</summary>
+<p><strong>گزینه سرور گرافیکی اختصاصی:</strong> اجاره سرور RTX 4090 حدود ۸۶ تا ۹۱ میلیون تومان در ماه است؛ برای حجم پایلوت، استفاده از API به‌صرفه‌تر برآورد می‌شود.</p>
+<p><strong>مفروضات:</strong> حدود ۸۰۰ پاسخ، ۳۰ بسته محتوا و ۳۰ گزیده تاریخی در ماه، همراه با حاشیه‌ای برای آزمون. مالیات بر ارزش افزوده، تلفن هوشمند، ترافیک اضافه و هزینه نیروی انسانی لحاظ نشده است.</p>
+<p><strong>توجه:</strong> قیمت‌ها از صفحات عمومی گردآوری شده‌اند و با نرخ ارز تغییر می‌کنند. پیش از قرارداد، استعلام رسمی، شرایط استفاده هر سرویس، محل نگهداری داده و کیفیت فارسی بررسی شود.</p>
+<p>منابع: <a href="https://lexoya.com/landings/cloud-server" target="_blank" rel="noopener">لکسویا</a> · <a href="https://skycloud.ir/compare-cloud-prices" target="_blank" rel="noopener">مقایسه سرور ابری</a> · <a href="https://hibanacloud.ir/docs/models/deepseek-v4-flash" target="_blank" rel="noopener">تعرفه مدل زبانی</a> · <a href="https://netarz.ir/ai-api/models" target="_blank" rel="noopener">نرخ تبدیل اعتبار</a> · <a href="https://dicardo.com/product/buy-openai-api" target="_blank" rel="noopener">تعرفه رونویسی</a> · <a href="https://cloudhamoon.com/%D8%B3%D8%B1%D9%88%D8%B1-%D9%85%D8%AC%D8%A7%D8%B2%DB%8C-%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%DB%8C/" target="_blank" rel="noopener">سرور گرافیکی</a></p>
+</details>
 </div></section>
 <section id="decisions" class="band"><div class="wrap">
 <div class="heading"><div class="kicker">خروجی جلسه</div><h2>تصمیم‌های شروع</h2><p>پیشنهاد می‌شود کار با یک مدل اقتصادی و یک دوره در وب آغاز شود و نمونه‌های رسانه و آرشیو برای موج دوم آماده گردد.</p></div>
