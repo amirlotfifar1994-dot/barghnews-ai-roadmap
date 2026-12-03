@@ -921,6 +921,15 @@ main>section.band:not(.dark){background-color:#f3f6f5}
 .route .flow li.special{border-color:var(--acc)}
 .band:not(.dark) input,.band:not(.dark) select{border-color:#aebfb9;color:var(--ink)}
 .pager{background:#ffffffe6;border-color:#10222d24;opacity:.95}
+/* v23 light header */
+html body nav,html body nav.at-top{background:#ffffffeb!important;border-bottom:1px solid #d5dfdb!important;box-shadow:0 8px 22px -18px #0b1a2455!important;backdrop-filter:blur(14px)}
+body nav .brand{color:#0b1a24!important}
+body nav .links a{color:#3f5461!important}
+body nav .links a:hover,body nav .links a[aria-current]{color:#0b1a24!important}
+body nav .links a[aria-current]{font-weight:800}
+body nav #present{background:#fff!important;color:#0b1a24!important;border:1px solid #c3d1cc!important}
+body nav #present[aria-pressed=true]{background:#0b1a24!important;color:#fff!important}
+body nav .links+*,body nav .nav-track{--track:#dfe7e4}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
