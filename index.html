@@ -906,6 +906,21 @@ main>section.band{padding-block:26px}
 .pager #pg-fab{position:relative;display:grid;place-items:center}.pager #pg-prev,.pager #pg-next{display:flex;align-items:center;justify-content:center;line-height:0}.pager.full #pg-prev,.pager.full #pg-next{display:none}
 .pager #pg-fab::before{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(color-mix(in srgb,var(--teal) 65%,#fff) calc(var(--pg,0)*1%),#10222d14 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0)}
 .pager #pg-fab span{width:4px;height:4px;font-size:0;background:currentColor;box-shadow:-7px 0 0 currentColor,7px 0 0 currentColor}
+/* v22 light clarity */
+:root{--ink:#0b1a24;--muted:#3f5461;--line:#d5dfdb}
+body{background:#eef2f1}
+main>section.band:not(.dark){background-color:#f3f6f5}
+.band:not(.dark) p,.band:not(.dark) dd,.band:not(.dark) li small,.band:not(.dark) .subtle,.band:not(.dark) .small{color:var(--muted)}
+.band:not(.dark) h2{background:none;color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.band:not(.dark) h3,.band:not(.dark) h4,.band:not(.dark) strong{color:var(--ink)}
+.band:not(.dark) .kicker{color:color-mix(in srgb,var(--acc) 72%,#000);background:#fff;border-color:color-mix(in srgb,var(--acc) 55%,#fff)}
+.band:not(.dark) .card,.band:not(.dark) .arch,.band:not(.dark) .fold,.band:not(.dark) .tile,#dna .dna-rules article,#map .map-card{background:#fff;border-color:color-mix(in srgb,var(--acc,#2a9d8f) 28%,#cfdad6);box-shadow:0 1px 2px #0b1a2412,0 10px 26px -16px #0b1a2440}
+#map .map-card{border-color:color-mix(in srgb,var(--c) 40%,#cfdad6);border-inline-start-color:var(--c)}
+#map .map-card small{color:var(--muted)}
+.route .flow li,#academy .flow li{background:#fff;border-color:#cfdad6}
+.route .flow li.special{border-color:var(--acc)}
+.band:not(.dark) input,.band:not(.dark) select{border-color:#aebfb9;color:var(--ink)}
+.pager{background:#ffffffe6;border-color:#10222d24;opacity:.95}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
