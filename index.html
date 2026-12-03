@@ -876,6 +876,24 @@ main>section.band{padding-block:26px}
 #dna .dna-rules article.open h3::after{content:" −"}
 @media(max-width:640px){.route .flow,#academy .flow{gap:8px}.route .flow li,#academy .flow li{padding:10px 52px 10px 12px;text-align:start}.route .flow li::before,#academy .flow li::before{left:auto;right:12px;transform:none;top:calc(50% - 14px)}}
 @media print{.fold-body{display:block!important}#dna .dna-rules p{display:block}}
+/* v20 charts */
+#forecast .fc-grid{grid-template-columns:minmax(0,820px);justify-content:center}
+#forecast .fc-grid>.fc-chart:not(.sel){display:none}
+.ch-tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:4px;padding:4px;margin:16px auto 12px;width:fit-content;max-width:100%;border-radius:22px;background:#e9eee4}
+.ch-tabs button{border:0;border-radius:999px;padding:8px 14px;background:none;font:700 .88rem var(--display);color:var(--muted);cursor:pointer}
+.ch-tabs button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 4px 12px -4px #10222d40}
+.fcc{touch-action:pan-y;cursor:crosshair}
+.fcc .g{stroke:#edf1ee;stroke-dasharray:3 5}
+.fcc .ln{stroke-width:3.5;filter:drop-shadow(0 4px 4px #10222d22)}
+.fcc .ar{opacity:.9;stroke:#fff;stroke-width:1.5}
+.fcc .cross{stroke:var(--ink);stroke-width:1.2;stroke-dasharray:4 4;pointer-events:none}
+.ch-read{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:12px;font-size:.82rem}
+.ch-read b{padding:4px 12px;border-radius:999px;background:var(--ink);color:#fff}
+.ch-read span{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:#fff}
+.ch-read span::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--k)}
+.ch-read em{font-style:normal;font-weight:800}
+@media(max-width:600px){#forecast .fc-chart{padding:14px 8px}.fcc text{font-size:18px}.fcc .big{font-size:30px}#fc-d text{font-size:16px}}
+@media print{#forecast .fc-grid>.fc-chart{display:block!important}.ch-tabs{display:none}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -1700,6 +1718,34 @@ try {
   host.innerHTML = '<strong>چند مسیر در هر هفته فعال است؟</strong><small>بر اساس همین برنامه: از هفته سوم تا دهم، همزمان دو مسیر کار می‌کنند.</small><svg class="fcc" viewBox="0 0 560 190" role="img" aria-label="مسیرهای فعال در هر هفته">' + s + '</svg><div class="fc-legend" style="justify-content:flex-start;margin-top:8px">' + plan.map((p, i) => '<span style="--c:' + cols[i] + '"><i></i>' + p[0] + '</span>').join("") + '</div>';
   card.querySelector(".gantt-scroll").after(host);
 } catch (e) {}
+/* v20 tabs + tooltip */
+(function(){
+  const grid=document.querySelector("#forecast .fc-grid"); if(!grid) return;
+  const figs=[...grid.children], titles=["بلوغ","صرفه‌جویی ماهانه","مجموع","سهم مسیرها"];
+  const bar=document.createElement("div"); bar.className="ch-tabs"; bar.setAttribute("role","group"); bar.setAttribute("aria-label","انتخاب نمودار");
+  const btns=titles.map((t,i)=>{const b=document.createElement("button"); b.type="button"; b.textContent=t; b.onclick=()=>pick(i); bar.append(b); return b;});
+  grid.before(bar);
+  function pick(i){ figs.forEach((f,k)=>{f.classList.toggle("sel",k===i); btns[k].setAttribute("aria-pressed",String(k===i));}); const s=figs[i].querySelector("svg"); s.classList.remove("play"); void s.getBoundingClientRect(); s.classList.add("play"); }
+  pick(0);
+  ["fc-a","fc-b","fc-c"].forEach(id=>{
+    const svg=$(id), fig=svg.parentElement, read=document.createElement("div"); read.className="ch-read"; fig.append(read);
+    let month=null;
+    function show(){
+      const m=month===null?HZ:Math.min(month,HZ); let items;
+      if(id==="fc-a") items=M.routes.map(r=>[r.c,r.name,fa.format(Math.round(ramp(m,r,scn)*100))+"٪"]);
+      else if(id==="fc-b") items=M.routes.map(r=>[r.c,r.name,fa.format(Math.round(rate(m,r,scn)))+" ساعت"]);
+      else { const i=Math.round(m*2); items=[["#7f9a2c","سناریوی انتخابی",fa.format(Math.round(cumAll(scn)[i]))+" ساعت"],["#b9c98a","محتاطانه",fa.format(Math.round(cumAll("low")[i]))],["#5d7220","خوش‌بینانه",fa.format(Math.round(cumAll("high")[i]))]]; }
+      read.innerHTML='<b>ماه '+fa1.format(m)+'</b>'+items.map(x=>'<span style="--k:'+x[0]+'">'+x[1]+' <em>'+x[2]+'</em></span>').join("");
+      let g=svg.querySelector(".cross");
+      if(!g){ g=document.createElementNS("http://www.w3.org/2000/svg","line"); g.setAttribute("class","cross"); svg.append(g); }
+      g.setAttribute("x1",px(m)); g.setAttribute("x2",px(m)); g.setAttribute("y1",T); g.setAttribute("y2",H-B); g.style.display=month===null?"none":"";
+    }
+    const move=e=>{const r=svg.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*W; month=Math.max(0,Math.min(HZ,Math.round((x-L)/(W-L-Rr)*HZ*2)/2)); show();};
+    svg.addEventListener("pointermove",move); svg.addEventListener("pointerdown",move);
+    new MutationObserver(ms=>{ if(ms.some(x=>[...x.addedNodes].some(n=>n.getAttribute&&n.getAttribute("class")!=="cross"))) show(); }).observe(svg,{childList:true});
+    show();
+  });
+})();
 })();
 </script>
 <script>
