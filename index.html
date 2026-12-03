@@ -781,6 +781,44 @@ main>section.band::after{display:none}
 #history-result li{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid color-mix(in srgb,var(--acc) 25%,var(--line));border-inline-start:4px solid var(--acc);box-shadow:var(--sh-1);line-height:1.9}
 #history-result li:nth-child(even){border-inline-start-color:color-mix(in srgb,var(--acc) 55%,#fff)}
 #history-note{padding:10px 14px;border-radius:12px;background:#f6f1ea;color:#6b5330}
+/* v17 delivery + acceptance */
+#delivery .contract,#acceptance .acceptance-card{padding:22px;border-radius:var(--r-lg);background:#fff;border:1px solid color-mix(in srgb,var(--acc) 22%,var(--line));box-shadow:var(--sh-2)}
+#delivery select,#acceptance select{padding:9px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--acc) 35%,#dfe6e3);background:#fff;font-weight:700}
+#delivery fieldset{border:0;padding:0;margin:0;display:flex;gap:8px;align-items:center}
+#delivery fieldset legend{float:inline-start;margin-inline-end:8px;font-size:.85rem;color:var(--muted)}
+#delivery fieldset label{padding:6px 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer}
+#delivery fieldset label:has(:checked){background:color-mix(in srgb,var(--acc) 12%,#fff);border-color:var(--acc);font-weight:700}
+#delivery .contract-meta{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#delivery .contract-meta>div{padding:12px 14px;border-radius:14px;background:color-mix(in srgb,var(--acc) 6%,#fff);border:1px solid color-mix(in srgb,var(--acc) 15%,#fff)}
+#delivery .contract-meta dt{font-size:.78rem;color:var(--acc);font-weight:700}#delivery .contract-meta dd{margin:2px 0 0}
+#delivery .contract-result{padding:14px 18px;border-radius:14px;border-inline-start:4px solid var(--acc);background:#f6f8fb}
+#delivery .build-list{list-style:none;padding:0;counter-reset:bd;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+#delivery .build-list>li{counter-increment:bd;border-radius:var(--r-md);background:#fff;border:1px solid var(--line);border-top:3px solid var(--acc);box-shadow:var(--sh-1)}
+#acceptance .acceptance-progress{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:14px 0}
+#acceptance progress{flex:1;min-width:140px;height:12px;appearance:none;border:0;border-radius:99px;overflow:hidden;background:#f1e8ec}
+#acceptance progress::-webkit-progress-bar{background:#f1e8ec}
+#acceptance progress::-webkit-progress-value{background:linear-gradient(90deg,var(--acc),#f08aa8);border-radius:99px;transition:width .4s}
+#acceptance-cases{display:grid;gap:10px}
+#acceptance-cases>*{padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:#fff;transition:.3s}
+#acceptance-cases>*:has(input:checked){border-color:#3aa17e;background:#f0faf5}
+#acceptance-cases input{width:19px;height:19px;accent-color:#3aa17e}
+@media(max-width:600px){#delivery .contract-meta{grid-template-columns:1fr}#delivery .contract,#acceptance .acceptance-card{padding:16px}}
+/* v17 compact pager */
+.pager{inset-inline:auto;inset-inline-end:14px;bottom:14px;width:auto;margin:0;gap:6px;padding:5px;background:#ffffffe0;box-shadow:0 14px 34px -14px #0b1f2a80}
+.pager .pg-mid{display:none}
+.pager #pg-prev,.pager #pg-next,.pager #pg-fab{width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;font-size:0;line-height:1;flex:none}
+.pager #pg-prev::before{content:"→";font-size:1.15rem}.pager #pg-next::before{content:"←";font-size:1.15rem}
+.pager #pg-mode{display:none}
+#pg-fab{border:0;cursor:pointer;background:conic-gradient(var(--teal) calc(var(--pg,0)*1%),#dfe8e4 0);order:0}
+#pg-fab span{width:32px;height:32px;border-radius:50%;background:#fff;display:grid;place-items:center;font:800 .85rem var(--display);color:var(--ink)}
+#pg-menu{position:absolute;bottom:calc(100% + 10px);inset-inline-end:0;width:min(250px,calc(100vw - 28px));max-height:min(60vh,460px);overflow:auto;padding:8px;border-radius:18px;background:#fff;border:1px solid var(--line);box-shadow:0 24px 60px -20px #0b1f2a80;display:grid;gap:2px}
+#pg-menu[hidden]{display:none}
+#pg-menu button{border:0;background:none;text-align:start;padding:9px 12px;border-radius:10px;font:600 .9rem inherit;color:var(--ink);cursor:pointer}
+#pg-menu button:hover{background:#eef5f2}#pg-menu button.on{background:var(--ink);color:#fff}
+#pg-menu button.mode{border-top:1px solid var(--line);border-radius:0 0 10px 10px;color:var(--teal);margin-top:4px}
+.pager.full #pg-prev,.pager.full #pg-next{display:none}.pager.full #pg-fab{display:grid}
+body.paged main>section.band,body.paged header.hero{padding-bottom:80px}
+@media print{.pager{display:none!important}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -1702,6 +1740,24 @@ try {
   const start = location.hash ? byId(location.hash.slice(1)) : null;
   show(start && idxOf(start) >= 0 ? idxOf(start) : 0, true);
   addEventListener("hashchange", () => { const el = byId(location.hash.slice(1)); if (el && body.classList.contains("paged") && idxOf(el) >= 0) show(idxOf(el)); });
+})();
+</script>
+<script>
+(function(){
+  const bar=document.querySelector(".pager"); if(!bar) return;
+  const segs=[...bar.querySelectorAll(".pg-segs button")], mode=document.getElementById("pg-mode"), fa=new Intl.NumberFormat("fa-IR");
+  const fab=document.createElement("button"); fab.type="button"; fab.id="pg-fab"; fab.setAttribute("aria-label","فهرست بخش‌ها"); fab.setAttribute("aria-expanded","false"); fab.innerHTML="<span></span>";
+  const menu=document.createElement("div"); menu.id="pg-menu"; menu.hidden=true;
+  const items=segs.map(s=>{const b=document.createElement("button"); b.type="button"; b.textContent=s.title; b.onclick=()=>{ if(!document.body.classList.contains("paged")) mode.click(); s.click(); close(); }; menu.append(b); return b;});
+  const m=document.createElement("button"); m.type="button"; m.className="mode"; m.onclick=()=>{mode.click(); close(); sync();}; menu.append(m);
+  bar.insertBefore(fab,document.getElementById("pg-next")); bar.append(menu);
+  function close(){menu.hidden=true; fab.setAttribute("aria-expanded","false");}
+  function sync(){const i=Math.max(0,segs.findIndex(s=>s.classList.contains("on"))); fab.style.setProperty("--pg",(i+1)/segs.length*100); fab.firstChild.textContent=fa.format(i+1); items.forEach((b,k)=>b.classList.toggle("on",k===i)); m.textContent=document.body.classList.contains("paged")?"نمایش همه صفحه در یک نگاه":"بازگشت به نمایش صفحه‌ای";}
+  fab.onclick=()=>{menu.hidden=!menu.hidden; fab.setAttribute("aria-expanded",String(!menu.hidden)); sync();};
+  document.addEventListener("click",e=>{if(!bar.contains(e.target)) close();});
+  addEventListener("keydown",e=>{if(e.key==="Escape") close();});
+  new MutationObserver(sync).observe(bar.querySelector(".pg-segs"),{subtree:true,attributes:true,attributeFilter:["class"]});
+  sync();
 })();
 </script>
 </body>
