@@ -846,6 +846,36 @@ body.paged main>section.band,body.paged header.hero{padding-bottom:80px}
 #map .map-card{border-radius:16px;background:#fff;border:1px solid color-mix(in srgb,var(--c) 28%,#fff);border-inline-start:4px solid var(--c);box-shadow:var(--sh-1);transition:.3s var(--ease)}
 #map .map-card:hover{transform:translateY(-3px);box-shadow:0 18px 34px -20px var(--c);background:color-mix(in srgb,var(--c) 7%,#fff)}
 #pg-prev::before,#pg-next::before{display:block;margin-top:-4px}
+/* v19 compact: fold extras into cards */
+.folds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:18px;align-items:start}
+.fold{border-radius:var(--r-md);background:#fff;border:1px solid color-mix(in srgb,var(--acc) 28%,#e7ecea);box-shadow:var(--sh-1);color:var(--ink);transition:.25s}
+.fold[open]{grid-column:1/-1;box-shadow:var(--sh-2);border-color:var(--acc)}
+.fold>summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 16px;font:700 .95rem var(--display)}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--acc) 14%,#fff);color:var(--acc);font-size:1.15rem;transition:.25s}
+.fold[open]>summary::after{transform:rotate(45deg);background:var(--acc);color:#fff}
+.fold-body{padding:4px 14px 16px;animation:pagein .35s both}
+.fold-body>*{margin-top:0!important;max-width:100%}
+.fold-body>.card{border:0!important;box-shadow:none!important;padding:0!important}
+.fold-body>.card>h3,.fold-body>section>h3,.fold-body figcaption{display:none}
+.band.dark .fold{background:#ffffff0f;border-color:#ffffff26;color:#fff}
+.band.dark .fold[open]{border-color:#4fd1a5}
+.band.dark .fold>summary::after{background:#ffffff1c;color:#9fe8cf}
+.band.dark .fold .subtle{color:#b4cfd2}
+.route .route-grid{grid-template-columns:minmax(0,760px);justify-content:center}
+.band .heading{margin-bottom:18px}.band .heading p{font-size:.95rem;max-width:58ch}
+.band h2{font-size:clamp(1.4rem,2.8vw,1.9rem)}
+main>section.band{padding-block:26px}
+.heading>.ico,.heading>.sec-ico{width:46px!important;height:46px!important;margin-bottom:8px}
+#dna .dna-rules article{cursor:pointer;align-items:center}
+#dna .dna-rules p{display:none}
+#dna .dna-rules article.open p{display:block}
+#dna .dna-rules article:not(.open) h3{margin:0}
+#dna .dna-rules article:not(.open)::before{grid-row:1}
+#dna .dna-rules article h3::after{content:" +";color:var(--acc)}
+#dna .dna-rules article.open h3::after{content:" −"}
+@media(max-width:640px){.route .flow,#academy .flow{gap:8px}.route .flow li,#academy .flow li{padding:10px 52px 10px 12px;text-align:start}.route .flow li::before,#academy .flow li::before{left:auto;right:12px;transform:none;top:calc(50% - 14px)}}
+@media print{.fold-body{display:block!important}#dna .dna-rules p{display:block}}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
 @media print{nav{display:none}.hero{min-height:0;margin:0;padding:0}.ico,.scroll-cue,.stats{display:none}}
 </style>
@@ -1785,6 +1815,39 @@ try {
   addEventListener("keydown",e=>{if(e.key==="Escape") close();});
   new MutationObserver(sync).observe(bar.querySelector(".pg-segs"),{subtree:true,attributes:true,attributeFilter:["class"]});
   sync();
+})();
+</script>
+<script>
+(function(){
+  function fold(el,title,host){
+    if(!el) return;
+    const d=document.createElement("details"); d.className="fold";
+    const s=document.createElement("summary"); s.textContent=title;
+    const b=document.createElement("div"); b.className="fold-body";
+    d.append(s,b); host.append(d); b.append(el);
+    d.addEventListener("toggle",()=>{ if(d.open) dispatchEvent(new Event("resize")); });
+  }
+  function group(section,list){
+    const found=list.map(([sel,t])=>[section.querySelector(sel),t]).filter(x=>x[0]);
+    if(!found.length) return;
+    const host=document.createElement("div"); host.className="folds";
+    found[0][0].before(host);
+    found.forEach(([el,t])=>fold(el,t,host));
+  }
+  const q=id=>document.getElementById(id);
+  if(q("core")) group(q("core"),[[".compare","کد مشترک و کد هر مسیر"],[".core-grid","سه قابلیت پایه"],[".callout","پیشنهاد پیاده‌سازی"],[".runtime-map","نمودار استقرار"],[".core-spec","مرز کد و ماژول‌ها"]]);
+  document.querySelectorAll("section.route .route-grid>.card:first-child").forEach(card=>{
+    const grid=card.parentElement, host=document.createElement("div"); host.className="folds";
+    grid.after(host); fold(card,"محدوده اجرا و معیار پذیرش",host);
+  });
+  if(q("delivery")) group(q("delivery"),[[".build-steps","ترتیب ساخت و شواهد تحویل"]]);
+  if(q("forecast")) group(q("forecast"),[[".callout","درباره دقت این اعداد"]]);
+  document.querySelectorAll("#dna .dna-rules article").forEach(a=>{
+    a.tabIndex=0; a.setAttribute("role","button"); a.setAttribute("aria-expanded","false");
+    const t=()=>a.setAttribute("aria-expanded",String(a.classList.toggle("open")));
+    a.addEventListener("click",t);
+    a.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();t();}});
+  });
 })();
 </script>
 </body>
