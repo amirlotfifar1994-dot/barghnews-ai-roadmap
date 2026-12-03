@@ -903,7 +903,7 @@ main>section.band{padding-block:26px}
 .pager #pg-prev::before,.pager #pg-next::before{content:"";display:block;width:8px;height:8px;margin:0;border:solid currentColor;border-width:1.8px 1.8px 0 0;border-radius:1px}
 .pager #pg-prev::before{transform:translateX(-2px) rotate(45deg)}
 .pager #pg-next::before{transform:translateX(2px) rotate(-135deg)}
-.pager #pg-fab{position:relative;display:grid;place-items:center}
+.pager #pg-fab{position:relative;display:grid;place-items:center}.pager #pg-prev,.pager #pg-next{display:flex;align-items:center;justify-content:center;line-height:0}.pager.full #pg-prev,.pager.full #pg-next{display:none}
 .pager #pg-fab::before{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(color-mix(in srgb,var(--teal) 65%,#fff) calc(var(--pg,0)*1%),#10222d14 0);-webkit-mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0);mask:radial-gradient(farthest-side,#0000 calc(100% - 2px),#000 0)}
 .pager #pg-fab span{width:4px;height:4px;font-size:0;background:currentColor;box-shadow:-7px 0 0 currentColor,7px 0 0 currentColor}
 @media print{.tiles,dialog,.band.map{display:none!important}.popped{display:block!important}}
