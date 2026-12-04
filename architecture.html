@@ -1,0 +1,638 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>معماری فنی و روند اجرا — ویژه کارفرما</title>
+<style>
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/estedad-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/estedad-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/estedad-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:800;src:url(fonts/estedad-arabic-800-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-latin-400-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/vazirmatn-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/vazirmatn-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:400;src:url(fonts/vazirmatn-arabic-400-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:500;src:url(fonts/vazirmatn-arabic-500-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Vazirmatn';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/vazirmatn-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/estedad-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:700;src:url(fonts/estedad-arabic-700-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:900;src:url(fonts/estedad-latin-900-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215}
+@font-face{font-family:'Estedad';font-style:normal;font-display:swap;font-weight:900;src:url(fonts/estedad-arabic-900-normal.woff2) format('woff2');unicode-range:U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200E,U+2010-2011,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FE74,U+FE76-FEFC}
+
+@page{size:A4;margin:13mm}
+*{box-sizing:border-box}
+body{font-family:Vazirmatn,Tahoma,sans-serif;background:#eef2f1;color:#0b1a24;margin:0;line-height:1.9;font-size:14.5px}
+main{max-width:900px;margin:auto;padding:16px}
+h1{font-size:1.4rem;margin:6px 0}
+h2{font-size:1.12rem;color:#12705e;margin:0 0 4px}
+h3{font-size:.95rem;margin:18px 0 6px;border-right:4px solid #12705e;padding-right:8px}
+h4{font-size:.88rem;margin:12px 0 4px;color:#2b4a56}
+section{background:#fff;border-radius:14px;padding:20px;margin:14px 0}
+nav{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+nav a,button{font:inherit;font-size:.82rem;background:#fff;border:1px solid #cfe0da;border-radius:20px;padding:3px 12px;color:#12705e;text-decoration:none;cursor:pointer}
+table{width:100%;border-collapse:collapse;font-size:.84rem;margin:4px 0}
+th,td{border:1px solid #d5dfdb;padding:5px 8px;text-align:right;vertical-align:top}
+th{background:#eef6f3}
+ul,ol{margin:4px 0;padding-right:20px}
+ol li::marker{color:#12705e;font-weight:700}
+code,.m{font-family:Consolas,monospace;direction:ltr;unicode-bidi:embed;background:#f2f6f5;border-radius:4px;padding:0 4px;font-size:.84em}
+.note{background:#eef6f3;border-radius:9px;padding:8px 13px;font-size:.87rem;margin:8px 0}
+.warn{background:#fdf3ef;border-right:4px solid #a3341f;border-radius:9px;padding:8px 13px;font-size:.87rem;margin:8px 0}
+.tag{color:#a3341f;font-weight:700;font-size:.82rem}
+.pipe{list-style:none;padding:0;margin:6px 0;counter-reset:q}
+.pipe li{counter-increment:q;position:relative;padding:4px 30px 4px 0;border-right:2px solid #cfe0da;margin-right:11px}
+.pipe li::before{content:counter(q,persian);position:absolute;right:-12px;top:7px;width:22px;height:22px;line-height:22px;text-align:center;background:#12705e;color:#fff;border-radius:50%;font-size:.72rem;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pipe li b{color:#12705e}
+@media(max-width:600px){main{padding:7px}section{padding:12px;overflow-x:auto}table{min-width:420px}table{font-size:.74rem}th,td{padding:3px 4px}body{font-size:14px}}
+@media print{body{background:#fff;font-size:10pt}main{padding:0;max-width:none}nav,button{display:none}section{padding:0;margin:0 0 16px}section.p{break-before:page}tr,li{break-inside:avoid}h2,h3,h4{break-after:avoid}}
+
+:root{--display:Estedad,Vazirmatn,Tahoma,sans-serif;--body:Vazirmatn,Tahoma,sans-serif}
+h1,h2,h3,h4,th,nav a,button,.tag{font-family:var(--display);font-weight:700;letter-spacing:-.01em}
+h1{font-weight:800}</style>
+<script>if(sessionStorage.getItem('bn-ok')!=='1')document.documentElement.classList.add('locked')</script>
+<style>html.locked body>*:not(#gate){display:none!important}#gate{display:none}html.locked #gate{display:grid;position:fixed;inset:0;place-items:center;z-index:99;background:radial-gradient(800px 500px at 80% 0,#12a08555,transparent 60%),linear-gradient(160deg,#08202b,#071a23);font-family:Vazirmatn,Tahoma,sans-serif;color:#fff}#gate form{width:min(380px,calc(100% - 40px));padding:36px 30px;border-radius:24px;background:#ffffff12;border:1px solid #ffffff30;backdrop-filter:blur(14px);text-align:center;box-shadow:0 30px 80px -30px #000}#gate h1{font-size:1.5rem;margin:0 0 6px;background:none;color:#a6f0d5;-webkit-text-fill-color:#a6f0d5}#gate p{margin:0 0 20px;color:#c2d8da;font-size:.95rem}#gate input{width:100%;text-align:center;font-size:1.3rem;letter-spacing:.4em;padding:12px;border-radius:12px;border:1px solid #ffffff44;background:#ffffff14;color:#fff;direction:ltr}#gate button{margin-top:14px;width:100%;padding:12px;border:0;border-radius:999px;background:linear-gradient(135deg,#a6f0d5,#7fe3c1);color:#052029;font-weight:800;font-size:1rem;cursor:pointer}#gate .err{color:#ffb4a2;min-height:1.6em;margin-top:10px;font-size:.9rem}</style>
+</head>
+<body>
+<div id="gate"><form id="gate-form" autocomplete="off"><h1>برق‌نیوز</h1><p>برای مشاهده سند فنی، رمز ورود را وارد کنید.</p><input id="gate-pw" type="password" inputmode="numeric" aria-label="رمز ورود" autofocus><button type="submit">ورود</button><div class="err" id="gate-err" aria-live="polite"></div></form></div>
+<script>document.getElementById('gate-form').addEventListener('submit',async e=>{e.preventDefault();const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(document.getElementById('gate-pw').value));const x=[...new Uint8Array(b)].map(n=>n.toString(16).padStart(2,'0')).join('');if(x==='c18a8ad752fb7e649161dcabed2d1fb96fa38265866c1e8d123ba292aa23f1de'){sessionStorage.setItem('bn-ok','1');document.documentElement.classList.remove('locked');scrollTo(0,0)}else{document.getElementById('gate-err').textContent='رمز نادرست است.';document.getElementById('gate-pw').select()}});</script>
+
+<main>
+<p style="margin:0 0 4px"><a href="index.html" style="font-size:.85rem;color:#12705e;text-decoration:none">→ بازگشت به نقشه راه</a></p><span class="tag">سند فنی · ویژه کارفرما</span>
+<h1>معماری فنی و روند دقیق اجرا</h1>
+<p>انتخاب‌های فنی این سند پیشنهاد مجری است و در هفته نخست، پس از بررسی زیرساخت کارفرما، نهایی می‌شود.</p>
+
+<nav>
+<a href="#a0">معماری کلی</a><a href="#a1">لایه هوش مصنوعی</a><a href="#a2">موتور انتشار</a>
+<a href="#p1">۱ طرح اقتصادی</a><a href="#p2">۲ فروشگاه</a><a href="#p3">۳ خبرخوان</a><a href="#p4">۴ در چنین روزی</a>
+<a href="#p5">۵ گفتار به پست</a><a href="#p6">۶ کلیپ و پست</a><a href="#p7">۷ ربات</a>
+<a href="#a3">روند توسعه</a><a href="#a4">تقویم</a><a href="#a5">تحویلی‌ها</a><a href="#a6">واژه‌نامه</a>
+<button onclick="print()">چاپ / PDF</button>
+</nav>
+
+<!-- ============ معماری کلی ============ -->
+<section id="a0">
+<h2>بخش ۰ — معماری کلی و زیرساخت مشترک</h2>
+<p>شش پروژه روی یک هسته مشترک ساخته می‌شوند و فروشگاه جداگانه روی وردپرس است. دلیل این تفکیک: فروشگاه به اکوسیستم آماده ووکامرس نیاز دارد، ولی پروژه‌های دیگر پردازش پس‌زمینه، صف کار و اتصال به مدل‌های زبانی می‌خواهند که وردپرس برای آن ساخته نشده است.</p>
+
+<h3>لایه‌های سامانه</h3>
+<table>
+<tr><th>لایه</th><th>وظیفه</th><th>فناوری پیشنهادی</th></tr>
+<tr><td>درگاه ورودی</td><td>TLS، مسیردهی دامنه‌ها، محدودسازی نرخ درخواست</td><td><span class="m">Caddy</span> (گواهی خودکار)</td></tr>
+<tr><td>رابط کاربری و پنل‌ها</td><td>فرم‌ها، پنل سردبیر، پنل تأیید، داشبورد</td><td><span class="m">React + Vite</span> یا <span class="m">HTMX + Jinja</span></td></tr>
+<tr><td>سرویس اصلی (API)</td><td>منطق کسب‌وکار، احراز هویت، دسترسی‌ها</td><td><span class="m">Python 3.12 + FastAPI</span></td></tr>
+<tr><td>صف و کارگرها</td><td>کارهای طولانی: دریافت خبر، ترجمه، رندر ویدئو، انتشار</td><td><span class="m">Redis + RQ</span></td></tr>
+<tr><td>زمان‌بند</td><td>اجرای دوره‌ای: پایش منابع، پست روزانه، پشتیبان</td><td><span class="m">APScheduler</span> یا <span class="m">systemd timer</span></td></tr>
+<tr><td>پایگاه داده</td><td>داده‌های ساختاریافته و جست‌وجوی معنایی</td><td><span class="m">PostgreSQL 16 + pgvector</span></td></tr>
+<tr><td>ذخیره فایل</td><td>تصویر، صدا، ویدئو، PDF</td><td>دیسک سرور + <span class="m">MinIO</span> (سازگار با S3)</td></tr>
+<tr><td>لایه مدل</td><td>تنها نقطه تماس با مدل‌های هوش مصنوعی</td><td>ماژول داخلی (بخش ۱)</td></tr>
+<tr><td>پایش</td><td>خطا، سلامت سرویس، مصرف هزینه</td><td><span class="m">Sentry</span>، لاگ ساختاریافته، <span class="m">Uptime Kuma</span></td></tr>
+</table>
+
+<h3>نقشه سامانه</h3>
+<svg viewBox="0 0 720 420" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:auto;margin:6px 0" role="img" aria-label="نقشه لایه‌های سامانه">
+<defs>
+<marker id="ah" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#7b9a92"/></marker>
+<style>
+.bx{fill:#eef6f3;stroke:#12705e;stroke-width:1.4;rx:9}
+.bx2{fill:#fff;stroke:#a9c5bc;stroke-width:1.4;stroke-dasharray:4 3;rx:9}
+.tx{font-family:Vazirmatn,Tahoma,sans-serif;font-size:13px;fill:#0b1a24;text-anchor:middle;direction:rtl}
+.sm{font-size:11px;fill:#5a6b72}
+.ln{stroke:#7b9a92;stroke-width:1.3;fill:none;marker-end:url(#ah)}
+</style>
+</defs>
+<rect class="bx" x="260" y="8" width="200" height="34"/><text class="tx" x="360" y="30">کاربران: مرورگر و موبایل</text>
+<path class="ln" d="M360 42 V62"/>
+<rect class="bx" x="230" y="64" width="260" height="34"/><text class="tx" x="360" y="86">Caddy — گواهی و مسیردهی</text>
+<path class="ln" d="M330 98 V118"/><path class="ln" d="M400 98 V118"/>
+<rect class="bx" x="180" y="120" width="170" height="34"/><text class="tx" x="265" y="142">سرویس اصلی (API)</text>
+<rect class="bx" x="370" y="120" width="150" height="34"/><text class="tx" x="445" y="142">پنل‌ها و فرم‌ها</text>
+<path class="ln" d="M265 154 V178"/><path class="ln" d="M445 178 L360 178"/>
+<rect class="bx" x="180" y="180" width="170" height="34"/><text class="tx" x="265" y="202">صف کارها و کارگرها</text>
+<rect class="bx" x="370" y="180" width="150" height="34"/><text class="tx" x="445" y="202">زمان‌بند</text>
+<path class="ln" d="M225 214 V240"/><path class="ln" d="M300 214 V240"/><path class="ln" d="M330 214 L420 238"/>
+<rect class="bx" x="30" y="242" width="190" height="34"/><text class="tx" x="125" y="264">PostgreSQL + pgvector</text>
+<rect class="bx" x="235" y="242" width="110" height="34"/><text class="tx" x="290" y="264">Redis</text>
+<rect class="bx" x="360" y="242" width="160" height="34"/><text class="tx" x="440" y="264">فایل‌ها (MinIO)</text>
+<path class="ln" d="M200 214 L180 300"/>
+<rect class="bx" x="120" y="302" width="240" height="34"/><text class="tx" x="240" y="324">لایه مدل هوش مصنوعی</text>
+<path class="ln" d="M240 336 V360"/>
+<rect class="bx2" x="90" y="362" width="330" height="34"/><text class="tx" x="255" y="384">سرویس‌های بیرونی: مدل‌ها و شبکه‌ها</text>
+<rect class="bx2" x="545" y="120" width="160" height="96"/><text class="tx" x="625" y="150">فروشگاه</text><text class="tx sm" x="625" y="170">وردپرس + ووکامرس</text><text class="tx sm" x="625" y="190">میزبانی جدا</text><text class="tx sm" x="625" y="208">ورود کالا از هسته</text>
+<path class="ln" d="M350 197 L545 180"/>
+</svg>
+
+<h3>نقش‌ها و دسترسی‌ها</h3>
+<table>
+<tr><th>نقش</th><th>می‌تواند</th><th>نمی‌تواند</th></tr>
+<tr><td>مدیر</td><td>همه کارها، مدیریت کاربران، تغییر تنظیمات و سقف هزینه</td><td>—</td></tr>
+<tr><td>سردبیر</td><td>بررسی، ویرایش، تأیید و انتشار محتوا</td><td>تغییر تنظیمات سامانه و کلیدها</td></tr>
+<tr><td>کارشناس</td><td>دیدن محتوا و ثبت نظر</td><td>انتشار</td></tr>
+<tr><td>فقط‌خواندن</td><td>دیدن گزارش‌ها و داشبورد</td><td>هر تغییری</td></tr>
+</table>
+<p>هر عمل حساس (انتشار، حذف، تغییر قیمت، تغییر تنظیمات) با نام کاربر و زمان در جدول رخدادها ثبت می‌شود و قابل پیگیری است.</p>
+
+<h3>چرا این انتخاب‌ها</h3>
+<ul>
+<li><b>پایتون:</b> کتابخانه‌های هوش مصنوعی، پردازش متن و صدا در این زبان کامل‌ترند.</li>
+<li><b>یک پایگاه داده برای همه:</b> نگهداری و پشتیبان‌گیری را ساده می‌کند. هر پروژه <span class="m">schema</span> جدا دارد تا جدول‌ها قاطی نشوند.</li>
+<li><b>Redis و RQ به‌جای ابزارهای سنگین‌تر:</b> راه‌اندازی سریع‌تر و اشکال‌زدایی آسان‌تر.</li>
+<li><b>Docker Compose:</b> همان ترکیب روی سرور توسعه و سرور اصلی اجرا می‌شود و «روی سیستم من کار می‌کرد» پیش نمی‌آید.</li>
+</ul>
+
+<h3>محیط‌ها</h3>
+<table>
+<tr><th>محیط</th><th>کاربرد</th><th>داده</th><th>دسترسی</th></tr>
+<tr><td>توسعه (سرور توسعه)</td><td>ساخت روزانه</td><td>داده نمونه</td><td>فقط مجری</td></tr>
+<tr><td>آزمایشی (staging)</td><td>تأیید کارفرما پیش از انتشار</td><td>کپی داده واقعی بدون اطلاعات حساس</td><td>مجری و نماینده کارفرما، پشت رمز</td></tr>
+<tr><td>اصلی (production)</td><td>بهره‌برداری</td><td>داده واقعی</td><td>کاربران نهایی</td></tr>
+</table>
+
+<h3>امنیت و پشتیبان</h3>
+<ul>
+<li>ورود به سرور فقط با کلید SSH، ورود با رمز و ورود مستقیم <span class="m">root</span> بسته می‌شود.</li>
+<li>دیوار آتش: تنها درگاه‌های ۸۰، ۴۴۳ و SSH باز. پایگاه داده از بیرون در دسترس نیست.</li>
+<li>کلیدهای API در فایل محیطی روی سرور و در مخزن کد ذخیره نمی‌شوند. هر سرویس کلید جدا با سقف هزینه دارد.</li>
+<li>پشتیبان روزانه <span class="m">pg_dump</span> و فایل‌ها، نگهداری ۱۴ نسخه، در فضایی جدا از سرور. <b>بازیابی آزمایشی</b> یک‌بار پیش از تحویل انجام و گزارش می‌شود.</li>
+<li>نقش کاربران: مدیر، سردبیر، فقط‌خواندن. هر عمل حساس در جدول رخدادها ثبت می‌شود.</li>
+</ul>
+<div class="note"><b>تحویل زیرساخت:</b> فایل <span class="m">docker-compose.yml</span>، اسکریپت راه‌اندازی، سند متغیرهای محیطی، اسکریپت پشتیبان و بازیابی، و راهنمای به‌روزرسانی.</div>
+
+</section>
+
+<!-- ============ لایه AI ============ -->
+<section class="p" id="a1">
+<h2>بخش ۱ — لایه مشترک هوش مصنوعی</h2>
+<p>همه فراخوانی‌های مدل از یک ماژول واحد عبور می‌کنند. این کار از سه مشکل رایج جلوگیری می‌کند: هزینه کنترل‌نشده، پاسخ‌های غیرقابل تکرار، و وابستگی به یک فروشنده.</p>
+
+<h3>وظایف این ماژول</h3>
+<table>
+<tr><th>قابلیت</th><th>توضیح</th></tr>
+<tr><td>انتخاب مدل بر پایه کار</td><td>کار ساده به مدل ارزان، کار تحلیلی به مدل قوی. در تنظیمات قابل تغییر است.</td></tr>
+<tr><td>نسخه‌بندی دستورها (prompt)</td><td>هر دستور شماره نسخه دارد و در پایگاه داده ذخیره می‌شود تا خروجی گذشته قابل بازتولید باشد.</td></tr>
+<tr><td>خروجی ساختاریافته</td><td>مدل باید JSON با ساختار مشخص برگرداند؛ خروجی بی‌ساختار رد و دوباره درخواست می‌شود.</td></tr>
+<tr><td>حافظه موقت</td><td>ورودی یکسان دوباره هزینه نمی‌دهد.</td></tr>
+<tr><td>تلاش دوباره</td><td>خطای موقت شبکه یا سقف نرخ، با فاصله فزاینده تکرار می‌شود.</td></tr>
+<tr><td>سقف هزینه</td><td>سقف روزانه و ماهانه؛ با رسیدن به سقف، کارها در صف می‌مانند و هشدار ارسال می‌شود.</td></tr>
+<tr><td>ثبت مصرف</td><td>هر فراخوانی با پروژه، تعداد توکن و هزینه ثبت می‌شود و در داشبورد دیده می‌شود.</td></tr>
+<tr><td>جداسازی عدد از متن</td><td>محاسبه عددی هرگز به مدل سپرده نمی‌شود؛ اعداد محاسبه‌شده به‌عنوان ورودی به مدل داده می‌شوند.</td></tr>
+</table>
+
+<h3>نوع مدل برای هر کار</h3>
+<table>
+<tr><th>کار</th><th>نوع مدل</th><th>نکته</th></tr>
+<tr><td>تحلیل، بازنویسی خبر، متن پست</td><td>مدل زبانی قوی</td><td>کیفیت متن فارسی مهم‌تر از سرعت است</td></tr>
+<tr><td>دسته‌بندی، برچسب، امتیاز</td><td>مدل زبانی سبک</td><td>حجم بالا، هزینه پایین</td></tr>
+<tr><td>ترجمه</td><td>مدل زبانی</td><td>همراه واژه‌نامه تخصصی برق</td></tr>
+<tr><td>گفتار به متن</td><td>مدل رونویسی</td><td>نیازمند آزمون روی فارسی</td></tr>
+<tr><td>تولید تصویر</td><td>مدل تصویر</td><td>خروجی برچسب «ساخته‌شده با هوش مصنوعی» می‌گیرد</td></tr>
+<tr><td>جست‌وجوی معنایی ربات</td><td>مدل نمایش برداری</td><td>در <span class="m">pgvector</span> ذخیره می‌شود</td></tr>
+</table>
+<div class="warn"><b>وابستگی بیرونی:</b> در دسترس بودن، قیمت و شرایط استفاده این سرویس‌ها در اختیار مجری نیست. اگر سرویسی قطع یا گران شود، جایگزینی آن کار جداگانه است. همچنین اگر کاربر یا سرور در منطقه‌ای باشد که سرویس به آن خدمات نمی‌دهد، باید پیش از آغاز روشن شود.</div>
+
+</section>
+
+<!-- ============ موتور انتشار ============ -->
+<section class="p" id="a2">
+<h2>بخش ۲ — موتور انتشار</h2>
+<p>بخش مشترک خبرخوان، «در چنین روزی»، گفتار به پست و کلیپ‌ساز. محتوا یک‌بار ساخته می‌شود و برای هر شبکه آماده می‌گردد.</p>
+
+<h3>مدل داده</h3>
+<table>
+<tr><th>جدول</th><th>ستون‌های کلیدی</th></tr>
+<tr><td><span class="m">content_item</span></td><td>شناسه، منبع (کدام پروژه)، عنوان، متن، وضعیت، شناسه کاربر تأییدکننده</td></tr>
+<tr><td><span class="m">asset</span></td><td>شناسه محتوا، نوع (تصویر، ویدئو)، نسبت ابعاد، مسیر فایل، ساخته‌شده با هوش مصنوعی یا نه</td></tr>
+<tr><td><span class="m">channel</span></td><td>نوع شبکه، شناسه حساب، وضعیت دسترسی، تاریخ انقضای توکن</td></tr>
+<tr><td><span class="m">publication</span></td><td>شناسه محتوا، شناسه شبکه، زمان برنامه‌ریزی، وضعیت، شناسه پست در شبکه، متن خطا</td></tr>
+<tr><td><span class="m">publish_log</span></td><td>هر تلاش، پاسخ سرویس، شماره تلاش</td></tr>
+</table>
+
+<h3>چرخه یک پست</h3>
+<ol class="pipe">
+<li><b>ورود محتوا:</b> یکی از پروژه‌ها رکورد <span class="m">content_item</span> با وضعیت «پیش‌نویس» می‌سازد.</li>
+<li><b>ساخت نسخه هر شبکه:</b> طول متن، لحن و هشتگ متناسب هر شبکه تنظیم می‌شود.</li>
+<li><b>ساخت فایل:</b> تصویر یا ویدئو در ابعاد لازم هر شبکه ساخته می‌شود.</li>
+<li><b>کنترل پیش از انتشار:</b> تکراری‌نبودن، وجود منبع، طول مجاز، حجم و قالب فایل، و وجود برچسب هوش مصنوعی.</li>
+<li><b>تأیید:</b> در حالت پیش‌فرض، انسان در پنل تأیید می‌کند. در حالت تمام‌خودکار این گام رد می‌شود.</li>
+<li><b>زمان‌بندی:</b> رکورد <span class="m">publication</span> با زمان انتشار ساخته می‌شود.</li>
+<li><b>ارسال:</b> کارگر صف در زمان مقرر به سرویس شبکه درخواست می‌دهد.</li>
+<li><b>ثبت نتیجه:</b> موفقیت با شناسه پست ثبت می‌شود؛ خطا طبقه‌بندی و در صورت موقت‌بودن تا ۳ بار تکرار می‌شود.</li>
+</ol>
+
+<h3>وضعیت هر شبکه</h3>
+<table>
+<tr><th>شبکه</th><th>روش فنی</th><th>پیش‌نیاز</th><th>ریسک</th></tr>
+<tr><td>تلگرام</td><td>ربات مدیر کانال، ارسال متن، تصویر و ویدئو</td><td>ساخت ربات و مدیرکردن آن در کانال</td><td>کم</td></tr>
+<tr><td>اینستاگرام</td><td>انتشار دومرحله‌ای: ساخت ظرف رسانه، سپس انتشار آن</td><td>حساب حرفه‌ای، اپ در پنل توسعه‌دهنده، اجازه انتشار، فایل روی نشانی عمومی</td><td>بازبینی یا احراز کسب‌وکار ممکن است لازم شود و زمان‌بر یا رد شود</td></tr>
+<tr><td>لینکدین</td><td>انتشار روی صفحه سازمانی</td><td>صفحه شرکتی و تأیید دسترسی</td><td>تأیید تضمینی نیست</td></tr>
+<tr><td>سایر</td><td>پس از بررسی وجود رابط رسمی</td><td>—</td><td>—</td></tr>
+</table>
+<div class="warn">قوانین و محدودیت‌های فعلی این شبکه‌ها در این سند بررسی نشده است و پیش از قول قطعی باید با یک انتشار آزمایشی سنجیده شود. استوری و امکاناتی مانند لینک و استیکر ممکن است از راه رابط برنامه‌نویسی در دسترس نباشد.</div>
+
+<h3>ایمنی عملیاتی</h3>
+<ul>
+<li><b>کلید توقف:</b> یک دکمه همه انتشارهای برنامه‌ریزی‌شده را متوقف می‌کند.</li>
+<li><b>جلوگیری از تکرار:</b> کلید یکتا برای هر محتوا و شبکه؛ اجرای دوباره کارگر پست دوم نمی‌سازد.</li>
+<li><b>هشدار انقضا:</b> ۷ روز پیش از پایان اعتبار دسترسی هر شبکه، هشدار ارسال می‌شود.</li>
+<li><b>حالت جایگزین:</b> اگر شبکه‌ای دسترسی ندهد، فایل‌ها برای انتشار دستی قابل دانلود است.</li>
+</ul>
+
+</section>
+
+<!-- ============ ۱ ============ -->
+<section class="p" id="p1">
+<h2>۱. سامانه طرح توسعه اقتصادی</h2>
+<p><b>هدف:</b> کارفرما برای هر مخاطب، اطلاعات را وارد می‌کند و طرح توسعه با تحلیل، نمودار و گزارش PDF دریافت می‌کند.</p>
+
+<h3>فرایند طراحی</h3>
+<ol>
+<li><b>استخراج دانش:</b> نشست با کارشناس مالی، بررسی فایل مرجع و فهرست‌کردن هر فرمول با ورودی، خروجی و واحد.</li>
+<li><b>سند مفروضات:</b> هر عدد ثابت (نرخ‌ها، ضرایب، عمر مفید) با منبع و مسئول به‌روزرسانی مستند می‌شود.</li>
+<li><b>طراحی جریان کاربر:</b> فرم مرحله‌ای، چون پرسش‌ها زیاد است و فرم یک‌صفحه‌ای رها می‌شود.</li>
+<li><b>طراحی گزارش:</b> نمونه PDF ساخته و پیش از شروع کدنویسی تأیید می‌شود.</li>
+<li><b>تعریف معیار پذیرش:</b> سه سناریوی مرجع با خروجی درست، به‌عنوان آزمون نهایی.</li>
+</ol>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>وظیفه</th><th>نکته فنی</th></tr>
+<tr><td>فرم مرحله‌ای</td><td>گرفتن ورودی و اعتبارسنجی</td><td>ذخیره خودکار پیش‌نویس تا کار نیمه‌تمام از بین نرود</td></tr>
+<tr><td>موتور محاسبه</td><td>اجرای فرمول‌ها</td><td>توابع خالص پایتون، بدون هوش مصنوعی، با <span class="m">Decimal</span> برای جلوگیری از خطای گرد کردن</td></tr>
+<tr><td>موتور سناریو</td><td>اجرای محاسبه با چند مجموعه فرض</td><td>خوش‌بینانه، پایه، بدبینانه و تحلیل حساسیت روی متغیرهای کلیدی</td></tr>
+<tr><td>تحلیلگر متنی</td><td>نوشتن تفسیر</td><td>اعداد محاسبه‌شده به‌عنوان ورودی داده می‌شود؛ مدل عدد نمی‌سازد</td></tr>
+<tr><td>نمودارساز</td><td>نمودار تعاملی و تصویر برای PDF</td><td>همان داده برای هر دو، تا اختلاف پیش نیاید</td></tr>
+<tr><td>گزارش‌ساز</td><td>ساخت PDF</td><td>قالب HTML و تبدیل با مرورگر بدون رابط؛ فونت فارسی در فایل جاسازی می‌شود</td></tr>
+</table>
+
+<h3>مدل داده</h3>
+<table>
+<tr><th>جدول</th><th>ستون‌های کلیدی</th></tr>
+<tr><td><span class="m">audience</span></td><td>نام مخاطب، نوع، هدف‌ها، یادداشت</td></tr>
+<tr><td><span class="m">assumption_set</span></td><td>نسخه، تاریخ اعتبار، مقادیر، تأییدکننده</td></tr>
+<tr><td><span class="m">plan</span></td><td>مخاطب، ورودی‌ها، نسخه مفروضات، وضعیت</td></tr>
+<tr><td><span class="m">result</span></td><td>طرح، نام سناریو، خروجی عددی، نسخه موتور محاسبه</td></tr>
+<tr><td><span class="m">report</span></td><td>طرح، مسیر فایل، تاریخ ساخت، سازنده</td></tr>
+</table>
+<div class="note"><b>چرا نسخه‌بندی مفروضات:</b> اگر نرخی شش ماه بعد عوض شود، گزارش‌های قدیمی باید با همان فرض‌های زمان خودشان قابل بازتولید بمانند. بدون این، گزارش‌های گذشته غیرقابل دفاع می‌شوند.</div>
+
+<h3>فرایند در عمل</h3>
+<ol class="pipe">
+<li><b>ورود:</b> کاربر مخاطب را انتخاب یا ایجاد می‌کند.</li>
+<li><b>پرسش‌نامه:</b> مرحله‌به‌مرحله پر می‌شود؛ ورودی نامعتبر همان‌جا پیام خطا می‌گیرد.</li>
+<li><b>بازبینی ورودی:</b> خلاصه ورودی‌ها پیش از محاسبه نمایش داده می‌شود.</li>
+<li><b>محاسبه:</b> موتور با نسخه جاری مفروضات اجرا می‌شود و خروجی ذخیره می‌گردد.</li>
+<li><b>سناریوها:</b> سه سناریو و تحلیل حساسیت محاسبه می‌شود.</li>
+<li><b>تحلیل متنی:</b> مدل با اعداد نهایی، تفسیر و پیشنهاد مسیر می‌نویسد.</li>
+<li><b>نمایش:</b> کاربر نتیجه و نمودارها را می‌بیند و می‌تواند ورودی را تغییر و دوباره محاسبه کند.</li>
+<li><b>گزارش:</b> PDF ساخته، ذخیره و قابل دانلود می‌شود.</li>
+</ol>
+
+<h3>آزمون‌ها</h3>
+<table>
+<tr><th>آزمون</th><th>روش</th></tr>
+<tr><td>برابری با فایل مرجع</td><td>سه سناریو به‌صورت آزمون خودکار؛ هر تغییر کد آن‌ها را دوباره اجرا می‌کند</td></tr>
+<tr><td>ورودی نامعتبر</td><td>عدد منفی، صفر، مقدار خالی و بسیار بزرگ</td></tr>
+<tr><td>صحت PDF</td><td>نمایش درست فارسی، نمودار و شماره صفحه</td></tr>
+<tr><td>بار همزمان</td><td>چند محاسبه هم‌زمان بدون تداخل</td></tr>
+</table>
+
+<div class="warn">بدون فایل مرجع دارای فرمول فعال، درستی محاسبه قابل تضمین نیست. خروجی ابزار محاسباتی است و مشاوره سرمایه‌گذاری نیست.</div>
+</section>
+
+<!-- ============ ۲ ============ -->
+<section class="p" id="p2">
+<h2>۲. فروشگاه اینترنتی برق</h2>
+<p><b>هدف:</b> فروش کالاهایی که از تأمین‌کنندگان دیگر تهیه می‌شوند. اطلاعات و تصویر کالا را مجری آماده می‌کند.</p>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>فناوری</th><th>نکته</th></tr>
+<tr><td>هسته فروشگاه</td><td>وردپرس + ووکامرس</td><td>روی میزبانی جدا از هسته مشترک</td></tr>
+<tr><td>پوسته</td><td>پوسته فرزند (child theme)</td><td>به‌روزرسانی پوسته اصلی طراحی را از بین نمی‌برد</td></tr>
+<tr><td>ورود گروهی کالا</td><td><span class="m">WP-CLI</span> و رابط REST ووکامرس</td><td>ورود و به‌روزرسانی از فایل، نه دستی</td></tr>
+<tr><td>خط تولید محتوای کالا</td><td>اسکریپت جدا در هسته مشترک</td><td>متن و تصویر را آماده و به فروشگاه می‌فرستد</td></tr>
+<tr><td>سرعت</td><td>حافظه نهان صفحه و شیء، فشرده‌سازی تصویر به WebP</td><td>در پلن کامل گسترده‌تر است</td></tr>
+<tr><td>امنیت</td><td>ورود دومرحله‌ای، محدودسازی تلاش ورود، به‌روزرسانی منظم</td><td>وردپرس هدف حمله‌های خودکار است</td></tr>
+</table>
+
+<h3>خط تولید یک کالا</h3>
+<ol class="pipe">
+<li><b>منبع:</b> فهرست کالا از فایل تأمین‌کننده یا فهرست کارفرما گرفته می‌شود.</li>
+<li><b>یکسان‌سازی:</b> واحدها، نام‌ها و مشخصات به ساختار واحد تبدیل می‌شود.</li>
+<li><b>نگاشت دسته:</b> هر کالا به دسته و زیردسته فروشگاه نسبت داده می‌شود.</li>
+<li><b>متن:</b> پیش‌نویس عنوان، توضیح کوتاه و بلند و جدول مشخصات ساخته و بازبینی می‌شود.</li>
+<li><b>تصویر:</b> دریافت از تأمین‌کننده با اجازه، یا رندر و طراحی. سپس حذف پس‌زمینه، یک‌اندازه‌سازی، فشرده‌سازی و نام‌گذاری استاندارد.</li>
+<li><b>قیمت:</b> قیمت خرید ضرب در ضریب سود و گرد شدن بر پایه قاعده‌ای که کارفرما تعیین می‌کند.</li>
+<li><b>بارگذاری:</b> کالا به‌صورت پیش‌نویس در فروشگاه ایجاد می‌شود.</li>
+<li><b>تأیید:</b> کارفرما قیمت و مشخصات را تأیید و کالا منتشر می‌شود.</li>
+</ol>
+
+<h3>جریان سفارش</h3>
+<ol>
+<li>کاربر کالا را به سبد می‌افزاید و حساب می‌سازد یا مهمان خرید می‌کند.</li>
+<li>هزینه ارسال بر پایه جدول مناطق محاسبه می‌شود.</li>
+<li>پرداخت از درگاه انجام و نتیجه به فروشگاه بازمی‌گردد.</li>
+<li>سفارش ثبت، موجودی کم و پیام تأیید برای مشتری و مدیر ارسال می‌شود.</li>
+<li>مدیر وضعیت سفارش را تا تحویل به‌روز می‌کند.</li>
+</ol>
+<div class="note"><b>نکته مهم پرداخت:</b> سفارش تنها با تأیید بازگشتی از درگاه «پرداخت‌شده» می‌شود، نه با بازگشت کاربر به صفحه. این از ثبت سفارش بدون پرداخت جلوگیری می‌کند.</div>
+
+<h3>تفاوت دو پلن</h3>
+<table>
+<tr><th>موضوع</th><th>پایه</th><th>کامل</th></tr>
+<tr><td>طراحی</td><td>اختصاصی بر پایه وردپرس</td><td>همان، با بازبینی دقیق‌تر صفحه‌ها</td></tr>
+<tr><td>سرعت</td><td>تنظیم پایه</td><td>بهینه‌سازی تصویر، حافظه نهان، کاهش اسکریپت‌ها</td></tr>
+<tr><td>سئوی فنی</td><td>عنوان و توضیح صفحه‌ها</td><td>داده ساختاریافته کالا، نشانی‌های تمیز، نقشه سایت و ثبت آن</td></tr>
+<tr><td>آزمون</td><td>سفارش آزمایشی</td><td>آزمون سرعت و نمایش در مرورگرهای مختلف</td></tr>
+</table>
+<div class="warn">نمایه‌شدن صفحه‌ها و رتبه جست‌وجو در اختیار موتور جست‌وجوست و تضمین نمی‌شود. برداشتن تصویر و متن دیگران بدون اجازه انجام نمی‌شود. تصویر ساخته‌شده نباید ظاهر یا مشخصات کالا را متفاوت از واقعیت نشان دهد و برچسب «تصویر تزئینی» می‌گیرد. همگام‌سازی خودکار با سایت تأمین‌کننده تنها در صورت وجود فایل یا رابط مجاز ممکن است و جزو پلن پایه نیست.</div>
+
+</section>
+
+<!-- ============ ۳ ============ -->
+<section class="p" id="p3">
+<h2>۳. خبرخوان صنعت برق</h2>
+<p><b>هدف:</b> دریافت سریع خبر داخلی و خارجی، تهیه متن و دیدگاه تحلیلی، و آماده‌سازی خبرهای منتخب برای انتشار.</p>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>وظیفه</th><th>نکته فنی</th></tr>
+<tr><td>دفتر منابع</td><td>نگهداری منابع و روش خواندن هر یک</td><td>سه نوع: خوراک RSS، رابط رسمی، خواندن صفحه</td></tr>
+<tr><td>گردآور</td><td>بررسی دوره‌ای منابع</td><td>فاصله زمانی جدا برای هر منبع، احترام به <span class="m">robots.txt</span> و فاصله میان درخواست‌ها</td></tr>
+<tr><td>یکسان‌ساز</td><td>تبدیل به ساختار واحد</td><td>عنوان، متن، تاریخ، نویسنده، نشانی اصلی</td></tr>
+<tr><td>حذف تکرار</td><td>شناسایی خبر یکسان از چند منبع</td><td>دو مرحله: نشانی یکتاشده، سپس شباهت متنی و خوشه‌بندی</td></tr>
+<tr><td>پردازشگر زبان</td><td>تشخیص زبان، ترجمه، دسته‌بندی، امتیاز</td><td>ترجمه همراه واژه‌نامه تخصصی برق</td></tr>
+<tr><td>نویسنده</td><td>متن بازنویسی‌شده و دیدگاه تحلیلی</td><td>با ذکر منبع و پیوند در خروجی</td></tr>
+<tr><td>پنل سردبیر</td><td>بررسی، ویرایش، تأیید، آرشیو</td><td>جست‌وجو و پالایش بر پایه دسته و منبع</td></tr>
+</table>
+
+<h3>مدل داده</h3>
+<table>
+<tr><th>جدول</th><th>ستون‌های کلیدی</th></tr>
+<tr><td><span class="m">source</span></td><td>نام، نوع، نشانی، زبان، فاصله بررسی، وضعیت مجوز، آخرین موفقیت</td></tr>
+<tr><td><span class="m">raw_item</span></td><td>منبع، نشانی، محتوای خام، زمان دریافت، اثر انگشت</td></tr>
+<tr><td><span class="m">article</span></td><td>عنوان، متن، زبان، تاریخ انتشار، خوشه، دسته، امتیاز</td></tr>
+<tr><td><span class="m">cluster</span></td><td>خبر اصلی، فهرست منابع هم‌خوشه</td></tr>
+<tr><td><span class="m">draft</span></td><td>مقاله، متن بازنویسی، تحلیل، وضعیت تأیید</td></tr>
+</table>
+
+<h3>فرایند در عمل</h3>
+<ol class="pipe">
+<li><b>زمان‌بند</b> برای هر منبع، بر پایه فاصله تعیین‌شده، کاری در صف می‌گذارد.</li>
+<li><b>گردآور</b> محتوای تازه را می‌گیرد و خام ذخیره می‌کند. خطا ثبت و پس از چند شکست پیاپی، منبع «معیوب» علامت می‌خورد و هشدار می‌رود.</li>
+<li><b>یکسان‌سازی</b> متن اصلی را از قالب صفحه جدا می‌کند.</li>
+<li><b>حذف تکرار:</b> اگر خبر پیش‌تر دیده شده، به همان خوشه افزوده می‌شود و دوباره پردازش نمی‌شود.</li>
+<li><b>تشخیص زبان و ترجمه</b> برای خبر خارجی.</li>
+<li><b>دسته‌بندی و امتیاز:</b> تازگی، اهمیت موضوع، تعداد منابع پوشش‌دهنده و کلیدواژه‌های کارفرما.</li>
+<li><b>تولید پیش‌نویس:</b> متن بازنویسی‌شده، تیتر پیشنهادی و دیدگاه تحلیلی، همراه نشانی منبع.</li>
+<li><b>صف سردبیر:</b> پیش‌نویس‌ها به ترتیب امتیاز نمایش داده می‌شوند. خبر پراهمیت هشدار فوری می‌فرستد.</li>
+<li><b>تأیید</b> و ارسال به موتور انتشار.</li>
+</ol>
+
+<h3>نقاط شکست و رفتار سامانه</h3>
+<table>
+<tr><th>خطا</th><th>رفتار</th></tr>
+<tr><td>منبع در دسترس نیست</td><td>تلاش دوباره با فاصله فزاینده؛ پس از ۵ شکست، هشدار</td></tr>
+<tr><td>ساختار صفحه منبع عوض شده</td><td>متن استخراج‌شده کوتاه‌تر از حد مجاز تشخیص داده و برای بررسی علامت‌گذاری می‌شود</td></tr>
+<tr><td>سقف مصرف هوش مصنوعی</td><td>پردازش متوقف، دریافت ادامه می‌یابد، پس از تمدید صف اجرا می‌شود</td></tr>
+<tr><td>خبر جعلی یا نادرست</td><td>سامانه تشخیص نمی‌دهد؛ مسئولیت با سردبیر است</td></tr>
+</table>
+<div class="warn">بازنویسی به‌خودی‌خود حق استفاده ایجاد نمی‌کند. متن کامل خبر منابعی که اجازه نداده‌اند بازنشر نمی‌شود و خروجی به خلاصه همراه ذکر منبع و پیوند محدود می‌ماند. فهرست منابع و وضعیت مجوز هر یک پیش از آغاز تأیید می‌شود.</div>
+
+</section>
+
+<!-- ============ ۴ ============ -->
+<section class="p" id="p4">
+<h2>۴. بخش «در چنین روزی»</h2>
+<p><b>هدف:</b> نمایش رویدادهای صنعت برق در همان روز از سال‌های گذشته و تهیه پیش‌نویس انتشار.</p>
+
+<h3>معماری و مدل داده</h3>
+<table>
+<tr><th>جدول</th><th>ستون‌های کلیدی</th></tr>
+<tr><td><span class="m">event</span></td><td>سال، ماه، روز (هر سه جدا)، عنوان، شرح، منبع، پیوند، وضعیت تأیید، دسته</td></tr>
+<tr><td><span class="m">daily_digest</span></td><td>تاریخ، رویدادهای انتخاب‌شده، متن پیش‌نویس، وضعیت</td></tr>
+</table>
+<div class="note"><b>چرا ماه و روز جدا ذخیره می‌شود:</b> پرسش اصلی «در این ماه و روز، در همه سال‌ها چه گذشت» است. ذخیره تاریخ به‌صورت یک رشته، این جست‌وجو را کند و نادقیق می‌کند. تاریخ شمسی مبنا و معادل میلادی نیز نگهداری می‌شود.</div>
+
+<h3>فرایند در عمل</h3>
+<ol class="pipe">
+<li><b>ورود آرشیو:</b> فایل کارفرما خوانده و تاریخ‌ها تجزیه می‌شود. ردیف‌های مبهم در صف اصلاح دستی قرار می‌گیرند.</li>
+<li><b>غنی‌سازی:</b> برای روزهای خالی، پیش‌نویس رویداد از منابع عمومی مجاز همراه پیوند تهیه می‌شود (تعداد توافقی).</li>
+<li><b>تأیید گروهی:</b> کارفرما در یک صفحه چند ردیف را یک‌جا تأیید یا اصلاح می‌کند.</li>
+<li><b>کار روزانه:</b> هر بامداد، رویدادهای تأییدشده امروز انتخاب می‌شود.</li>
+<li><b>ساخت متن و طرح</b> و قرارگرفتن در صف انتشار.</li>
+<li><b>انتشار</b> در ساعت تعیین‌شده.</li>
+</ol>
+<h3>حالت‌های خاص</h3>
+<ul>
+<li><b>روز بدون رویداد:</b> چیزی منتشر نمی‌شود و در گزارش هفتگی فهرست روزهای خالی داده می‌شود.</li>
+<li><b>سال کبیسه:</b> ۳۰ اسفند جداگانه آزمون می‌شود.</li>
+<li><b>رویداد تأییدنشده</b> هرگز منتشر نمی‌شود.</li>
+</ul>
+
+</section>
+
+<!-- ============ ۵ ============ -->
+<section class="p" id="p5">
+<h2>۵. متن و گفتار به پست</h2>
+<p><b>هدف:</b> کارفرما درباره موضوعی صحبت یا تایپ می‌کند و همان لحظه پیش‌نویس پست و استوری می‌گیرد.</p>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>وظیفه</th><th>نکته فنی</th></tr>
+<tr><td>ضبط‌کننده</td><td>ضبط صدا در مرورگر موبایل یا بارگذاری فایل</td><td>قطعه‌قطعه ارسال می‌شود تا قطعی اینترنت کار را از بین نبرد</td></tr>
+<tr><td>رونویس</td><td>تبدیل گفتار فارسی به متن</td><td>صدای بلند جدا و پردازش می‌شود</td></tr>
+<tr><td>اصلاحگر واژگان</td><td>درست‌کردن اصطلاحات فنی</td><td>ابتدا جایگزینی از واژه‌نامه، سپس بازبینی مدل</td></tr>
+<tr><td>نویسنده شبکه</td><td>ساخت متن متناسب هر شبکه</td><td>طول، لحن و هشتگ جدا برای هر شبکه</td></tr>
+<tr><td>طرح‌ساز</td><td>تصویر پست و استوری از قالب</td><td>همان موتور تصویر پروژه ۶</td></tr>
+</table>
+
+<h3>فرایند در عمل</h3>
+<ol class="pipe">
+<li>کاربر صفحه را روی موبایل باز می‌کند و دکمه ضبط را می‌زند یا متن می‌نویسد.</li>
+<li>فایل صدا بارگذاری و کاری در صف ایجاد می‌شود.</li>
+<li>رونویسی انجام و متن خام نمایش داده می‌شود.</li>
+<li>اصطلاحات اصلاح و متن تمیز می‌شود.</li>
+<li>برای هر شبکه یک نسخه متن ساخته می‌شود.</li>
+<li>طرح تصویر یا استوری آماده می‌شود.</li>
+<li>کاربر ویرایش و تأیید می‌کند.</li>
+<li>خروجی دانلود یا به موتور انتشار سپرده می‌شود.</li>
+</ol>
+<div class="warn">دقت رونویسی به کیفیت صدا، نویز محیط و لهجه بستگی دارد و باید با نمونه‌های واقعی سنجیده شود. واژه‌نامه تخصصی خطا را کم می‌کند ولی حذف نمی‌کند. شبیه‌سازی صدا یا چهره انجام نمی‌شود.</div>
+
+</section>
+
+<!-- ============ ۶ ============ -->
+<section class="p" id="p6">
+<h2>۶. خبر به پست، استوری و کلیپ</h2>
+<p><b>هدف:</b> تبدیل خبر منتخب به تصویر، پست، استوری و کلیپ کوتاه.</p>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>فناوری پیشنهادی</th><th>چرا</th></tr>
+<tr><td>موتور تصویر ثابت</td><td>قالب HTML و تبدیل به تصویر با مرورگر بدون رابط</td><td>چیدمان فارسی و راست‌به‌چپ در HTML درست کار می‌کند</td></tr>
+<tr><td>موتور ویدئو</td><td>قالب برنامه‌پذیر ویدئو بر پایه وب، سپس رندر</td><td>متن فارسی، شکست خط و حرکت در موتورهای مبتنی بر وب قابل کنترل‌تر است</td></tr>
+<tr><td>زیرنویس</td><td>متن به‌صورت لایه در خود قالب</td><td>جای‌دادن متن فارسی با ابزارهای خط فرمان خطاهای شکل حروف دارد</td></tr>
+<tr><td>تأمین تصویر</td><td>تولید با مدل، یا کتابخانه دارای مجوز</td><td>خروجی تولیدشده برچسب می‌گیرد</td></tr>
+<tr><td>صف رندر</td><td>کارگر جدا با محدودیت هم‌زمانی</td><td>رندر پردازنده را اشباع می‌کند و باید از بقیه سرویس‌ها جدا بماند</td></tr>
+</table>
+
+<h3>فرایند در عمل</h3>
+<ol class="pipe">
+<li><b>ورودی:</b> خبر تأییدشده از خبرخوان، یا متن دستی.</li>
+<li><b>خلاصه‌سازی:</b> تیتر کوتاه، دو تا چهار جمله کلیدی و متن کپشن.</li>
+<li><b>تأمین تصویر:</b> از خبر، کتابخانه مجاز یا تولید با مدل.</li>
+<li><b>انتخاب قالب</b> و پر کردن آن با متن و تصویر.</li>
+<li><b>ساخت خروجی ثابت</b> در ابعاد لازم هر شبکه.</li>
+<li><b>رندر کلیپ:</b> کار در صف قرار می‌گیرد و پیشرفت آن نمایش داده می‌شود.</li>
+<li><b>پیش‌نمایش و ویرایش:</b> کاربر می‌تواند متن را اصلاح و دوباره بسازد.</li>
+<li><b>تأیید و انتشار یا دانلود.</b></li>
+</ol>
+
+<h3>نکات کیفی که وقت می‌برد</h3>
+<ul>
+<li>شکست خط فارسی در عرض محدود، و جلوگیری از بیرون‌زدن متن طولانی.</li>
+<li>خوانایی متن روی تصویر روشن یا شلوغ (لایه تیره‌کننده خودکار).</li>
+<li>هماهنگی حرکت متن با طول جمله.</li>
+<li>زمان رندر: برای کلیپ کوتاه روی پردازنده، در حد چند ده ثانیه تا چند دقیقه برای هر کلیپ. عدد دقیق پس از ساخت نخستین قالب مشخص می‌شود.</li>
+</ul>
+<div class="warn">خروجی، کلیپ قالبی با متن، تصویر و حرکت است، نه ویدئوی سینمایی یا ویدئوی تولیدشده کامل با هوش مصنوعی. تصویر ساخته‌شده نباید به‌جای تصویر واقعی رویداد استفاده شود و برچسب می‌گیرد.</div>
+
+</section>
+
+<!-- ============ ۷ ============ -->
+<section class="p" id="p7">
+<h2>۷. ربات پاسخ‌گو و ۵ کلیپ آموزشی</h2>
+<p><b>هدف:</b> پاسخ به بیشتر پرسش‌ها بر پایه اطلاعات تأییدشده کارفرما، روی سایت وردپرسی دیگر، همراه پخش کلیپ آموزشی مرتبط.</p>
+
+<h3>معماری</h3>
+<table>
+<tr><th>مؤلفه</th><th>وظیفه</th><th>نکته فنی</th></tr>
+<tr><td>گردآور دانش</td><td>خواندن صفحه‌های سایت و فایل‌ها</td><td>از رابط REST وردپرس و فایل‌های Word و PDF متنی</td></tr>
+<tr><td>قطعه‌ساز</td><td>شکستن متن به قطعه‌های معنادار</td><td>شکست بر پایه عنوان و بند، با همپوشانی، تا جمله وسط قطع نشود</td></tr>
+<tr><td>نمایه معنایی</td><td>ذخیره بردار هر قطعه</td><td><span class="m">pgvector</span> در همان پایگاه داده</td></tr>
+<tr><td>جست‌وجوی ترکیبی</td><td>یافتن قطعه‌های مرتبط</td><td>ترکیب جست‌وجوی معنایی و جست‌وجوی کلیدواژه‌ای، چون اصطلاحات فنی و شماره استاندارد با کلیدواژه بهتر پیدا می‌شوند</td></tr>
+<tr><td>پاسخ‌ساز</td><td>نوشتن پاسخ با استناد</td><td>تنها از قطعه‌های یافته‌شده؛ در نبود شواهد کافی، پاسخ نمی‌سازد</td></tr>
+<tr><td>نگهبان</td><td>کنترل مرز پاسخ</td><td>موضوع خارج از دامنه، پرسش حقوقی یا تعهدآور، و درخواست اطلاعات شخصی رد و ارجاع می‌شود</td></tr>
+<tr><td>پیشنهاددهنده کلیپ</td><td>پیوند کلیپ مرتبط</td><td>هر کلیپ برچسب موضوعی دارد و با قطعه‌های یافته‌شده تطبیق داده می‌شود</td></tr>
+<tr><td>ابزارک سایت</td><td>پنجره گفت‌وگو در وردپرس</td><td>یک قطعه کد کوچک در قالب سایت؛ جداسازی استایل تا با پوسته تداخل نکند</td></tr>
+</table>
+
+<h3>فرایند یک پرسش</h3>
+<ol class="pipe">
+<li>کاربر پرسش را می‌نویسد.</li>
+<li>پرسش به بردار تبدیل می‌شود.</li>
+<li>جست‌وجوی ترکیبی، نامزدهای مرتبط را بازمی‌گرداند.</li>
+<li>نامزدها دوباره رتبه‌بندی و بهترین‌ها نگه داشته می‌شوند.</li>
+<li>نگهبان بررسی می‌کند که شواهد کافی و موضوع در دامنه باشد.</li>
+<li>پاسخ با ذکر منبع ساخته و به‌صورت جریانی نمایش داده می‌شود.</li>
+<li>کلیپ مرتبط پیشنهاد و در همان پنجره پخش می‌شود.</li>
+<li>اگر پاسخ نبود، ارجاع به کارشناس و ثبت پرسش بی‌پاسخ.</li>
+</ol>
+
+<h3>چرخه بهبود</h3>
+<p>هر هفته فهرست پرسش‌های بی‌پاسخ و پاسخ‌های دارای بازخورد منفی بررسی و دانش کامل می‌شود. این چرخه در دوره رفع باگ ادامه دارد و پس از آن جزو پشتیبانی است.</p>
+
+<h3>پنج کلیپ آموزشی</h3>
+<ol>
+<li>تعیین پنج موضوع و نوشتن متن تصویری هر کلیپ (صحنه‌به‌صحنه).</li>
+<li>تأیید متن پیش از ساخت.</li>
+<li>طراحی یک قالب ثابت برای هر پنج کلیپ.</li>
+<li>ساخت، با زیرنویس و بدون راوی، هر کدام تا ۶۰ ثانیه.</li>
+<li>دو دور اصلاح.</li>
+<li>برچسب‌گذاری موضوعی و افزودن به ربات.</li>
+</ol>
+
+<h3>معیار پذیرش</h3>
+<p>مجموعه ۱۰۰ پرسش مصوب اجرا می‌شود. هر پاسخ یکی از سه حالت را می‌گیرد: درست، ارجاع درست، یا نادرست. دست‌کم ۸۵ درصد باید در دو حالت نخست باشد. نتیجه به‌صورت گزارش قابل تکرار تحویل می‌شود.</p>
+<div class="warn">پاسخ به همه پرسش‌ها تضمین نمی‌شود. به کاربر اعلام می‌شود که با هوش مصنوعی گفت‌وگو می‌کند. ربات مشاوره تخصصی تعهدآور نمی‌دهد. گویندگی و صداگذاری و طراحی دوباره سایت خارج از محدوده است.</div>
+
+</section>
+
+<!-- ============ روند ============ -->
+<section class="p" id="a3">
+<h2>بخش ۳ — روند توسعه، کیفیت و تحویل</h2>
+
+<h3>چرخه کاری هر قابلیت</h3>
+<ol class="pipe">
+<li><b>تعریف:</b> قابلیت با معیار پذیرش مشخص نوشته می‌شود.</li>
+<li><b>طراحی کوتاه:</b> مدل داده و نقاط اتصال پیش از کدنویسی روشن می‌شود.</li>
+<li><b>ساخت:</b> روی شاخه جدا در مخزن کد.</li>
+<li><b>آزمون خودکار:</b> برای منطق حساس، به‌ویژه محاسبات و حذف تکرار.</li>
+<li><b>بازبینی:</b> بازبینی کد با کمک ابزار هوش مصنوعی و بازبینی انسانی نقاط حساس.</li>
+<li><b>انتشار روی محیط آزمایشی</b> و بررسی دستی.</li>
+<li><b>تأیید کارفرما</b> در جلسه یا با پیام.</li>
+<li><b>انتقال به محیط اصلی</b> با امکان بازگشت به نسخه قبل.</li>
+</ol>
+
+<h3>گزارش روند</h3>
+<p>ماه نخست هفتگی، پس از آن هر دو هفته یک‌بار، به‌صورت مکتوب و شامل: کار انجام‌شده، درصد پیشرفت هر پروژه، موارد در انتظار کارفرما، ریسک‌های تازه و برنامه دوره بعد. جلسه آنلاین حداکثر ۶۰ دقیقه و مشترک برای همه پروژه‌هاست.</p>
+
+<h3>آنچه تحویل داده می‌شود</h3>
+<ul>
+<li>کد منبع در مخزن، همراه تاریخچه تغییرات</li>
+<li>سند راه‌اندازی و فهرست متغیرهای محیطی</li>
+<li>راهنمای کوتاه استفاده برای هر پروژه و فایل ضبط‌شده آموزش</li>
+<li>گزارش آزمون پذیرش هر پروژه</li>
+<li>اسکریپت پشتیبان و بازیابی، همراه نتیجه بازیابی آزمایشی</li>
+</ul>
+
+</section>
+
+<!-- ============ تقویم ============ -->
+<section class="p" id="a4">
+<h2>بخش ۴ — تقویم اجرا</h2>
+<table>
+<tr><th>هفته</th><th>کار اصلی مجری</th><th>در انتظار کارفرما</th></tr>
+<tr><td>۱</td><td>زیرساخت، لایه مدل، پوسته فروشگاه، بررسی فایل مالی، آزمایش انتشار و کلیپ</td><td>سرور، اشتراک‌ها، دسترسی‌ها، فایل مالی، تأمین‌کنندگان، درخواست درگاه</td></tr>
+<tr><td>۲</td><td>موتور محاسبه، ورود کالا، دفتر منابع خبر</td><td>تأیید طرح فروشگاه و فهرست منابع</td></tr>
+<tr><td>۳</td><td>نمودار و PDF، تصویر و متن کالا، گردآور خبر</td><td>تأیید کالا و قیمت، آرشیو رویدادها</td></tr>
+<tr><td>۴</td><td>آزمون و تحویل فروشگاه، نسخه اولیه طرح اقتصادی</td><td>آزمون سفارش، بازخورد</td></tr>
+<tr><td>۵ و ۶</td><td>تکمیل طرح اقتصادی، حذف تکرار و ترجمه خبر، پایگاه رویداد</td><td>تأیید محاسبات، تأیید گروهی رویدادها</td></tr>
+<tr><td>۷ و ۸</td><td>تحلیل خبر و پنل سردبیر، گفتار به متن، قالب‌های گرافیکی</td><td>نمونه صدا و لحن، تأیید قالب‌ها</td></tr>
+<tr><td>۹ و ۱۰</td><td>موتور ویدئو، دانش ربات، موتور انتشار تلگرام</td><td>اطلاعات ربات، متن ۵ کلیپ</td></tr>
+<tr><td>۱۱ و ۱۲</td><td>ساخت کلیپ‌ها، آزمون ۱۰۰ پرسش، آزمون انتشار، تحویل</td><td>تأیید نهایی و آموزش</td></tr>
+<tr><td>حاشیه</td><td>رفع ایراد و موارد جامانده</td><td>—</td></tr>
+</table>
+<div class="note">این تقویم با فرض تحویل به‌موقع موارد کارفرما نوشته شده است. هر تأخیر، ستون سمت راست را به همان اندازه جابه‌جا می‌کند. برای موارد پیش‌بینی‌نشده و رفع ایرادهای پایانی، یک دوره حاشیه در نظر گرفته شده است.</div>
+</section>
+
+<section class="p" id="a5">
+<h2>بخش ۵ — فهرست تحویلی هر پروژه</h2>
+<table>
+<tr><th>پروژه</th><th>خروجی‌ها</th><th>آزمون پذیرش</th></tr>
+<tr><td>۱. طرح اقتصادی</td><td>سامانه تحت وب، قالب گزارش PDF، سند مفروضات نسخه‌بندی‌شده، کد منبع، راهنما</td><td>سه سناریوی مرجع به‌صورت آزمون خودکار</td></tr>
+<tr><td>۲. فروشگاه</td><td>فروشگاه فعال، پوسته فرزند، فایل ورود کالا، پنل مدیر و کاربر، راهنما</td><td>سفارش و پرداخت آزمایشی و نمایش در موبایل</td></tr>
+<tr><td>۳. خبرخوان</td><td>سامانه گردآوری، پنل سردبیر، دفتر منابع، آرشیو، راهنما</td><td>دریافت از منابع توافق‌شده با نمایش منبع و پیوند</td></tr>
+<tr><td>۴. در چنین روزی</td><td>پایگاه رویداد، پنل ورود و تأیید گروهی، نمایش روزانه</td><td>ده تاریخ نمونه با منبع درست</td></tr>
+<tr><td>۵. گفتار به پست</td><td>صفحه ضبط و ویرایش، واژه‌نامه تخصصی، خروجی هر شبکه</td><td>اجرای کامل مسیر برای ده نمونه واقعی</td></tr>
+<tr><td>۶. کلیپ و پست</td><td>قالب پست و استوری، سه قالب کلیپ، موتور رندر، پنل تأیید</td><td>خروجی هر سه قالب برای نمونه‌های توافق‌شده</td></tr>
+<tr><td>۷. ربات و کلیپ‌ها</td><td>ربات فعال در سایت، پنل دانش، پنج فایل ویدئویی، گزارش پرسش‌ها</td><td>دست‌کم ۸۵٪ در مجموعه ۱۰۰ پرسش مصوب</td></tr>
+<tr><td>مشترک</td><td>فایل راه‌اندازی، سند متغیرهای محیطی، اسکریپت پشتیبان و بازیابی، فایل ضبط‌شده آموزش</td><td>اجرای موفق بازیابی آزمایشی</td></tr>
+</table>
+<div class="note">هر پروژه جداگانه پذیرفته می‌شود. ایراد یا تأخیر یکی، پذیرش و پرداخت بقیه را متوقف نمی‌کند.</div>
+</section>
+
+<section class="p" id="a6">
+<h2>بخش ۶ — واژه‌نامه</h2>
+<table>
+<tr><th>واژه</th><th>معنی در این سند</th></tr>
+<tr><td>صف کار</td><td>فهرست کارهای زمان‌بر که پشت سر هم و جدا از صفحه کاربر اجرا می‌شوند، تا صفحه منتظر نماند</td></tr>
+<tr><td>کارگر</td><td>برنامه‌ای که کارهای داخل صف را برمی‌دارد و انجام می‌دهد</td></tr>
+<tr><td>زمان‌بند</td><td>بخشی که کارها را در ساعت یا فاصله معین به‌صورت خودکار آغاز می‌کند</td></tr>
+<tr><td>رابط برنامه‌نویسی (API)</td><td>راه رسمی گفت‌وگوی دو نرم‌افزار با یکدیگر</td></tr>
+<tr><td>توکن دسترسی</td><td>کلید موقتی که اجازه کار با حساب یک سرویس را می‌دهد و تاریخ انقضا دارد</td></tr>
+<tr><td>جست‌وجوی معنایی</td><td>یافتن متن بر پایه معنا، نه تطابق واژه‌به‌واژه</td></tr>
+<tr><td>قطعه (chunk)</td><td>تکه‌ای از یک متن بلند که جداگانه نمایه و جست‌وجو می‌شود</td></tr>
+<tr><td>دستور (prompt)</td><td>متن راهنمایی که به مدل هوش مصنوعی داده می‌شود تا خروجی مشخصی بسازد</td></tr>
+<tr><td>محیط آزمایشی</td><td>نسخه‌ای از سامانه برای بررسی پیش از انتشار، که کاربران نهایی به آن دسترسی ندارند</td></tr>
+<tr><td>پوسته فرزند</td><td>لایه‌ای روی پوسته اصلی وردپرس که تغییرات طراحی را از به‌روزرسانی‌ها در امان نگه می‌دارد</td></tr>
+<tr><td>حافظه نهان</td><td>نگهداری موقت نتیجه، تا درخواست تکراری دوباره پردازش و هزینه نشود</td></tr>
+<tr><td>حذف تکرار</td><td>شناسایی اینکه یک خبر از چند منبع، در واقع یک خبر است</td></tr>
+<tr><td>رندر</td><td>ساخت فایل نهایی تصویر یا ویدئو از روی قالب و داده</td></tr>
+<tr><td>داده ساختاریافته</td><td>اطلاعات ماشین‌خوان درون صفحه، که موتور جست‌وجو با آن کالا و قیمت را می‌شناسد</td></tr>
+</table>
+</section>
+</main>
+</body>
+</html>
